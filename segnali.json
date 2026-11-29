@@ -1,8 +1,10 @@
 {
  "data": "2026-11-27",
- "generato": "2026-11-28T08:26:44.674Z",
+ "generato": "2026-11-29T07:57:04.347Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "trades": [],
- "saltati": []
+ "saltati": [],
+ "qimen_lio_fermo": [],
+ "qimen_all_ea": true
 }
