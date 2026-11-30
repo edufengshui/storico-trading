@@ -57,3 +57,7 @@ Edu: "Voglio mandare il Qimen ALL'EA, e che quindi diventa operativo a tutti gli
   clasha la HS, Clash che si e' attivato proprio all'ora Gui". CABLATO in qmdj.js (bilancia: quella voce pesa 3, peso di Claude) e qmdj_ore.js
   (viewZS). Numeri in ESITI punto 13. APERTO: HS in palazzo vuoto del giorno puo' controllare il DS? Il peso 3 va bene a Edu?
 - Grafico MetaTrader: ora del server GMT+2 d'inverno (15 sul grafico = 13 GMT).
+- 30/11: TAI SUI E FONDAMENTALI (idea di Edu: i fondamentali che alterano il mercato vanno cercati nella carta, miglior candidato il Tai Sui =
+  stelo dell'anno). Primo conto in ESITI punto 14 (relazioni singole ora-Tai Sui: come il caso; limite detto). Strada: carte dei giorni col colpo,
+  una alla volta, guardando lo stato del Tai Sui. Prima: USDCAD 07/10/2026, Geng Wu (Wu = ramo dell'anno Bing Wu). In attesa di Edu.
+- 30/11: EA entrato regolare (5 trade di Lio). NON dare l'EA per fermo da /stato-ea finche' gira l'EA vecchio.

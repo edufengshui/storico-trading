@@ -230,3 +230,17 @@ MISURA (qmdj_lavoro/view_zs.js, 2020-23 · 2024-26): carte con View Zhi Shi che 
 59,3% · 73,1%; li' la bilancia prima 68,2% (22) · 75,0% (16), dopo 64,0% (25) · 82,6% (23); Lio li' 79,2% · 75,0%. Tutte le carte: bilancia
 52,3% +5.481 · 52,1% +4.623 -> 52,2% +5.515 · 52,3% +4.800. POCHI CASI.
 DOMANDE APERTE A EDU: un HS in un palazzo vuoto del giorno puo' controllare il DS? (qui Zhen tutto vuoto); Gui in Wei e' in tomba come Ding in Chou?
+
+## 14. 30/11/2026 — il Tai Sui come portatore dei "fondamentali" nella carta (idea di Edu)
+- 30/11: l'EA e' entrato regolarmente (5 trade di Lio, tutti LONG; nessun trade del qimen: unico fermo NZDUSD, bilancia 2 a 2). L'allarme dato da
+  Claude alle 04 era SBAGLIATO: /stato-ea dice "visto:false" solo perche' sul VPS gira l'EA vecchio. Non dare l'EA per fermo senza la foto di MetaTrader.
+- Edu: "Sarei piu' interessato a trovare i fondamentali che possono alterare il mercato dentro la carta qimen. Il miglior candidato dovrebbe essere
+  il Tai Sui" (Tai Sui = stelo dell'anno, 22/11). Gia' in archivio: OAP 10 (12/11, "E' giusta"): l'ora uguale al pilastro dell'anno con lo stelo
+  accanto a Birth muove nel verso della carta.
+- PRIMO CONTO dalle ore grandi (qmdj_lavoro/taisui_ore.js; ora >= 40 pip e >= 2,2 volte la terza; 406 · 266 giorni), relazioni SINGOLE fra l'ora
+  grande e il Tai Sui: stelo dell'ora = Tai Sui 12,8% (caso 12,4%) · 13,5% (10,7%); stelo dell'ora nel palazzo del Tai Sui 23,9% (25,0%) · 25,9%
+  (22,2%); autoclash sul palazzo del Tai Sui 6,9% (5,9%) · 5,3% (6,9%); ora = pilastro dell'anno 0,5% (1,9%) · 1,5% (2,0%). Il ramo dell'anno e'
+  legato all'ora dell'orologio (un ramo = sempre le stesse due ore GMT), quindi non si puo' contare cosi'. LIMITE: una relazione per volta e solo
+  sull'ora; non guarda lo STATO del Tai Sui nella carta (palazzo, vuoto, clash, chi lo tocca) ne' la giornata intera.
+- SPUNTO: nel 2026 (anno Bing Wu) varie ore grandi mai spiegate sono ore Wu, il ramo dell'anno: USDCAD 07/10 Geng Wu (42 con, carta ore 4 in
+  attesa), USDCAD 14/10 e EURJPY 14/10 Jia Wu, USDJPY 11/09 Wu Wu. Le 11-13 GMT sono anche l'ora dei dati americani d'estate (12:30 GMT).
