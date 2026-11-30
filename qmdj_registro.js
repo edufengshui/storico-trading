@@ -23,6 +23,26 @@ function filaTrend(DIR, cross, data, tr) {
     return n;
   } catch (e) { return 0; }
 }
+// S83 (30/11/2026, Edu: "lo ZF che e' l'indicatore del trend si deve rafforzare con l'incremento dei pip 'macinati' sul suo percorso.
+// Durante un periodo relativamente calmo azzeriamo il contatore. Ad ogni guadagno o perdita mettiamo i due valori, esempio +30/-90.
+// Facciamo contare i pip come una forza energetica che si aggiunge alla forza stagionale del palazzo dove sta lo ZF").
+// CONTATORE DEI PIP per cross, alla vigilia del giorno "data": pip saliti e pip scesi (chiusura delle 21 su chiusura delle 21) dall'ultimo
+// periodo calmo. I numeri che Edu non ha fissato sono di Claude: periodo calmo = la chiusura sta a meno di 1,5 escursioni giornaliere
+// mediane (40 giorni) dalla chiusura di 10 giorni prima -> il contatore si azzera. "forza" = (pip col trend - pip contro) in escursioni.
+function contatorePip(DIR, cross, data, tr) {
+  try {
+    if (_orario === undefined) { try { _orario = JSON.parse(fs.readFileSync(path.join(DIR, 'orario_live.json'), 'utf8')); } catch (e) { _orario = null; } }
+    const B = _orario && (_orario[cross] || (_orario.crosses && _orario.crosses[cross])); if (!B) return null;
+    const fest = d => [0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()), by = {}, med = a => { const x = a.slice().sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
+    for (const b of B) { const d = b.t.slice(0, 10), h = b.t.slice(11, 13), g = by[d] = by[d] || { hi: -1e9, lo: 1e9 }; g.hi = Math.max(g.hi, b.o, b.c); g.lo = Math.min(g.lo, b.o, b.c); if (h === '00') g.o = b.o; else if (h === '21') g.c = b.c; }
+    const gg = Object.keys(by).sort().filter(d => d < data && !fest(d) && by[d].o != null && by[d].c != null); if (gg.length < 45) return null;
+    const C = gg.map(d => by[d].c), Rg = gg.map(d => by[d].hi - by[d].lo), pip = /JPY$/.test(cross) ? 100 : 10000; let up = 0, dn = 0, da = null, u = 0;
+    for (let i = 40; i < gg.length; i++) { u = med(Rg.slice(i - 40, i)); const m = C[i] - C[i - 1]; if (m > 0) up += m; else dn -= m; if (da == null) da = gg[i];
+      if (Math.abs(C[i] - C[i - 10]) < 1.5 * u) { up = 0; dn = 0; da = null; } }
+    const net = u ? (tr === 'LONG' ? up - dn : dn - up) / u : 0;
+    return { su: Math.round(up * pip), giu: Math.round(dn * pip), dal: da, forza: Math.round(net * 10) / 10, testo: '+' + Math.round(up * pip) + '/-' + Math.round(dn * pip) + (da ? ' dal ' + da : ' (azzerato)') };
+  } catch (e) { return null; }
+}
 function aggiorna(reg, data, DIR, feed) {
   const file = path.join(DIR, 'qmdj_live.json');
   let arch = {}; try { arch = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {}
@@ -37,6 +57,7 @@ function aggiorna(reg, data, DIR, feed) {
     const tr = /LONG/i.test(t.trend) ? 'LONG' : /SHORT/i.test(t.trend) ? 'SHORT' : null; if (!tr) continue;
     const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), BR[((t.seed - 1) % 12 + 12) % 12]); if (!ch) continue;
     const fila = filaTrend(DIR, t.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
+    const cpip = contatorePip(DIR, t.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null;   // S83: contatore dei pip (forza dello ZF)
     const u = Q.unito(ch, tr) || {};
     // S78 (Edu 25/11/2026): la BILANCIA scritta prima dell'entrata. Indicazioni del QMDJ (pesi a 1) + Lio (1 punto, 2 se forte).
     // Non decide niente: serve a contare in avanti.
@@ -48,7 +69,7 @@ function aggiorna(reg, data, DIR, feed) {
         bil.verso = !bil.dir ? 'pari' : (bil.dir === t.signal ? 'per Lio' : 'contro Lio'); } } catch (e) {}
     // S79 (25/11/2026): il verdetto (qmdj) lo da' la bilancia; "cascata" = cosa avrebbe detto la vecchia cascata, per contare in avanti.
     righe.push({ cross: t.cross, lio: t.signal, forza: t.forza || '', trend: tr, seed: t.seed, qmdj: u.dir || null, da: u.da || null, cascata: u.cascata === undefined ? null : u.cascata, motivo: u.motivo || null, flusso: flussoTesto(Q, ch),
-      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, bilancia: bil });
+      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, bilancia: bil });
   }
   // S80 (28/11/2026, Edu: "Vale la pena usare il qimen quando Lio tace, fallo"): il verdetto del qimen (bilancia) scritto PRIMA dell'entrata
   // anche sui cross dove Lio e' fermo (nessun trade di Lio nel registro del giorno), col trend EMA consolidato e il seme non sul bordo.
@@ -60,9 +81,10 @@ function aggiorna(reg, data, DIR, feed) {
       const tr = r.direction === 'up' ? 'LONG' : r.direction === 'down' ? 'SHORT' : null; if (!tr) continue;
       const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), r.branch); if (!ch) continue;
       const fila = filaTrend(DIR, r.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
+      const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null;   // S83: contatore dei pip (forza dello ZF)
       const b = Q.bilancia ? Q.bilancia(ch, tr) : null; if (!b) continue;
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
-        segue: b.dir ? b.dir === tr : null, fila: fila, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
+        segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
     } } catch (e) {}
   arch[data] = { scritto: new Date().toISOString(), regole: regole, trades: righe, fermi: fermi };
   fs.writeFileSync(file, JSON.stringify(arch, null, 1));
@@ -107,7 +129,7 @@ function segnaliTrades(lio, qm) {
 function segnaliSaltati(lio, qm) { const per = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; });
   return lio.map(t => ({ t, m: motivoNo(t, per[t.cross]) })).filter(x => x.m).map(x => ({ cross: x.t.cross, dir: x.t.signal, forza_lio: x.t.forza || 'forte', motivo: x.m })); }
 function segnaliFermi(qm) { return ((qm && qm.fermi) || []).filter(f => f.qmdj).map(f => ({ cross: f.cross, dir: f.qmdj, trend: f.trend, segue: f.segue, scarto: f.scarto })); }
-module.exports = { aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi };
+module.exports = { contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi };
 if (require.main === module) {   // prova a mano: node qmdj_registro.js AAAA-MM-GG
   global.window = global; const lj = require('lunar-javascript'); global.Solar = lj.Solar; global.Lunar = lj.Lunar;
   const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registro_live.json'), 'utf8')), qm = aggiorna(reg, process.argv[2], __dirname);
