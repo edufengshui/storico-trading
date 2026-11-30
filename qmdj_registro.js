@@ -4,6 +4,25 @@
 // del giorno (campo "regole" = impronta di qmdj.js). Una riga gia' scritta non viene piu' toccata.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BR = '子丑寅卯辰巳午未申酉戌亥';
+// S83 (30/11/2026): GRIGLIA DI PARTENZA DEL TREND. Quanti degli ultimi 5 giorni di borsa (lun-ven, con le barre delle 00 e delle 21)
+// il mercato ha seguito il trend EMA sullo stesso cross, a trend uguale a quello di oggi. Prezzi da orario_live.json; trend ed esito
+// come misura_vivo.js (EMA sulle chiusure delle 21 dei giorni prima; esito = apertura delle 00 -> chiusura delle 21).
+// Ritorna 5 solo se 5 su 5; 0 se il trend e' cambiato o mancano i dati. La bilancia (qmdj.js) ci mette un voto per "non segue".
+let _orario;
+function filaTrend(DIR, cross, data, tr) {
+  try {
+    if (_orario === undefined) { try { _orario = JSON.parse(fs.readFileSync(path.join(DIR, 'orario_live.json'), 'utf8')); } catch (e) { _orario = null; } }
+    const B = _orario && (_orario[cross] || (_orario.crosses && _orario.crosses[cross])); if (!B) return 0;
+    const T = global.XKDGTrend || require(path.join(DIR, 'trend.js')); if (!T || !T.emaTrend) return 0;
+    const fest = d => [0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()), by = {};
+    for (const b of B) { const d = b.t.slice(0, 10), h = b.t.slice(11, 13); if (h === '00') (by[d] = by[d] || {}).o = b.o; else if (h === '21') (by[d] = by[d] || {}).c = b.c; }
+    const gg = Object.keys(by).sort().filter(d => d < data && !fest(d) && by[d].o != null && by[d].c != null); if (gg.length < 20) return 0;
+    let n = 0;
+    for (let i = gg.length - 5; i < gg.length; i++) { const et = T.emaTrend(gg.slice(0, i).map(d => by[d].c)), t = et.direction === 'up' ? 'LONG' : et.direction === 'down' ? 'SHORT' : null;
+      if (t !== tr) return 0; if ((by[gg[i]].c > by[gg[i]].o ? 'LONG' : 'SHORT') === tr) n++; }
+    return n;
+  } catch (e) { return 0; }
+}
 function aggiorna(reg, data, DIR, feed) {
   const file = path.join(DIR, 'qmdj_live.json');
   let arch = {}; try { arch = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {}
@@ -17,6 +36,7 @@ function aggiorna(reg, data, DIR, feed) {
     if (t.livello !== 'LI' || t.cantina || (t.signal !== 'LONG' && t.signal !== 'SHORT') || !t.seed) continue;
     const tr = /LONG/i.test(t.trend) ? 'LONG' : /SHORT/i.test(t.trend) ? 'SHORT' : null; if (!tr) continue;
     const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), BR[((t.seed - 1) % 12 + 12) % 12]); if (!ch) continue;
+    const fila = filaTrend(DIR, t.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
     const u = Q.unito(ch, tr) || {};
     // S78 (Edu 25/11/2026): la BILANCIA scritta prima dell'entrata. Indicazioni del QMDJ (pesi a 1) + Lio (1 punto, 2 se forte).
     // Non decide niente: serve a contare in avanti.
@@ -28,7 +48,7 @@ function aggiorna(reg, data, DIR, feed) {
         bil.verso = !bil.dir ? 'pari' : (bil.dir === t.signal ? 'per Lio' : 'contro Lio'); } } catch (e) {}
     // S79 (25/11/2026): il verdetto (qmdj) lo da' la bilancia; "cascata" = cosa avrebbe detto la vecchia cascata, per contare in avanti.
     righe.push({ cross: t.cross, lio: t.signal, forza: t.forza || '', trend: tr, seed: t.seed, qmdj: u.dir || null, da: u.da || null, cascata: u.cascata === undefined ? null : u.cascata, motivo: u.motivo || null, flusso: flussoTesto(Q, ch),
-      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, bilancia: bil });
+      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, bilancia: bil });
   }
   // S80 (28/11/2026, Edu: "Vale la pena usare il qimen quando Lio tace, fallo"): il verdetto del qimen (bilancia) scritto PRIMA dell'entrata
   // anche sui cross dove Lio e' fermo (nessun trade di Lio nel registro del giorno), col trend EMA consolidato e il seme non sul bordo.
@@ -39,9 +59,10 @@ function aggiorna(reg, data, DIR, feed) {
       if (!r || r.status !== 'ok' || conLio[r.cross] || r.seedFragile === true || r.emaConsolidated === false || !r.branch) continue;
       const tr = r.direction === 'up' ? 'LONG' : r.direction === 'down' ? 'SHORT' : null; if (!tr) continue;
       const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), r.branch); if (!ch) continue;
+      const fila = filaTrend(DIR, r.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
       const b = Q.bilancia ? Q.bilancia(ch, tr) : null; if (!b) continue;
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
-        segue: b.dir ? b.dir === tr : null, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
+        segue: b.dir ? b.dir === tr : null, fila: fila, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
     } } catch (e) {}
   arch[data] = { scritto: new Date().toISOString(), regole: regole, trades: righe, fermi: fermi };
   fs.writeFileSync(file, JSON.stringify(arch, null, 1));
