@@ -1,9 +1,73 @@
 {
- "data": "2026-11-27",
- "generato": "2026-11-29T07:57:04.347Z",
+ "data": "2026-11-30",
+ "generato": "2026-11-30T00:12:55.544Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
- "trades": [],
+ "trades": [
+  {
+   "cross": "EURUSD",
+   "dir": "LONG",
+   "forza": "forte",
+   "forza_lio": "forte",
+   "qmdj": "accordo",
+   "seconda": {
+    "livello": 1.0922,
+    "pip": 11.3,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   }
+  },
+  {
+   "cross": "GBPUSD",
+   "dir": "LONG",
+   "forza": "media",
+   "forza_lio": "media",
+   "qmdj": "accordo",
+   "seconda": {
+    "livello": 1.30829,
+    "pip": 13,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   }
+  },
+  {
+   "cross": "AUDUSD",
+   "dir": "LONG",
+   "forza": "forte-lotto-minimo",
+   "forza_lio": "forte",
+   "qmdj": "muto",
+   "seconda": {
+    "livello": 0.66383,
+    "pip": 9.8,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   }
+  },
+  {
+   "cross": "USDCAD",
+   "dir": "LONG",
+   "forza": "media",
+   "forza_lio": "media",
+   "qmdj": "accordo",
+   "seconda": {
+    "livello": 1.42419,
+    "pip": 11.6,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   }
+  },
+  {
+   "cross": "EURJPY",
+   "dir": "LONG",
+   "forza": "debole",
+   "forza_lio": "debole",
+   "qmdj": "muto"
+  }
+ ],
  "saltati": [],
  "qimen_lio_fermo": [],
  "qimen_all_ea": true

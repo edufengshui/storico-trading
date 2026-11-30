@@ -1,6 +1,6 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-11-29 07:57 GMT · feed del 2026-11-27 · trade proposti oggi: 0 · esiti compilati stanotte: 0
+Aggiornato: 2026-11-30 00:12 GMT · feed del 2026-11-30 · trade proposti oggi: 5 (EURUSD LONG, GBPUSD LONG, AUDUSD LONG, USDCAD LONG, EURJPY LONG) · esiti compilati stanotte: 0
 
 ## Statistica dal 2026-09-15
 
@@ -17,7 +17,7 @@ Aggiornato: 2026-11-29 07:57 GMT · feed del 2026-11-27 · trade proposti oggi: 
 | Mese 2026-10 | 65 | 31 | 33 | 48,4% | -189 |
 | Mese 2026-11 | 47 | 27 | 18 | 60% | +539 |
 
-Trade ancora senza esito: 10. Un trade a 0 pip non conta ne' come vinto ne' come perso.
+Trade ancora senza esito: 15. Un trade a 0 pip non conta ne' come vinto ne' come perso.
 
 Trade perdenti del report:
 

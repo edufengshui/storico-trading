@@ -163,5 +163,185 @@
   "scritto": "2026-11-27T00:13:00.513Z",
   "regole": "c68563c1",
   "trades": []
+ },
+ "2026-11-30": {
+  "scritto": "2026-11-30T00:12:55.443Z",
+  "regole": "3dc53353",
+  "trades": [
+   {
+    "cross": "EURUSD",
+    "lio": "LONG",
+    "forza": "forte",
+    "trend": "SHORT",
+    "seed": 109,
+    "qmdj": "LONG",
+    "da": "bilancia",
+    "cascata": "LONG",
+    "motivo": "Bilancia: per \"segue\" 0, per \"non segue\" 1 -> non segue · PER SEGUE: niente · PER NON SEGUE: DsHs (ZF e TY paralleli): il giorno genera l'ora",
+    "flusso": "ZF e TY nello stesso palazzo",
+    "verso": "accordo",
+    "segueForte": false,
+    "bilancia": {
+     "qmdj": "LONG",
+     "long_qmdj": 1,
+     "short_qmdj": 0,
+     "long": 3,
+     "short": 0,
+     "dir": "LONG",
+     "voci": [
+      "LONG 1 | DsHs (ZF e TY paralleli): il giorno genera l'ora -> non segue",
+      "LONG 2 | Lio forte"
+     ],
+     "verso": "per Lio"
+    }
+   },
+   {
+    "cross": "GBPUSD",
+    "lio": "LONG",
+    "forza": "media",
+    "trend": "SHORT",
+    "seed": 130,
+    "qmdj": "LONG",
+    "da": "bilancia",
+    "cascata": "LONG",
+    "motivo": "Bilancia: per \"segue\" 1, per \"non segue\" 5 -> non segue · PER SEGUE: ZFTY: ora bloccata da una combinazione · PER NON SEGUE: ZFTY: l'ora controlla il giorno; DsHs: il giorno controlla l'ora (反侮); lo ZF (Jia) in Gen sta sopra Xin: lo ZF e' indebolito ; la porta Open nel palazzo dello ZF (Gen) e' in tomba: lo ZF ha meno energia ; ZF in Gen toccato dai vuoti del giorno",
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY",
+    "verso": "accordo",
+    "segueForte": false,
+    "bilancia": {
+     "qmdj": "LONG",
+     "long_qmdj": 5,
+     "short_qmdj": 1,
+     "long": 6,
+     "short": 1,
+     "dir": "LONG",
+     "voci": [
+      "LONG 1 | ZFTY: l'ora controlla il giorno -> non segue",
+      "SHORT 1 | ZFTY: ora bloccata da una combinazione -> segue",
+      "LONG 1 | DsHs: il giorno controlla l'ora (反侮) -> non segue",
+      "LONG 1 | lo ZF (Jia) in Gen sta sopra Xin: lo ZF e' indebolito ",
+      "LONG 1 | la porta Open nel palazzo dello ZF (Gen) e' in tomba: lo ZF ha meno energia ",
+      "LONG 1 | ZF in Gen toccato dai vuoti del giorno -> non segue",
+      "LONG 0 | View in Dui: il cross tende a salire — ma View e' indebolita, non spinge",
+      "- | contro View: Dui e' debole nel mese",
+      "LONG 1 | Lio media"
+     ],
+     "verso": "per Lio"
+    }
+   },
+   {
+    "cross": "AUDUSD",
+    "lio": "LONG",
+    "forza": "forte",
+    "trend": "SHORT",
+    "seed": 66,
+    "qmdj": null,
+    "da": "bilancia",
+    "cascata": "SHORT",
+    "motivo": "Bilancia: per \"segue\" 2, per \"non segue\" 2 -> alla pari, fermo · PER SEGUE: ZFTY: l'ora controlla il giorno · ponte Birth: passamano, vince il giorno; ZFTY: View clasha la controparte · PER NON SEGUE: la porta Injury nel palazzo dello ZF (Kun) e' in tomba: lo ZF ha meno energia ; lo stelo del Commander (Gui) clasha il suo palazzo (Kun): lo ZF ha meno energia ",
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY",
+    "verso": "muto",
+    "segueForte": false,
+    "bilancia": {
+     "qmdj": null,
+     "long_qmdj": 2,
+     "short_qmdj": 2,
+     "long": 4,
+     "short": 2,
+     "dir": "LONG",
+     "voci": [
+      "SHORT 1 | ZFTY: l'ora controlla il giorno · ponte Birth: passamano, vince il giorno -> segue",
+      "SHORT 1 | ZFTY: View clasha la controparte -> segue",
+      "LONG 1 | la porta Injury nel palazzo dello ZF (Kun) e' in tomba: lo ZF ha meno energia ",
+      "LONG 1 | lo stelo del Commander (Gui) clasha il suo palazzo (Kun): lo ZF ha meno energia ",
+      "LONG 2 | Lio forte"
+     ],
+     "verso": "per Lio"
+    }
+   },
+   {
+    "cross": "USDCAD",
+    "lio": "LONG",
+    "forza": "media",
+    "trend": "SHORT",
+    "seed": 142,
+    "qmdj": "LONG",
+    "da": "bilancia",
+    "cascata": "LONG",
+    "motivo": "Bilancia: per \"segue\" 1, per \"non segue\" 5 -> non segue · PER SEGUE: ZFTY: ora bloccata da una combinazione · PER NON SEGUE: ZFTY: l'ora controlla il giorno; DsHs: il giorno controlla l'ora (反侮); lo ZF (Jia) in Gen sta sopra Xin: lo ZF e' indebolito ; la porta Open nel palazzo dello ZF (Gen) e' in tomba: lo ZF ha meno energia ; ZF in Gen toccato dai vuoti del giorno",
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY",
+    "verso": "accordo",
+    "segueForte": false,
+    "bilancia": {
+     "qmdj": "LONG",
+     "long_qmdj": 5,
+     "short_qmdj": 1,
+     "long": 6,
+     "short": 1,
+     "dir": "LONG",
+     "voci": [
+      "LONG 1 | ZFTY: l'ora controlla il giorno -> non segue",
+      "SHORT 1 | ZFTY: ora bloccata da una combinazione -> segue",
+      "LONG 1 | DsHs: il giorno controlla l'ora (反侮) -> non segue",
+      "LONG 1 | lo ZF (Jia) in Gen sta sopra Xin: lo ZF e' indebolito ",
+      "LONG 1 | la porta Open nel palazzo dello ZF (Gen) e' in tomba: lo ZF ha meno energia ",
+      "LONG 1 | ZF in Gen toccato dai vuoti del giorno -> non segue",
+      "LONG 0 | View in Dui: il cross tende a salire — ma View e' indebolita, non spinge",
+      "- | contro View: Dui e' debole nel mese",
+      "LONG 1 | Lio media"
+     ],
+     "verso": "per Lio"
+    }
+   },
+   {
+    "cross": "EURJPY",
+    "lio": "LONG",
+    "forza": "debole",
+    "trend": "SHORT",
+    "seed": 174,
+    "qmdj": null,
+    "da": "bilancia",
+    "cascata": "SHORT",
+    "motivo": "Bilancia: per \"segue\" 2, per \"non segue\" 2 -> alla pari, fermo · PER SEGUE: ZFTY: l'ora controlla il giorno · ponte Birth: passamano, vince il giorno; ZFTY: View clasha la controparte · PER NON SEGUE: la porta Injury nel palazzo dello ZF (Kun) e' in tomba: lo ZF ha meno energia ; lo stelo del Commander (Gui) clasha il suo palazzo (Kun): lo ZF ha meno energia ",
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY",
+    "verso": "muto",
+    "segueForte": false,
+    "bilancia": {
+     "qmdj": null,
+     "long_qmdj": 2,
+     "short_qmdj": 2,
+     "long": 3,
+     "short": 2,
+     "dir": "LONG",
+     "voci": [
+      "SHORT 1 | ZFTY: l'ora controlla il giorno · ponte Birth: passamano, vince il giorno -> segue",
+      "SHORT 1 | ZFTY: View clasha la controparte -> segue",
+      "LONG 1 | la porta Injury nel palazzo dello ZF (Kun) e' in tomba: lo ZF ha meno energia ",
+      "LONG 1 | lo stelo del Commander (Gui) clasha il suo palazzo (Kun): lo ZF ha meno energia ",
+      "LONG 1 | Lio debole"
+     ],
+     "verso": "per Lio"
+    }
+   }
+  ],
+  "fermi": [
+   {
+    "cross": "NZDUSD",
+    "trend": "SHORT",
+    "seed": 54,
+    "qmdj": null,
+    "long": 2,
+    "short": 2,
+    "scarto": 0,
+    "segue": null,
+    "voci": [
+     "SHORT 1 | ZFTY: l'ora controlla il giorno · ponte Birth: passamano, vince il giorno -> segue",
+     "SHORT 1 | ZFTY: View clasha la controparte -> segue",
+     "LONG 1 | la porta Injury nel palazzo dello ZF (Kun) e' in tomba: lo ZF ha meno energia ",
+     "LONG 1 | lo stelo del Commander (Gui) clasha il suo palazzo (Kun): lo ZF ha meno energia "
+    ],
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY"
+   }
+  ]
  }
 }
