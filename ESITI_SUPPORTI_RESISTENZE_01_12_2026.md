@@ -87,3 +87,19 @@ almeno una giornata):
 LETTURA DI CLAUDE: la fascia mensile cosi' misurata non distingue (quasi ogni prezzo ne ha una vicina, la meta' delle carte ci sta dentro). Il
 fan yin da solo da' un piccolo vantaggio contro il trend a 5 giorni in tutti e due i periodi; il livello non lo rafforza in modo stabile.
 Niente cablato.
+
+## AGGIUNTA S87 (01/12/2026, ore 16:45) — IL RIMBALZO AL TOCCO DEL LIVELLO (qmdj_lavoro/sr_tocco.js)
+Domanda: quando il prezzo TOCCA un livello durante la giornata (00-21), rimbalza piu' spesso che su un prezzo qualsiasi?
+Come: nove cross, sei anni, barre orarie (solo apertura e chiusura dell'ora). Livelli entro 1,5 giornate di cammino dall'apertura delle 00.
+Gara dal livello: rimbalzo di 0,25 (e 0,5) giornate prima di una rottura uguale. Pip a 2-4-8 ore e fino alle 21 dalla chiusura dell'ora del
+tocco. Base = livello finto (lo specchio dall'altra parte dell'apertura; per i tondi 25 e 75). 35.775 tocchi.
+ESITO (prima del 2024 · dal 2024, gara a 0,25): NESSUNA DIFFERENZA fra livelli veri e finti.
+- giornaliero veri 35,8% · 34,1% — finti 35,1% · 34,1%. Per forza: 4+ veri 35,0% · 33,4% contro finti 39,2% · 37,2% (i forti non meglio).
+- mensile sui corpi veri 35,6% · 33,2% — finti 38,2% · 36,6%.
+- tondi 00: 35,4% · 33,4%; 50: 35,6% · 33,7%; finti 25/75: 35,8% · 35,3%.
+- evidenti (massimo/minimo di ieri, 20 e 60 giorni) veri 35,7% · 35,6% — finti 34,4% · 37,7%. 60 giorni: 39,6% · 31,5% (non stabile).
+- pip dopo il tocco: fra -1 e +2 di media in tutte le famiglie, veri come finti.
+- livello davanti al trend o alle spalle: nessuna differenza stabile fra veri e finti.
+(Il 35% e non 50% viene dal fatto che l'ora del tocco chiude gia' oltre il livello; vale uguale per veri e finti.)
+LIMITE: lo storico ha solo apertura e chiusura dell'ora. Un rimbalzo di pochi minuti dentro l'ora (l'ombra della candela) qui non si vede.
+Niente cablato. Resta la strada dei 5-10 livelli segnati a occhio da Edu su EURUSD.
