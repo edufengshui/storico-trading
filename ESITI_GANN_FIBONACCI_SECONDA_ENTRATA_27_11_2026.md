@@ -244,3 +244,16 @@ DOMANDE APERTE A EDU: un HS in un palazzo vuoto del giorno puo' controllare il D
   sull'ora; non guarda lo STATO del Tai Sui nella carta (palazzo, vuoto, clash, chi lo tocca) ne' la giornata intera.
 - SPUNTO: nel 2026 (anno Bing Wu) varie ore grandi mai spiegate sono ore Wu, il ramo dell'anno: USDCAD 07/10 Geng Wu (42 con, carta ore 4 in
   attesa), USDCAD 14/10 e EURJPY 14/10 Jia Wu, USDJPY 11/09 Wu Wu. Le 11-13 GMT sono anche l'ora dei dati americani d'estate (12:30 GMT).
+
+## 15. 01/12/2026 (S87) — Edu torna alle carte per le ORE ("ho trovato corrispondenze fra le ore dentro la carta qimen e il push dello Short e del Long")
+CARTA ORE 6 — EURJPY 22/09/2026 (seme 180, Yi Hai, yin 3; trend LONG, sceso 23: NON SEGUE; Lio SHORT debole giusto; bilancia SHORT 6 a 3 giusta).
+Bazi: ora Yi Hai, giorno Ji Hai, mese Ding You, anno Bing Wu. ZF in Xun (Ji e Bing sopra Yi, Rice e Fowl, Rest in tomba; Ji = Jia Xu clasha Xun),
+TY in Gen (Yi sopra Ren, Assistant, Shocking; autopenalita' Chen-Chen). DS Ji in Xun con lo ZF, HS Yi in Gen col TY. Zhi Shi Death in Kan (Wu sopra
+Geng). View in Qian di fronte allo ZF. Vuoti del giorno Chen Si (Xun TUTTO vuoto), dell'ora Shen You.
+Ore: Yi Chou 01-03 16 con; Bing Yin 03-05 10 con; WU CHEN 07-09 65 CONTRO; Geng Wu 11-13 17 con; Xin Wei 13-15 27 contro; Ren Shen 15-17 14 con.
+Nessuna forma di qmdj_ore.js segna Wu Chen. Nella stessa ora USDJPY 22/09 fa 50 contro il suo trend LONG (movimento dello yen).
+Lettura di Claude, DA VALIDARE: Chen e' il ramo di Xun (palazzo dello ZF, vuoto): riempie il vuoto e clasha lo Xu del Commander (Jia Xu Ji), cioe'
+fa scattare il clash di Ji col suo palazzo gia' scritto nella carta; lo stelo Wu sta nel cielo di Kan con lo Zhi Shi Death, il palazzo che genera
+Xun. Contro: Chen sta anche nella stella Assistant in Gen col TY (autopenalita' con Ren). DOMANDA A EDU IN ATTESA: "Wu Chen la leggi cosi'?".
+In pagina "Carte OAP" in cima (versione 1796140246-3bc9). Candidate rimaste: USDJPY 14/10 (Ding You 59 contro, giornata 2 pip), EURJPY 02/10
+(Xin Wei 78 contro e Wu Chen 44 con, giornata 4 pip), EURUSD 15/10 (Xin Chou 46 contro), USDJPY 22/09 (Wu Chen 50 contro, giornata 1 pip).

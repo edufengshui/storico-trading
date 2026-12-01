@@ -122,3 +122,13 @@ ESITO (gara a 0,1 · 0,15 · 0,25): TUTTI I VERI 44,2% · 46,3% · 47,0% — TUT
 LETTURA DI CLAUDE: anche col quarto d'ora, comprare al supporto e vendere alla resistenza calcolati dal software non rende piu' che farlo
 su un prezzo qualsiasi. Lo spunto del giornaliero davanti al trend va rivisto con altri cross a 15 minuti prima di dirlo a Edu come uso.
 Niente cablato.
+EDU (01/12, 16:45): "Lascerei questa strada". STRADA DEI SUPPORTI E RESISTENZE CHIUSA: non riaprire senza una sua richiesta.
+
+## AGGIUNTA S87 (01/12/2026, ore 17:10) — LE CARTE FAN YIN E' MEGLIO NON TRADARLE? (domanda di Edu) — NO
+Trade di Lio (base /tmp/sr_fy.json di sr_fanyin.js; prima del 2024 · dal 2024):
+- NON fan yin: 67,3% (2.013) 20,3 pip a trade · 64,8% (2.026) 17,0 pip a trade;
+- FAN YIN: 68,4% (244) 21,4 pip a trade, +5.233 · 64,1% (273) 15,9 pip a trade, +4.330. Come gli altri giorni.
+- fan yin totale: 70,6% (51) · 59,0% (39), comunque in guadagno (+793 · +455); di stelle e steli 67,9% (193) · 65,0% (234).
+- per forza di Lio: forte 78,5% · 72,6% (non fan yin 78,7% · 71,9%); media 64,6% · 55,6% (64,1% · 60,3%); debole 55,2% · 61,4% (51,5% · 58,4%).
+- Lio contro il trend in fan yin: 69,7% (122) · 68,6% (140); Lio col trend in fan yin: 67,2% (122) · 59,4% (133) (non fan yin 68,8% · 64,9%).
+Togliere i giorni fan yin costerebbe +9.563 pip in sei anni. Niente cablato.
