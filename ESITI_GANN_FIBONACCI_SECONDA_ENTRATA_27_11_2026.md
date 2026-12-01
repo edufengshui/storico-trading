@@ -333,3 +333,13 @@ del di pan dello stesso palazzo, e ramo dell'ora che clasha un ramo del palazzo 
 cmdLegatoAttivaTYattivo = PROVA DI CLAUDE (non dettata): in piu' stelo dell'ora nel cielo di un palazzo e diverso dallo stelo del Commander.
 MISURA (ora_campo.js, prima del 2024 · dal 2024): cmdLegatoAttivaTY 301 · 257 ore, contro il trend 51% · 44% (tutte 49% · 47%); la prova di Claude
 252 · 210 ore, 51% · 43%. Da sole non separano. Detto a Edu.
+
+CARTA ORE 9 (S89, 01/12 sera) — EURJPY 29/09/2026 (seme 178, Ding You, yin 4; trend SHORT, sceso 51: SEGUE; Lio LONG debole sbagliato; bilancia
+SHORT 4 a 0 giusta). Bazi: ora Ding You, giorno Bing Wu, mese Ding You, anno Bing Wu. ZF in Dui (Xin sopra Ding, Grass, Rest = Zhi Shi; Xin = Jia
+Wu; ramo del mese e dell'ora You), TY in Li (Ding sopra Ren, Pillar, Shocking: Ding-Ren legato): TY controlla ZF. DS Bing nel cielo di Kun (Open,
+Heart; Bing = anche Tai Sui), HS Ding nel cielo di Li col TY. View in Zhen. Vuoti del giorno Yin Mao (Zhen tutto; Gen non vuoto: Yin yang, Gui yin
+nel di pan), dell'ora Chen Si (Xun tutto).
+Ore: Ren Chen 07-09 32 con; Gui Si 09-11 12 con; Yi Wei 13-15 20 contro; BING SHEN 15-17 54 CON; Ding You 17-19 12 contro. Nessuna forma segna Bing Shen.
+Lettura di Claude, DA VALIDARE: specchio della carta ore 8 (li' Commander legato e l'ora accende il TY: non segue). Qui il TY e' legato (Ding-Ren
+in Li) e Bing Shen, ora del DS completa in Kun (Bing nel cielo, Shen ramo di Kun), accende il palazzo che genera lo ZF: segue. Non torna: Bing
+si combina con Xin del Commander (Bing-Xin), e Ren Chen (32 con) non spiegata. DOMANDA A EDU IN ATTESA. In pagina "Carte OAP" in cima.
