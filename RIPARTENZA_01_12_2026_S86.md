@@ -49,3 +49,12 @@ davanti entro una giornata, ogni forza: 49% (192) · 45% (264), vicino al giro 1
 Fan yin + livello DEBOLE (forza < 2, il caso di EURUSD 01/12): 33% (36) · 42% (67), contro il trend a 5 giorni 58% · 59%; ma fan yin +
 livello forte (>= 2): 53% (156) · 46% (197), cioe' il contrario di quel che la logica chiede: 103 carte, Claude non si fida.
 Fan yin SENZA livelli davanti: 43% (80) · 47% (36), giro 23% · 25%. Niente cablato; detto a Edu, in attesa della sua risposta.
+
+## AGGIUNTA (01/12, ore 12:40) — LIVELLI SUI CORPI DELLE CANDELE MENSILI
+Edu ha mandato il grafico MENSILE di EURUSD: "Vedo supporti forti qui fra gennaio e febbraio 2020" (le ombre dei mesi bucano sotto, i corpi
+chiudono fra 1,09 e 1,10). Lui i livelli li legge sul mensile e sui corpi, non sui minimi giornalieri. Fatto e pushato (storico-trading):
+supporti_resistenze.js ha livelliMese (fascia larga una giornata attorno alle chiusure di mese, forza = chiusure dentro, meta' ogni 36 mesi);
+il registro scrive anche sr.mese e nel testo "sul mensile: ...", senza voto; bilancia invariata. EURUSD 01/12: prezzo DENTRO la fascia
+mensile 1,0832-1,0890, forza 3,9, sette chiusure di mese. Conto dal 2021 (qmdj_lavoro/sr_mese_conto.js): niente di stabile, nemmeno col
+fan yin (dettaglio negli ESITI). LIMITI DETTI A EDU: lo storico parte da febbraio 2020 (il 2019 del suo grafico manca; il Worker da' solo
+barre orarie: per andare indietro serve o una modifica al Worker o un file esportato da MT4); il conto guarda la singola giornata 00-21.
