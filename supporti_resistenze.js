@@ -109,6 +109,10 @@ function mensileCsv(DIR, cross) {
   const k = DIR + '|' + cross; if (_mens[k]) return _mens[k]; const o = {};
   try { for (const r of fs.readFileSync(path.join(DIR, 'mensile', cross + '.csv'), 'utf8').split(/\r?\n/)) { const c = r.split(','); if (c.length < 6) continue;
       const m = c[0].slice(0, 4) + '-' + c[0].slice(5, 7), hi = +c[3], lo = +c[4], ch = +c[5]; if (isFinite(ch) && ch > 0) o[m] = { m, hi, lo, c: ch }; } } catch (e) {}
+  // candele monche (S86, GBPUSD di Edu: da 2026.06 salta a 2026.11, e novembre ha 77 pip di escursione): l'ultima riga del file e' il mese
+  // in corso al momento dell'esportazione, e un mese che viene dopo un buco e' incompleto. Si tolgono; quei mesi li danno le barre orarie.
+  const ks = Object.keys(o).sort(), prec = m => { const y = +m.slice(0, 4), q = +m.slice(5, 7); return q === 1 ? (y - 1) + '-12' : y + '-' + String(q - 1).padStart(2, '0'); };
+  const via = ks.filter((m, i) => i === ks.length - 1 || (i > 0 && !o[prec(m)])); for (const m of via) delete o[m];
   return (_mens[k] = o);
 }
 function testoMese(L, cross) {
