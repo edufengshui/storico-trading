@@ -300,3 +300,12 @@ cielo del palazzo del TY, come nella carta.
 MISURA (qmdj_lavoro/ora_campo.js con CAMPO=..., ore 01-19 GMT, prima del 2024 · dal 2024): attivaCmdGeneraTY 56 · 50 ore, contro il trend 50% · 50%,
 media dell'ora -2,8 · +0,3 pip: da sola neutra. Con DS e HS col TY: 5 · 4 ore, contro il trend 80% · 75%, media dell'ora -20,0 · -8,5 pip.
 POCHISSIMI CASI: da raccogliere con altre carte, non da usare.
+LETTURA DI EDU sul ritorno di Ren Yin (01/12, 17:31): "Xin e' lo stelo del Tien Pan quindi e' attivo. Ren Yin invece e' passivo tiene a se' e
+richiama." -> lo stelo dell'ora nel CIELO (tian pan) del palazzo dello ZF e' ATTIVO (agisce: qui versa nel TY, contro il trend); lo stelo dell'ora
+nel DI PAN del palazzo dello ZF e' PASSIVO (trattiene e richiama: qui torna col trend). Vale per leggere ogni ora: guardare in quale piano sta lo stelo.
+CABLATO in trading/qmdj_ore.js (indicazione, pushato): richiamaCmd = stelo dell'ora nel di pan (non nel cielo) del palazzo dello ZF, ramo dell'ora
+ramo di quel palazzo, ZF genera il TY. Sulla carta: Xin Chou "attiva", Ren Yin "richiama".
+MISURA (prima del 2024 · dal 2024). richiamaCmd da sola (ora_campo.js): 76 · 92 ore, contro il trend 49% · 49%: neutra. attivo_passivo.js (ora dopo
+un'ora di almeno 10 pip: torna indietro?): ogni ora 49% · 49%, ritorno medio 0,1 · 0,6 pip; ora PASSIVA 58% (36) · 38% (29), non stabile; ora PASSIVA
+SUBITO DOPO l'ora ATTIVA: 6 · 2 casi, torna 67% · 100%, ritorno medio 17,0 · 18,0 pip (GBPUSD 29/06/2020, AUDUSD e USDCAD 26/02/2021, USDCAD e NZDUSD
+27/01/2022, USDJPY 11/09/2023, USDCHF 01/04/2024, EURUSD 15/10/2026). POCHISSIMI CASI.
