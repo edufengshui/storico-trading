@@ -271,3 +271,24 @@ forte del giorno 5% · 13% (tutte 12%). POCHI CASI, stesso verso nei due periodi
 1 contro, EURUSD 11/03 Geng Shen 17 con, NZDUSD 02/04 Wu Yin 10 con, EURJPY 22/09 Wu Chen 65 contro.
 NON PUSHATO: in questa sessione il push su trading e storico-trading e' rifiutato (repo non autorizzati nella sessione). Il cambio a
 qmdj_ore.js e' solo nella copia locale: VA RIFATTO O PUSHATO nella prossima chat.
+
+CARTA ORE 7 — EURUSD 15/10/2026 (seme 111, Ren Yin, yin 3; trend SHORT, salito 24: NON SEGUE; Lio LONG forte giusto; ZFTY "segue" sbagliato).
+Bazi: ora Ren Yin, giorno Ren Xu, mese Wu Xu, anno Bing Wu. ZF in Gen (Xin sopra Ren, Hero, Death; Xin = Jia Wu), TY in Dui (Ren sopra Gui,
+Official, Injury) con DS e HS (tutti e due Ren). Zhi Shi = View in Kan (Yi sopra Geng, Assistant). Vuoti del giorno Zi Chou (Kan tutto), dell'ora
+Chen Si. Ore: XIN CHOU 01-03 46 CONTRO; Ren Yin 03-05 24 con; Gui Mao 05-07 8 con; poi niente sopra 10.
+Lettura di Claude, DA VALIDARE: ZF genera TY (il TY drena lo ZF, come EURUSD 05/10), DS e HS col TY; il flusso verso View non arriva perche' Kan
+e' vuoto e untimely; Xin Chou e' l'ora propria del Commander completa nel suo palazzo (stelo nel cielo di Gen, ramo di Gen): lo accende e lui
+versa nel TY. Ren Yin (ritorno di 24): non spiegata. DOMANDE A EDU IN ATTESA: "Xin Chou la leggi cosi'? E il ritorno di Ren Yin?".
+In pagina "Carte OAP" in cima.
+CORREZIONE DI EDU (01/12, 17:14) a "Gen vuoto a meta'": "Intanto chiariamo che non esiste 'vuoto a meta'' nel qimen. Quando un palazzo ha due
+rami di cui uno e' vuoto e l'altro no, per sapere se l'intero palazzo e' vuoto o no si vede lo stelo nel dipan. Se corrisponde come Yin e yang al
+ramo vuoto allora l'intero palazzo e' vuoto."
+GIA' IN ARCHIVIO: vuoto() di qmdj.js (ZFTY e DsHs, vuoti dell'ora) lo faceva gia'. NON lo facevano: la voce della bilancia "ZF toccato dai vuoti del
+giorno" (contava ogni ramo vuoto) e vuotoP di qmdj_ore.js. NON SCRIVERE PIU' "vuoto a meta'" nelle carte: dire vuoto o non vuoto con la regola.
+CABLATO (pushato): qmdj.js (uguale nei due repo): la voce diventa "ZF vuoto del giorno ... (lo stelo del di pan ha la polarita' del ramo vuoto)"
+e c'e' solo se la polarita' corrisponde (QMDJ_BIL_VUOTO_DIPAN=false rimette la vecchia); qmdj_ore.js: palVuoto() usata da vuotoP e da eliminaCmd
+(QMDJ_ORE_VUOTO_DIPAN=false). EURUSD 15/10: Gen ha Chou (yin) vuoto e Ren (yang) nel di pan -> NON vuoto; bilancia da LONG 2 a 1 a PARITA' 1 a 1.
+MISURA (qmdj_lavoro/vuoto_dipan.js, prima del 2024 · dal 2024): bilancia su tutte le carte 52,6% +6.357 · 52,7% +5.348 -> 52,7% +6.908 · 52,6%
++5.534. ZF con un ramo vuoto e di pan di polarita' DIVERSA (non vuoto): il mercato segue 49,6% (127) · 49,0% (96): neutro, come deve. ZF TUTTO vuoto:
+segue 45,0% (262) · 46,8% (267). ZF con un ramo vuoto e di pan della STESSA polarita' (vuoto per la regola): segue 55,6% (135) · 51,9% (154): NON
+si comporta come il tutto vuoto. Detto a Edu. Le ore che eliminano il Commander restano 21 · 23 (stessi numeri).
