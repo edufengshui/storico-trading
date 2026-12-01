@@ -41,3 +41,11 @@ NON accendere il voto senza una sua decisione: i conti dicono che oggi costa.
   carte del 30/11 da portare) e di S84, S83, S82, S81, S80.
 - Controllo in piu' il 02/12: nelle righe di qmdj_live.json c'e' il campo "sr" e fra le voci della bilancia "supporti e resistenze"?
   L'app la mostra fra le voci?
+
+## AGGIUNTA (01/12, ore 12:25) — FAN YIN + LIVELLO DAVANTI
+Edu: "Se un supporto anche non solidissimo coincide con una carta Fan Yin come l'abbiamo vista prima, un pivot e' quasi certo".
+Conto (qmdj_lavoro/sr_fanyin.js; segue il trend, prima del 2024 · dal 2024): fan yin da solo 47% (272) · 45% (300); fan yin + livello
+davanti entro una giornata, ogni forza: 49% (192) · 45% (264), vicino al giro 16% · 16% (tutte le carte 20% · 17%): NON e' quasi certo.
+Fan yin + livello DEBOLE (forza < 2, il caso di EURUSD 01/12): 33% (36) · 42% (67), contro il trend a 5 giorni 58% · 59%; ma fan yin +
+livello forte (>= 2): 53% (156) · 46% (197), cioe' il contrario di quel che la logica chiede: 103 carte, Claude non si fida.
+Fan yin SENZA livelli davanti: 43% (80) · 47% (36), giro 23% · 25%. Niente cablato; detto a Edu, in attesa della sua risposta.
