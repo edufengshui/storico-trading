@@ -114,6 +114,10 @@ async function main() {
   // giorno del feed in un file piccolo, segnali.json, che l'EA legge. Solo cross, verso e forza: niente dottrina.
   // S75 (24/11/2026, Edu: "Procedi col sistema unito (Lio + qimen)"): prima il verdetto del QMDJ unito sui trade di Lio del giorno
   // (qmdj_live.json, scritto prima dell'entrata e mai riscritto), poi i segnali: lotto pieno solo sui forti col QMDJ d'accordo.
+  // S84 (01/12/2026): il contatore dei pip, la fila col trend e il campo medio leggevano orario_live.json PRIMA che arrivassero le barre
+  // della giornata appena chiusa (il file si aggiornava solo in fondo, nel confronto): il contatore era indietro di un giorno. Qui si
+  // scaricano subito le ultime barre orarie di ogni cross. Se fallisce si va avanti coi prezzi che ci sono.
+  if (!weekend && !process.argv[2]) { try { await orarioVeloce(feed); } catch (e) { console.log('ORARIO VELOCE FALLITO: ' + e.message); } }
   let qmGiorno = null, QR = null;
   try { QR = require(path.join(DIR, 'qmdj_registro.js'));
     if (!weekend) { qmGiorno = QR.aggiorna(reg, feed.date, DIR, feed);
@@ -131,7 +135,7 @@ async function main() {
     try {
       const orario = JSON.parse(fs.readFileSync(path.join(DIR, 'orario_live.json'), 'utf8'));
       trades.forEach(t => {
-        if ((t.forza_lio || 'forte') === 'debole') return;
+        if ((t.forza_lio || 'forte') === 'debole' || t.origine) return;   // S84: niente seconda entrata dove ha deciso il qimen
         const row = (feed.rows || []).find(r => r.cross === t.cross), cm = campoMedio(orario[t.cross], feed.date);
         if (!row || !(row.price > 0) || !cm) return;
         const jpy = /JPY$/.test(t.cross), s = t.dir === 'LONG' ? 1 : -1;
@@ -148,7 +152,10 @@ async function main() {
     const segnali = { data: feed.date, generato: new Date().toISOString(), entrata_gmt: '01:00', uscita_gmt: '21:00',
       trades: weekend ? [] : trades, saltati: (weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno),
       // S80 (28/11/2026): il qimen dove Lio e' fermo, per l'app e per contare in avanti. Da S81 gli stessi stanno anche in "trades".
-      qimen_lio_fermo: qmFermi, qimen_all_ea: true };
+      qimen_lio_fermo: qmFermi, qimen_all_ea: true,
+      // S84 (01/12/2026): dove il qimen ha deciso AL POSTO di Lio (trend molto forte o valuta forte), per l'app.
+      qimen_decide: (weekend ? [] : trades).filter(t => t.origine === 'qimen-forza').map(t => { const l = lio.find(x => x.cross === t.cross) || {};
+        return { cross: t.cross, dir: t.dir, lio: t.lio, trend: l.trend || null, segue: l.trend ? l.trend === t.dir : null }; }) };
     fs.writeFileSync(path.join(DIR, 'segnali.json'), JSON.stringify(segnali, null, 1));
     require('child_process').execSync('git add segnali.json', { cwd: DIR, stdio: 'ignore' });
   } catch (e) { console.log('segnali.json non scritto: ' + e.message); }
@@ -252,6 +259,26 @@ async function main() {
     try { await confronto(feed); } catch (e) { console.log('CONFRONTO FALLITO: ' + e.message); }
   }
   console.log('feed ' + feed.date + ' · proposti ' + oggi.length + ' · esiti compilati ' + auto.scritti + ' · persi in elenco ' + out.length);
+}
+// S84 (01/12/2026): le ultime barre orarie (72 ore) di ogni cross dentro orario_live.json, PRIMA dei conti della notte.
+async function orarioVeloce(feed) {
+  const ORARIO = path.join(DIR, 'orario_live.json');
+  let orario; try { orario = JSON.parse(fs.readFileSync(ORARIO, 'utf8')); } catch (e) { return; }
+  let fatti = 0;
+  for (const r of (feed.rows || [])) {
+    if (!r || r.status !== 'ok' || !orario[r.cross]) continue;
+    try {
+      const pg = await (await fetch(WORKER_URL + 'page?symbol=' + r.cross + '&interval=1h&size=72', { cache: 'no-store' })).json();
+      if (pg && Array.isArray(pg.bars) && pg.bars.length) {
+        const m = {}; orario[r.cross].forEach(x => { m[x.t] = x; });
+        pg.bars.forEach(x => { if (x && x.t >= '2026-07-01' && Number.isFinite(x.o) && Number.isFinite(x.c)) m[x.t] = Object.assign({}, m[x.t], { t: x.t, o: x.o, c: x.c }); });
+        orario[r.cross] = Object.keys(m).sort().map(k => m[k]); fatti++;
+      }
+    } catch (e) { console.log(r.cross + ' orario veloce: ' + e.message); }
+    await new Promise(z => setTimeout(z, 8000));
+  }
+  if (fatti) fs.writeFileSync(ORARIO, JSON.stringify(orario));
+  console.log('orario veloce: ' + fatti + ' cross aggiornati');
 }
 // ---- CONFRONTO COL BACKTEST (S52, 02/10/2026) ----------------------------------------------
 // Il livello A dal vivo ha vinto 4 trade su 15 contro il 71% del backtest. Il Worker calcola il

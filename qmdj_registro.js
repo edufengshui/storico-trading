@@ -23,12 +23,13 @@ function filaTrend(DIR, cross, data, tr) {
     return n;
   } catch (e) { return 0; }
 }
-// S83 (30/11/2026, Edu: "lo ZF che e' l'indicatore del trend si deve rafforzare con l'incremento dei pip 'macinati' sul suo percorso.
-// Durante un periodo relativamente calmo azzeriamo il contatore. Ad ogni guadagno o perdita mettiamo i due valori, esempio +30/-90.
-// Facciamo contare i pip come una forza energetica che si aggiunge alla forza stagionale del palazzo dove sta lo ZF").
-// CONTATORE DEI PIP per cross, alla vigilia del giorno "data": pip saliti e pip scesi (chiusura delle 21 su chiusura delle 21) dall'ultimo
-// periodo calmo. I numeri che Edu non ha fissato sono di Claude: periodo calmo = la chiusura sta a meno di 1,5 escursioni giornaliere
-// mediane (40 giorni) dalla chiusura di 10 giorni prima -> il contatore si azzera. "forza" = (pip col trend - pip contro) in escursioni.
+// S84 (01/12/2026): CONTATORE DEI PIP DALLA NASCITA DEL TREND. Edu, guardando EURUSD (short nato il 20/08/2026: +644/-1438 pip al 30/11,
+// mentre il contatore di S83, azzerato a ogni pausa, leggeva +73/-228): "Assolutamente si" a contare dalla nascita e azzerare solo
+// quando il trend gira. Nascita = giorno dell'estremo (chiusure delle 21, lun-ven) da cui il tratto e' partito; il tratto GIRA quando la
+// chiusura torna indietro di QMDJ_PIP_GIRO (4) escursioni giornaliere mediane dall'ultimo estremo (numero di Claude, come nascita_trend.js).
+// forza = (pip nel verso del trend EMA - pip contro) / escursione giornaliera mediana (40 giorni). sale = lo stesso saldo col segno del
+// prezzo (positivo = il cross sale), per la forza delle valute. Tutto sui giorni PRIMA di data. Il contatore di S83 (periodo calmo) e' in git.
+const PIP_GIRO = 4;
 function contatorePip(DIR, cross, data, tr) {
   try {
     if (_orario === undefined) { try { _orario = JSON.parse(fs.readFileSync(path.join(DIR, 'orario_live.json'), 'utf8')); } catch (e) { _orario = null; } }
@@ -36,12 +37,37 @@ function contatorePip(DIR, cross, data, tr) {
     const fest = d => [0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()), by = {}, med = a => { const x = a.slice().sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
     for (const b of B) { const d = b.t.slice(0, 10), h = b.t.slice(11, 13), g = by[d] = by[d] || { hi: -1e9, lo: 1e9 }; g.hi = Math.max(g.hi, b.o, b.c); g.lo = Math.min(g.lo, b.o, b.c); if (h === '00') g.o = b.o; else if (h === '21') g.c = b.c; }
     const gg = Object.keys(by).sort().filter(d => d < data && !fest(d) && by[d].o != null && by[d].c != null); if (gg.length < 45) return null;
-    const C = gg.map(d => by[d].c), Rg = gg.map(d => by[d].hi - by[d].lo), pip = /JPY$/.test(cross) ? 100 : 10000; let up = 0, dn = 0, da = null, u = 0;
-    for (let i = 40; i < gg.length; i++) { u = med(Rg.slice(i - 40, i)); const m = C[i] - C[i - 1]; if (m > 0) up += m; else dn -= m; if (da == null) da = gg[i];
-      if (Math.abs(C[i] - C[i - 10]) < 1.5 * u) { up = 0; dn = 0; da = null; } }
-    const net = u ? (tr === 'LONG' ? up - dn : dn - up) / u : 0;
-    return { su: Math.round(up * pip), giu: Math.round(dn * pip), dal: da, forza: Math.round(net * 10) / 10, testo: '+' + Math.round(up * pip) + '/-' + Math.round(dn * pip) + (da ? ' dal ' + da : ' (azzerato)') };
+    const C = gg.map(d => by[d].c), Rg = gg.map(d => by[d].hi - by[d].lo), pip = /JPY$/.test(cross) ? 100 : 10000, P0 = 10;
+    let dir = 0, ext = P0, nato = P0, u = 0;
+    for (let j = P0 + 1; j < gg.length; j++) { u = med(Rg.slice(Math.max(0, j - 39), j + 1));
+      if (dir === 0) { if (Math.abs(C[j] - C[P0]) > PIP_GIRO * u) { dir = C[j] > C[P0] ? 1 : -1; ext = j; } }
+      else if ((C[j] - C[ext]) * dir > 0) ext = j;
+      else if ((C[ext] - C[j]) * dir > PIP_GIRO * u) { dir = -dir; nato = ext; ext = j; } }
+    if (!dir || !u) return { su: 0, giu: 0, dal: null, forza: 0, sale: 0, verso: null, testo: '+0/-0 (nessun tratto)' };
+    let up = 0, dn = 0; for (let k = nato + 1; k < gg.length; k++) { const m = C[k] - C[k - 1]; if (m > 0) up += m; else dn -= m; }
+    const sale = (up - dn) / u, net = tr === 'LONG' ? sale : -sale;
+    return { su: Math.round(up * pip), giu: Math.round(dn * pip), dal: gg[nato], fino: gg[gg.length - 1], verso: dir > 0 ? 'LONG' : 'SHORT', forza: Math.round(net * 10) / 10, sale: Math.round(sale * 10) / 10,
+      testo: '+' + Math.round(up * pip) + '/-' + Math.round(dn * pip) + ' dal ' + gg[nato] + ' (tratto ' + (dir > 0 ? 'LONG' : 'SHORT') + ')' };
   } catch (e) { return null; }
+}
+// S84 (01/12/2026): QUANDO DECIDE IL QIMEN AL POSTO DI LIO. Edu: "Oltre forza 12 interviene e decide il qimen. Se sotto 12, si vede se i
+// trade aperti sono tutti contro una valuta forte (esempio USD) e si fa la sommatoria della forza di USD in quei cross e se supera la
+// media di 12 il qimen interviene e decide." Poi: "Possiamo abbassare la media a 10". Letture di Claude, dette a Edu: "tutti contro una
+// valuta" = i trade di Lio del giorno che vendono quella valuta, almeno 2; forza della valuta sul cross = saldo dei pip del tratto nel
+// verso della valuta, in escursioni; "decide il qimen" = si entra nel verso della bilancia del qimen (campo bilancia.qmdj), a lotto 0,01;
+// se la bilancia e' in parita' non si entra. AVVISO DATO A EDU: nei sei anni Lio contro il trend a forza oltre 12 ha ragione 67% · 71%
+// (contatore_nascita_soglia.js), contro il dollaro forte su 5+ cross 68% · 67% (valuta_forte.js); dal vivo dal 12/11 5 su 18.
+const DECIDE_CROSS = 12, DECIDE_VALUTA = 10, DECIDE_MIN_TRADE = 2;
+function decideQimen(righe) {
+  const per = {};
+  for (const r of righe) { if (!r.pip || typeof r.pip.sale !== 'number' || !r.bilancia) continue;
+    const s = r.lio === 'LONG' ? 1 : -1, v = s > 0 ? r.cross.slice(3) : r.cross.slice(0, 3);   // la valuta che Lio vende
+    (per[v] = per[v] || []).push({ r, f: -s * r.pip.sale }); }
+  for (const r of righe) { if (!r.pip || !r.bilancia) continue;
+    if (r.pip.forza > DECIDE_CROSS) r.decide = { chi: 'qimen', dir: r.bilancia.qmdj || null, motivo: 'trend molto forte: forza ' + r.pip.forza + ' oltre ' + DECIDE_CROSS }; }
+  for (const v in per) { const g = per[v]; if (g.length < DECIDE_MIN_TRADE) continue; const m = g.reduce((a, x) => a + x.f, 0) / g.length; if (!(m > DECIDE_VALUTA)) continue;
+    for (const x of g) if (!x.r.decide) x.r.decide = { chi: 'qimen', dir: x.r.bilancia.qmdj || null,
+      motivo: g.length + ' trade di Lio contro ' + v + ' forte: forza media ' + (Math.round(m * 10) / 10) + ' oltre ' + DECIDE_VALUTA + ' (' + g.map(y => y.r.cross + ' ' + (Math.round(y.f * 10) / 10)).join(', ') + ')' }; }
 }
 function aggiorna(reg, data, DIR, feed) {
   const file = path.join(DIR, 'qmdj_live.json');
@@ -86,6 +112,7 @@ function aggiorna(reg, data, DIR, feed) {
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
         segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
     } } catch (e) {}
+  try { decideQimen(righe); } catch (e) {}   // S84: quando decide il qimen al posto di Lio
   arch[data] = { scritto: new Date().toISOString(), regole: regole, trades: righe, fermi: fermi };
   fs.writeFileSync(file, JSON.stringify(arch, null, 1));
   return arch[data];
@@ -122,14 +149,17 @@ function motivoNo(t, versoQm) {
   return null;
 }
 function segnaliTrades(lio, qm) {
-  const per = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; });
-  return lio.filter(t => !motivoNo(t, per[t.cross])).map(t => { const fl = t.forza || 'forte', v = per[t.cross] || 'manca';
-    return { cross: t.cross, dir: t.signal, forza: fl !== 'forte' ? fl : (v === 'accordo' ? 'forte' : 'forte-lotto-minimo'), forza_lio: fl, qmdj: v }; });
+  const per = {}, dec = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; if (r.decide) dec[r.cross] = r.decide; });
+  // S84: dove decide il qimen (trend molto forte o valuta forte) il trade va nel verso del qimen; se e' quello di Lio resta il trade di Lio.
+  return lio.filter(t => !motivoNo(t, per[t.cross]) && !(dec[t.cross] && !dec[t.cross].dir)).map(t => { const fl = t.forza || 'forte', v = per[t.cross] || 'manca', d = dec[t.cross];
+    if (d && d.dir !== t.signal) return { cross: t.cross, dir: d.dir, forza: 'qimen', forza_lio: fl, qmdj: 'decide', origine: 'qimen-forza', lio: t.signal, motivo: d.motivo };
+    const o = { cross: t.cross, dir: t.signal, forza: fl !== 'forte' ? fl : (v === 'accordo' ? 'forte' : 'forte-lotto-minimo'), forza_lio: fl, qmdj: v };
+    if (d) o.motivo = d.motivo + ' — il qimen conferma Lio'; return o; });
 }
-function segnaliSaltati(lio, qm) { const per = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; });
-  return lio.map(t => ({ t, m: motivoNo(t, per[t.cross]) })).filter(x => x.m).map(x => ({ cross: x.t.cross, dir: x.t.signal, forza_lio: x.t.forza || 'forte', motivo: x.m })); }
+function segnaliSaltati(lio, qm) { const per = {}, dec = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; if (r.decide) dec[r.cross] = r.decide; });
+  return lio.map(t => ({ t, m: motivoNo(t, per[t.cross]) || (dec[t.cross] && !dec[t.cross].dir ? dec[t.cross].motivo + ' — qimen in parita\', non si entra' : null) })).filter(x => x.m).map(x => ({ cross: x.t.cross, dir: x.t.signal, forza_lio: x.t.forza || 'forte', motivo: x.m })); }
 function segnaliFermi(qm) { return ((qm && qm.fermi) || []).filter(f => f.qmdj).map(f => ({ cross: f.cross, dir: f.qmdj, trend: f.trend, segue: f.segue, scarto: f.scarto })); }
-module.exports = { contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi };
+module.exports = { decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi };
 if (require.main === module) {   // prova a mano: node qmdj_registro.js AAAA-MM-GG
   global.window = global; const lj = require('lunar-javascript'); global.Solar = lj.Solar; global.Lunar = lj.Lunar;
   const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registro_live.json'), 'utf8')), qm = aggiorna(reg, process.argv[2], __dirname);
