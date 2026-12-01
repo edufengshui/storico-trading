@@ -17,7 +17,7 @@ Pagina "Carte OAP": slug 5ef71a7f-9123-48e2-8d52-fcc0c3cb1b44 (in S86 non toccat
 3. qmdj.js (uguale nei due repo): voce "supporti e resistenze" nella bilancia, SCRITTA SENZA VOTO. QMDJ_BIL_SR_PESO (0) le da' il voto
    "non segue" con ostacolo di forza >= QMDJ_BIL_SR_FORZA (3). Verificato che i verdetti della bilancia non cambiano (25/11-01/12).
 4. EURUSD 01/12 col calcolo nuovo (apertura 1,08836, giornata 57 pip): supporto 1,0879 a 5 pip, forza 0,8 (due massimi del 2024);
-   resistenza 1,0905 a 21 pip, forza 1,5. Il supporto forte piu' vicino sta a 1,0777 (107 pip sotto, forza 1,9, 8 rimbalzi) e 1,0737.
+   resistenza 1,0905 a 21 pip, forza 1,5. Sotto, i livelli piu' carichi sono 1,0777 (107 pip sotto, forza 1,9, 8 rimbalzi) e 1,0737 (forza 2,1): nessuno arriva a forza 3.
    Quindi: il 01/12 EURUSD NON stava su un supporto forte secondo questa misura (corregge il "discreta non fortissima" di S85).
 
 ## I CONTI (prima del 2024 · dal 2024) — dettaglio in ESITI_SUPPORTI_RESISTENZE_01_12_2026.md
