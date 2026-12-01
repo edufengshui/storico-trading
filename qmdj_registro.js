@@ -70,6 +70,8 @@ function livelliSR(DIR, cross, data, tr, ch) {
     const cut = x => x ? { livello: x.livello, pip: Math.abs(x.dist), forza: x.forza, rimbalzi: x.tocchi, ultimo: x.ultimo } : null;
     const o = { prezzo: L.prezzo, giornata: L.u, supporto: cut(L.supporto), resistenza: cut(L.resistenza), testo: SR.testo(L, cross) };
     o.ostacolo = tr === 'SHORT' ? o.supporto : o.resistenza;
+    // S86: anche i livelli sui CORPI delle candele mensili (Edu, grafico mensile di EURUSD: "Vedo supporti forti qui fra gennaio e febbraio 2020").
+    try { const Lm = SR.livelliMese(DIR, cross, data, L.prezzo); if (Lm) { o.mese = { supporto: Lm.supporto, resistenza: Lm.resistenza, ostacolo: tr === 'SHORT' ? Lm.supporto : Lm.resistenza }; o.testo += ' | sul mensile: ' + SR.testoMese(Lm, cross); } } catch (e) {}
     if (ch) { ch.srTesto = o.testo; ch.srOstacolo = o.ostacolo; }
     return o; } catch (e) { return null; }
 }

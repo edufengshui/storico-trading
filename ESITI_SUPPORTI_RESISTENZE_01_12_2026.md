@@ -42,3 +42,21 @@ catturano. Strade non provate: livelli sul grafico settimanale, numeri tondi, li
 - qmdj.js (uguale nei due repo): voce della bilancia "supporti e resistenze", SCRITTA SENZA VOTO. QMDJ_BIL_SR_PESO (0) le da' il voto
   "non segue" quando l'ostacolo ha forza >= QMDJ_BIL_SR_FORZA (3). Verificato: i verdetti della bilancia non cambiano (5 giorni, 25/11-01/12).
 - tolto qmdj_lavoro/supporti.js (la prova di S85 con le fasce incatenate).
+
+## AGGIUNTA DELLE 12:25 — fan yin + livello davanti (qmdj_lavoro/sr_fanyin.js)
+Edu: "Se un supporto anche non solidissimo coincide con una carta Fan Yin come l'abbiamo vista prima, un pivot e' quasi certo".
+Segue il trend: fan yin da solo 47% (272) · 45% (300); fan yin + livello davanti entro una giornata (ogni forza) 49% (192) · 45% (264);
+fan yin + livello debole (forza < 2) 33% (36) · 42% (67); fan yin + livello forte (>= 2) 53% (156) · 46% (197). Non e' quasi certo.
+
+## AGGIUNTA DELLE 12:40 — LIVELLI SUI CORPI DELLE CANDELE MENSILI
+Edu, col grafico mensile di EURUSD: "Vedo supporti forti qui fra gennaio e febbraio 2020". Nei dati: feb 2020 minimo 1,0783 chiusura 1,1027;
+mar 2020 minimo 1,0652 chiusura 1,1031; apr 2020 minimo 1,0738 chiusura 1,0951; mag 2020 apertura 1,0945. Le ombre bucano, i corpi tengono
+fra 1,09 e 1,10: il calcolo sui minimi giornalieri metteva il supporto a 1,0777 e quel pavimento non lo vedeva.
+Nuovo calcolo (supporti_resistenze.js, livelliMese): fascia larga una giornata attorno a ogni chiusura di mese, forza = chiusure di mese
+dentro la fascia (meta' ogni 36 mesi). EURUSD 01/12/2026: il prezzo (1,08836) e' DENTRO la fascia 1,0832-1,0890, forza 3,9, sette chiusure
+di mese (fra cui nov 2023 1,0887, ott 2024 1,0883, nov 2026 1,0884). LIMITE: lo storico parte da febbraio 2020, il 2019 del grafico di Edu
+non c'e' (il Worker da' solo barre orarie).
+Conto dal 2021 (qmdj_lavoro/sr_mese_conto.js; 2021-2023 · dal 2024), segue il trend: nessuna fascia mensile davanti 49% (557) · 52% (325);
+forza 2-3: 54% (250) · 51% (560); forza oltre 3: 48% (114) · 47% (449); prezzo dentro la fascia con forza >= 2: 50% · 50%.
+Fan yin + fascia mensile davanti: 49% (185) · 43% (265); fan yin + prezzo dentro la fascia: 54% (100) · 40% (151). Niente di stabile nei due periodi.
+Nel software: il registro scrive anche il livello mensile (campo sr.mese e testo "sul mensile: ..."), senza voto.

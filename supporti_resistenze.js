@@ -71,17 +71,52 @@ function livelli(DIR, cross, data, prezzo) {
   } catch (e) { return null; }
 }
 
+// LIVELLI MENSILI SUI CORPI DELLE CANDELE (S86, 01/12/2026). Edu, mostrando il grafico mensile di EURUSD: "Vedo supporti forti qui fra
+// gennaio e febbraio 2020": li' le ombre dei mesi bucano sotto (1,078 - 1,065 - 1,074) ma i corpi chiudono fra 1,09 e 1,10. Il calcolo
+// sopra usa i minimi giornalieri (le ombre) e quel pavimento non lo vede. Qui (misure di Claude):
+// - candele mensili dai giorni PRIMA di data (solo mesi finiti); punto = chiusura del mese;
+// - fascia a larghezza fissa di UNA giornata di cammino attorno a ogni chiusura;
+// - forza = chiusure di mese dentro la fascia, ogni mese pesa meta' ogni 36 mesi (i mesi "respinti", col minimo sotto la fascia e la
+//   chiusura dentro o sopra, sono contati a parte e non entrano nella forza: su cross che girano nelle stesse fasce ce ne sono ovunque).
+// Ritorna il supporto (la fascia piu' forte fra quelle col bordo alto non piu' di una giornata sotto il prezzo e il bordo basso sotto il
+// prezzo: "ci siamo sopra o ci arriviamo oggi") e la resistenza allo stesso modo. ATTENZIONE: lo storico parte da febbraio 2020.
+function livelliMese(DIR, cross, data, prezzo) {
+  try {
+    const { by, gg } = giorni(DIR, cross), k = gg.findIndex(d => d >= data), n = k < 0 ? gg.length : k; if (n < 120) return null;
+    const pip = /JPY$/.test(cross) ? 100 : 10000, dec = /JPY$/.test(cross) ? 3 : 5, u = med(gg.slice(n - CAMPO, n).map(d => by[d].hi - by[d].lo)); if (!u) return null;
+    let px = prezzo; if (px == null) { const o = by[data]; px = o && o.o != null ? o.o : (by[gg[n - 1]].c != null ? by[gg[n - 1]].c : by[gg[n - 1]].cu); } if (px == null) return null;
+    const M = {}, mese = data.slice(0, 7);
+    for (let i = 0; i < n; i++) { const d = gg[i], m = d.slice(0, 7); if (m >= mese) break; const g = by[d], x = M[m] = M[m] || { m, hi: -1e9, lo: 1e9, c: null };
+      x.hi = Math.max(x.hi, g.hi); x.lo = Math.min(x.lo, g.lo); if (g.c != null) x.c = g.c; else if (g.cu != null) x.c = g.cu; }
+    const ms = Object.keys(M).sort().map(m => M[m]).filter(x => x.c != null); if (ms.length < 6) return null;
+    ms.forEach((x, i) => { x.w = Math.pow(0.5, (ms.length - i) / 36); });
+    const fasce = ms.filter(x => Math.abs(x.c - px) <= 2.5 * u).map(c0 => { const lo = c0.c - u / 2, hi = c0.c + u / 2; let ch = 0, rs = 0, rr = 0; const mesi = [];
+      for (const x of ms) { const dentro = x.c >= lo && x.c <= hi; if (dentro) { ch += x.w; mesi.push(x.m); }
+        if (x.lo < lo && x.c >= lo && !dentro) rs += x.w; else if (x.lo < lo && dentro) rs += x.w;
+        if (x.hi > hi && x.c <= hi) rr += x.w; }
+      return { livello: +c0.c.toFixed(dec), da: +lo.toFixed(dec), a: +hi.toFixed(dec), fSup: Math.round(ch * 10) / 10, fRes: Math.round(ch * 10) / 10, respSotto: Math.round(rs * 10) / 10, respSopra: Math.round(rr * 10) / 10, chiusure: mesi.length, mesi }; });
+    const sup = fasce.filter(f => f.da < px && px - f.a <= u).sort((x, y) => y.fSup - x.fSup)[0] || null;
+    const res = fasce.filter(f => f.a > px && f.da - px <= u).sort((x, y) => y.fRes - x.fRes)[0] || null;
+    const cut = (f, k) => f ? { livello: f.livello, da: f.da, a: f.a, forza: f[k], chiusure: f.chiusure, mesi: f.mesi, pip: Math.round(Math.abs(f.livello - px) * pip), dentro: px >= f.da && px <= f.a } : null;
+    return { prezzo: px, u: Math.round(u * pip), mesi: ms.length, supporto: cut(sup, 'fSup'), resistenza: cut(res, 'fRes') };
+  } catch (e) { return null; }
+}
+function testoMese(L, cross) {
+  if (!L) return null; const dec = /JPY$/.test(cross || '') ? 3 : 5, f = x => x.toFixed(dec).replace('.', ',');
+  const uno = (x, nome) => x ? nome + ' mensile ' + f(x.da) + '-' + f(x.a) + (x.dentro ? ' (il prezzo e\' dentro)' : ' a ' + x.pip + ' pip') + ', forza ' + String(x.forza).replace('.', ',') + ' (' + x.chiusure + ' chiusure di mese: ' + x.mesi.slice(-4).join(', ') + ')' : 'nessun ' + nome + ' mensile entro una giornata';
+  return uno(L.supporto, 'supporto') + '; ' + uno(L.resistenza, 'resistenza');
+}
 // Testo per la carta e il registro.
 function testo(L, cross) {
   if (!L) return null; const dec = /JPY$/.test(cross || '') ? 3 : 5, f = x => x.toFixed(dec).replace('.', ',');
   const uno = (x, nome) => x ? nome + ' ' + f(x.livello) + ' a ' + Math.abs(x.dist) + ' pip, forza ' + String(x.forza).replace('.', ',') + ' (' + x.tocchi + (x.tocchi === 1 ? ' rimbalzo' : ' rimbalzi') + ', ultimo ' + x.ultimo + ')' : 'nessun ' + nome + ' entro una giornata di cammino (' + L.u + ' pip)';
   return 'prezzo ' + f(L.prezzo) + ': ' + uno(L.supporto, 'supporto') + '; ' + uno(L.resistenza, 'resistenza');
 }
-module.exports = { livelli, testo, giorni };
+module.exports = { livelli, testo, giorni, livelliMese, testoMese };
 
 if (require.main === module) {
   const [cross, data] = process.argv.slice(2), L = livelli(__dirname, cross, data);
   if (!L) { console.log('niente dati'); process.exit(0); }
-  console.log(cross, data, testo(L, cross)); console.log('escursione', L.u, 'pip. Fasce entro 3 escursioni (dall\'alto):');
+  console.log(cross, data, testo(L, cross)); console.log('MENSILE:', testoMese(livelliMese(__dirname, cross, data), cross)); console.log('escursione', L.u, 'pip. Fasce entro 3 escursioni (dall\'alto):');
   for (const x of L.fasce) if (Math.abs(x.distU) <= RAGGIO) console.log(' ', String(x.livello).padEnd(9), (x.dist > 0 ? '+' : '') + x.dist, 'pip | forza', x.forza, '| tocchi', x.tocchi, '|', x.punti.join(', '));
 }
