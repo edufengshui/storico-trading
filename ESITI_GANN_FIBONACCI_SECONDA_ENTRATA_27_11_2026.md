@@ -291,4 +291,4 @@ e c'e' solo se la polarita' corrisponde (QMDJ_BIL_VUOTO_DIPAN=false rimette la v
 MISURA (qmdj_lavoro/vuoto_dipan.js, prima del 2024 · dal 2024): bilancia su tutte le carte 52,6% +6.357 · 52,7% +5.348 -> 52,7% +6.908 · 52,6%
 +5.534. ZF con un ramo vuoto e di pan di polarita' DIVERSA (non vuoto): il mercato segue 49,6% (127) · 49,0% (96): neutro, come deve. ZF TUTTO vuoto:
 segue 45,0% (262) · 46,8% (267). ZF con un ramo vuoto e di pan della STESSA polarita' (vuoto per la regola): segue 55,6% (135) · 51,9% (154): NON
-si comporta come il tutto vuoto. Detto a Edu. Le ore che eliminano il Commander restano 21 · 23 (stessi numeri).
+si comporta come il tutto vuoto. Detto a Edu. Le ore che eliminano il Commander, con la regola del di pan, scendono da 21 · 23 a 16 · 17: contro il trend 69% · 53%, da li' alle 21 GMT -23,3 · -16,4 pip (tutte le ore -2,0 · -0,4).
