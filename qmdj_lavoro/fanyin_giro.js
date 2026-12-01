@@ -23,6 +23,21 @@ for(const x of D){ const o=O[x.cross+x.date]; if(o==null) continue; const per=x.
   const seed=parseInt(f3(o),10), p=x.date.split('-').map(Number); let c,b; try{ c=Q.oraria(Date.UTC(p[0],p[1]-1,p[2]),BR[((seed-1)%12+12)%12]); b=Q.bilancia(c,x.trend); }catch(e){ continue; } if(!b) continue;
   const t=b.voci.map(v=>v.k||'').join('|'), fy=/fan yin totale/.test(t)?'1 fan yin TOTALE':/fan yin di stelle e steli/.test(t)?'2 fan yin di stelle e steli':'3 nessun fan yin';
   const giro=GIRO[x.cross+x.date]===x.trend?1:0, fz=FORZA[x.cross+x.date], carico=fz&&fz.v===x.trend&&fz.f>=FMIN;
+  // Edu 01/12/2026: "Fan Yin e' solo una parte, qui il TY e' anche con un palazzo vibrante con View che clasha lo ZF. Guarda anche il resto non una cosa singola."
+  // INSIEME: A fan yin (totale o stelle e steli) · B la porta View sta nel palazzo del TY, di fronte allo ZF · C il palazzo del TY e' vibrante (del mese o generato dal mese)
+  { const HOME={1:'Grass',2:'Rice',3:'Aggressor',4:'Assistant',6:'Heart',7:'Pillar',8:'Official',9:'Hero'}, OPP={1:9,9:1,2:8,8:2,3:7,7:3,4:6,6:4}, EL={1:'A',2:'T',3:'L',4:'L',6:'M',7:'M',8:'T',9:'F'}, GEN={A:'L',L:'F',F:'T',T:'M',M:'A'};
+    const ELB={'子':'A','亥':'A','寅':'L','卯':'L','巳':'F','午':'F','申':'M','酉':'M','辰':'T','戌':'T','丑':'T','未':'T'}; let zf=null, ty=null, vw=null;
+    for(let k=1;k<=9;k++){ if(k===5) continue; if(c.palaces[k].zhiFu) zf=k; if((c.palaces[k].doorName||'')==='View') vw=k; }
+    if(zf) for(let k=1;k<=9;k++) if(k!==5&&c.palaces[k].star===HOME[zf]) ty=k;
+    if(zf&&ty){ const em=ELB[c.mese[1]], A=!/nessun/.test(fy), B=vw===ty&&OPP[zf]===ty, B2=vw===OPP[zf], C=EL[ty]===em||GEN[em]===EL[ty];
+      const giro2=GIRO[x.cross+x.date]===x.trend?1:0, fz2=FORZA[x.cross+x.date], car=fz2&&fz2.v===x.trend&&fz2.f>=FMIN;
+      const put=(nome)=>{ add('9 '+nome+' | segue',per,x.real===x.trend?1:0); add('9 '+nome+' | vicino al giro',per,giro2); if(car){ add('9 '+nome+' | tratto carico: segue',per,x.real===x.trend?1:0); add('9 '+nome+' | tratto carico: vicino al giro',per,giro2);} };
+      if(A&&B&&C) put('1 fan yin + View col TY di fronte allo ZF + TY vibrante');
+      if(A&&B) put('2 fan yin + View col TY di fronte allo ZF');
+      if(A&&C) put('3 fan yin + TY vibrante');
+      if(B2&&C&&ty===OPP[zf]) put('4 (senza guardare il fan yin) View col TY di fronte allo ZF + TY vibrante');
+      if(B2) put('5 View di fronte allo ZF (da sola)');
+      if(A&&B2) put('6 fan yin + View di fronte allo ZF'); } }
   add(fy+' | a) il mercato segue il trend',per,x.real===x.trend?1:0);
   add(fy+' | b) giorno vicino al giro del tratto',per,giro);
   if(carico){ add(fy+' | c) tratto carico: il mercato segue',per,x.real===x.trend?1:0); add(fy+' | d) tratto carico: giorno vicino al giro',per,giro); } }
