@@ -70,3 +70,20 @@ Conto solo EURUSD dal 2020 (CROSS=EURUSD DAL=2020 node qmdj_lavoro/sr_mese_conto
 - fascia forza oltre 3: segue 45% (44) · 48% (56); tutte 49% · 46%;
 - fan yin col prezzo DENTRO una fascia mensile: nella giornata segue 56% (18) · 60% (20), ma a 5 giorni il prezzo e' contro il trend
   61% · 75% (tutte le carte 51% · 54%). 38 carte: un indizio che il giro si prende qualche giorno, non una prova.
+
+## AGGIUNTA (01/12, ore 16:15) — IL GIRO A 3-5 GIORNI SUI NOVE CROSS (storia mensile lunga di tutti)
+Edu ha esportato da MT4 i mensili degli altri otto cross (mensile/<CROSS>.csv, tutti e nove ora). GBPUSD aveva un buco giugno-novembre 2026 e
+una candela di novembre monca: supporti_resistenze.js ora scarta l'ultima riga del file (mese in corso) e ogni mese che viene dopo un buco.
+Conto: qmdj_lavoro/sr_mese_giro.js (base /tmp/sr_fy.json di sr_fanyin.js, che ora scrive anche d3 e d5 = chiusura del 3o / 5o giorno meno
+l'apertura, in giornate, positivo = contro il trend). 5.084 carte dal 2020; prima del 2024 · dal 2024; "contro a 5 gg" (giro vero = contro di
+almeno una giornata):
+- tutte: 51% · 52% (giro vero 29% · 30%); prezzo dentro la fascia mensile, qualunque forza: 51% · 52%. La fascia da sola non dice niente.
+- FAN YIN, tutte: 55% (272) · 54% (297). E' l'unico segnale che regge nei due periodi (poco: 3 punti sopra la base).
+- fan yin + prezzo dentro la fascia: 54% (149) · 60% (147); fan yin fuori dalla fascia: 56% (123) · 48% (150). Prima del 2024 la fascia non
+  aggiunge niente, dal 2024 si'. Non stabile.
+- fan yin + dentro, forza >= 2: 51% · 59%, a 3 giorni 43% · 63%: si contraddice fra i periodi. Con forza < 2: 59% · 60% (63 · 68 carte).
+- per cross (fan yin + dentro, 8-23 carte ciascuno) nessuno regge nei due periodi; EURUSD dal 2024 75% (20) era il caso che aveva fatto
+  nascere l'idea e resta il piu' forte, ma da solo.
+LETTURA DI CLAUDE: la fascia mensile cosi' misurata non distingue (quasi ogni prezzo ne ha una vicina, la meta' delle carte ci sta dentro). Il
+fan yin da solo da' un piccolo vantaggio contro il trend a 5 giorni in tutti e due i periodi; il livello non lo rafforza in modo stabile.
+Niente cablato.
