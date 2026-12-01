@@ -11,6 +11,7 @@ const pip=cross.includes('JPY')?0.01:0.0001;
 const lv=(reg[date]||[]).find(y=>y.cross===cross); const seed=lv?lv.seed:parseInt(f3(B[0].o),10);
 const p=date.split('-').map(Number), ch=Q.oraria(Date.UTC(p[0],p[1]-1,p[2]),BR[((seed-1)%12+12)%12]);
 console.log(JSON.stringify({trend:r.trend,real:r.real,move:r.move,lio:r.liDir,forza:r.liForza,seed}));
+try{const _QR=require('/home/claude/storico-trading/qmdj_registro.js'),_cp=_QR.contatorePip('/home/claude/storico-trading',cross,date,r.trend);if(_cp&&_cp.verso)console.log('TRATTO: trend EMA '+r.trend+', tratto '+_cp.verso+' dal '+_cp.dal+(_cp.verso===r.trend?" (d'accordo)":' (IN DISACCORDO)')+' | pip '+_cp.testo+' | forza '+_cp.forza);}catch(e){}   // S84: il tratto accanto al trend EMA
 const a=Q.lettura(ch,r.trend,'dshs'), z=Q.lettura(ch,r.trend,'zfty');
 console.log('DsHs',JSON.stringify(a).slice(0,600)); console.log('ZFTY',JSON.stringify(z).slice(0,900));
 const sk=Object.keys(ch); console.log('keys',sk.join(','));

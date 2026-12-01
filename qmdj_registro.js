@@ -57,6 +57,9 @@ function contatorePip(DIR, cross, data, tr) {
 // verso della valuta, in escursioni; "decide il qimen" = si entra nel verso della bilancia del qimen (campo bilancia.qmdj), a lotto 0,01;
 // se la bilancia e' in parita' non si entra. AVVISO DATO A EDU: nei sei anni Lio contro il trend a forza oltre 12 ha ragione 67% · 71%
 // (contatore_nascita_soglia.js), contro il dollaro forte su 5+ cross 68% · 67% (valuta_forte.js); dal vivo dal 12/11 5 su 18.
+// S84 (01/12/2026, Edu "Ok"): il TRATTO accanto al trend EMA: verso e data di nascita del trend misurato dal contatore, e se e' d'accordo con l'EMA.
+function tratto(cpip, tr) { if (!cpip || !cpip.verso) return null; const ok = cpip.verso === tr;
+  return { verso: cpip.verso, dal: cpip.dal, ema: tr, accordo: ok, testo: 'trend EMA ' + tr + ', tratto ' + cpip.verso + ' dal ' + cpip.dal + (ok ? ': d\'accordo' : ': IN DISACCORDO') }; }
 const DECIDE_CROSS = 12, DECIDE_VALUTA = 10, DECIDE_MIN_TRADE = 2;
 function decideQimen(righe) {
   const per = {};
@@ -83,7 +86,7 @@ function aggiorna(reg, data, DIR, feed) {
     const tr = /LONG/i.test(t.trend) ? 'LONG' : /SHORT/i.test(t.trend) ? 'SHORT' : null; if (!tr) continue;
     const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), BR[((t.seed - 1) % 12 + 12) % 12]); if (!ch) continue;
     const fila = filaTrend(DIR, t.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
-    const cpip = contatorePip(DIR, t.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null;   // S83: contatore dei pip (forza dello ZF)
+    const cpip = contatorePip(DIR, t.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null;   // S83: contatore dei pip (forza dello ZF)
     const u = Q.unito(ch, tr) || {};
     // S78 (Edu 25/11/2026): la BILANCIA scritta prima dell'entrata. Indicazioni del QMDJ (pesi a 1) + Lio (1 punto, 2 se forte).
     // Non decide niente: serve a contare in avanti.
@@ -95,7 +98,7 @@ function aggiorna(reg, data, DIR, feed) {
         bil.verso = !bil.dir ? 'pari' : (bil.dir === t.signal ? 'per Lio' : 'contro Lio'); } } catch (e) {}
     // S79 (25/11/2026): il verdetto (qmdj) lo da' la bilancia; "cascata" = cosa avrebbe detto la vecchia cascata, per contare in avanti.
     righe.push({ cross: t.cross, lio: t.signal, forza: t.forza || '', trend: tr, seed: t.seed, qmdj: u.dir || null, da: u.da || null, cascata: u.cascata === undefined ? null : u.cascata, motivo: u.motivo || null, flusso: flussoTesto(Q, ch),
-      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, bilancia: bil });
+      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, tratto: trt, bilancia: bil });
   }
   // S80 (28/11/2026, Edu: "Vale la pena usare il qimen quando Lio tace, fallo"): il verdetto del qimen (bilancia) scritto PRIMA dell'entrata
   // anche sui cross dove Lio e' fermo (nessun trade di Lio nel registro del giorno), col trend EMA consolidato e il seme non sul bordo.
@@ -107,10 +110,10 @@ function aggiorna(reg, data, DIR, feed) {
       const tr = r.direction === 'up' ? 'LONG' : r.direction === 'down' ? 'SHORT' : null; if (!tr) continue;
       const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), r.branch); if (!ch) continue;
       const fila = filaTrend(DIR, r.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
-      const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null;   // S83: contatore dei pip (forza dello ZF)
+      const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null;   // S83: contatore dei pip (forza dello ZF)
       const b = Q.bilancia ? Q.bilancia(ch, tr) : null; if (!b) continue;
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
-        segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
+        segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
     } } catch (e) {}
   try { decideQimen(righe); } catch (e) {}   // S84: quando decide il qimen al posto di Lio
   arch[data] = { scritto: new Date().toISOString(), regole: regole, trades: righe, fermi: fermi };
