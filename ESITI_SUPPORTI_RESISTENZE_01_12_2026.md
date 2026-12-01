@@ -103,3 +103,22 @@ ESITO (prima del 2024 · dal 2024, gara a 0,25): NESSUNA DIFFERENZA fra livelli 
 (Il 35% e non 50% viene dal fatto che l'ora del tocco chiude gia' oltre il livello; vale uguale per veri e finti.)
 LIMITE: lo storico ha solo apertura e chiusura dell'ora. Un rimbalzo di pochi minuti dentro l'ora (l'ombra della candela) qui non si vede.
 Niente cablato. Resta la strada dei 5-10 livelli segnati a occhio da Edu su EURUSD.
+
+## AGGIUNTA S87 (01/12/2026, ore 17:00) — IL RIMBALZO AL TOCCO SU EURUSD A 15 MINUTI (qmdj_lavoro/sr_tocco15.js)
+Edu ha esportato da MT4 le barre a 15 minuti di EURUSD (m15/EURUSD.csv, dal 22/03/2024 al 01/12/2026, 65.001 barre, col massimo e il minimo
+veri). Ora del server MT4 = GMT+2 d'inverno, +3 con l'ora legale americana (verificato sulle aperture di full1h.json).
+Come: tocco = primo quarto d'ora fra le 00 e le 21 GMT in cui minimo/massimo arriva al livello; entrata AL LIVELLO; gara +X prima di -X
+(X = 0,1 - 0,15 - 0,25 giornate, circa 6 - 9 - 15 pip); pip a 1-2-4 ore dal livello. Finti: specchio dall'altra parte dell'apertura e
+livello spostato di 0,35 giornate. 5.693 tocchi (2.768 veri, 2.925 finti).
+ESITO (gara a 0,1 · 0,15 · 0,25): TUTTI I VERI 44,2% · 46,3% · 47,0% — TUTTI I FINTI 45,2% · 46,4% · 47,3%. Nessuna differenza.
+- giornaliero veri 45,5 · 47,9 · 49,5 (1.321) — finti 43,0 · 44,7 · 46,9 (1.393): 2-3 punti in piu', ma i pip dopo sono zero (1h 0,0; 4h 0,1).
+  Forza 2-4: 48,9 · 49,6 · 49,3 contro 41,8 · 44,8 · 46,4; forza 4+: 46,3 · 48,1 · 48,8 contro 41,2 · 43,9 · 48,7.
+  Davanti al trend: veri 45,7 · 52,2 · 52,4 (254) contro finti 36,5 · 43,1 · 46,8 (270): il solo spunto, piccolo, un cross, 2,5 anni.
+- mensile (bordo della fascia) veri 47,4 · 46,5 · 46,9 (273) — finti 48,4 · 48,4 · 45,3.
+- tondi 00: 40,6 · 39,5 · 42,0 (305); 50: 40,6 · 46,6 · 46,3 (287); finti 25/75: 48,3 · 49,3 · 49,8 (722). I tondi vengono ROTTI piu' dei finti.
+- evidenti veri 43,3 · 45,9 · 44,5 (582) — finti 45,2 · 46,1 · 46,0. Massimo/minimo dei 20 giorni: pip a 4 ore -8,3 (83 tocchi): si rompe.
+- prima ora dopo il tocco, tutte le famiglie: rimbalzo massimo 9,4 pip, affondo massimo 11,5 pip (finti 9,6 e 11,3).
+- due meta' del periodo: veri 43,2 · 45,0 contro finti 46,7 · 43,4 (a 0,1): si scambiano.
+LETTURA DI CLAUDE: anche col quarto d'ora, comprare al supporto e vendere alla resistenza calcolati dal software non rende piu' che farlo
+su un prezzo qualsiasi. Lo spunto del giornaliero davanti al trend va rivisto con altri cross a 15 minuti prima di dirlo a Edu come uso.
+Niente cablato.
