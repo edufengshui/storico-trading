@@ -343,5 +343,270 @@
     "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY"
    }
   ]
+ },
+ "2026-12-01": {
+  "scritto": "2026-12-01T00:13:00.122Z",
+  "regole": "53361c88",
+  "trades": [
+   {
+    "cross": "USDCHF",
+    "lio": "SHORT",
+    "forza": "forte",
+    "trend": "LONG",
+    "seed": 84,
+    "qmdj": "LONG",
+    "da": "bilancia",
+    "cascata": "SHORT",
+    "motivo": "Bilancia: per \"segue\" 4, per \"non segue\" 2 -> segue · PER SEGUE: ZFTY: il giorno controlla l'ora (col Commander) · ponte Birth: passamano, vince l'ora · Commander opposto al vincitore: ribaltato; ZFTY: il ramo del mese sta con lo ZF; DsHs: il giorno controlla l'ora (反侮) · Commander opposto al vincitore: ribaltato; lo ZF controlla il TY e stelo del mese opposto · PER NON SEGUE: ZFTY: View clasha il trend; fan yin di sole stelle e steli (le porte no): pesa meno del totale",
+    "flusso": "il qi del mese nutre lo ZF: Qian (ZF)",
+    "verso": "contro",
+    "segueForte": false,
+    "fila": 0,
+    "pip": {
+     "su": 0,
+     "giu": 0,
+     "dal": null,
+     "forza": 0,
+     "testo": "+0/-0 (azzerato)"
+    },
+    "bilancia": {
+     "qmdj": "LONG",
+     "long_qmdj": 4,
+     "short_qmdj": 2,
+     "long": 4,
+     "short": 4,
+     "dir": null,
+     "voci": [
+      "LONG 1 | ZFTY: il giorno controlla l'ora (col Commander) · ponte Birth: passamano, vince l'ora · Commander opposto al vincitore: ribaltato -> segue",
+      "SHORT 1 | ZFTY: View clasha il trend -> non segue",
+      "LONG 1 | ZFTY: il ramo del mese sta con lo ZF -> segue",
+      "LONG 1 | DsHs: il giorno controlla l'ora (反侮) · Commander opposto al vincitore: ribaltato -> segue",
+      "LONG 1 | lo ZF controlla il TY e stelo del mese opposto -> segue",
+      "SHORT 1 | fan yin di sole stelle e steli (le porte no): pesa meno del totale -> non segue",
+      "SHORT 2 | Lio forte"
+     ],
+     "verso": "pari"
+    }
+   },
+   {
+    "cross": "AUDUSD",
+    "lio": "SHORT",
+    "forza": "media",
+    "trend": "SHORT",
+    "seed": 66,
+    "qmdj": "SHORT",
+    "da": "bilancia",
+    "cascata": null,
+    "motivo": "Bilancia: per \"segue\" 5, per \"non segue\" 0 -> segue · PER SEGUE: ZFTY: il giorno controlla l'ora; lo ZF ha macinato pip sul suo percorso (+99/-458 dal 2026-11-05): si rafforza (peso 4) · PER NON SEGUE: niente",
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY",
+    "verso": "accordo",
+    "segueForte": false,
+    "fila": 2,
+    "pip": {
+     "su": 99,
+     "giu": 458,
+     "dal": "2026-11-05",
+     "forza": 9.9,
+     "testo": "+99/-458 dal 2026-11-05"
+    },
+    "bilancia": {
+     "qmdj": "SHORT",
+     "long_qmdj": 0,
+     "short_qmdj": 5,
+     "long": 0,
+     "short": 6,
+     "dir": "SHORT",
+     "voci": [
+      "SHORT 1 | ZFTY: il giorno controlla l'ora -> segue",
+      "SHORT 4 | lo ZF ha macinato pip sul suo percorso (+99/-458 dal 2026-11-05): si rafforza -> segue",
+      "SHORT 1 | Lio media"
+     ],
+     "verso": "per Lio"
+    }
+   },
+   {
+    "cross": "EURJPY",
+    "lio": "LONG",
+    "forza": "forte",
+    "trend": "SHORT",
+    "seed": 173,
+    "qmdj": "SHORT",
+    "da": "bilancia",
+    "cascata": "SHORT",
+    "motivo": "Bilancia: per \"segue\" 1, per \"non segue\" 0 -> segue · PER SEGUE: DsHs (ZF e TY paralleli): il giorno controlla l'ora · PER NON SEGUE: niente",
+    "flusso": "ZF e TY nello stesso palazzo",
+    "verso": "contro",
+    "segueForte": false,
+    "fila": 2,
+    "pip": {
+     "su": 163,
+     "giu": 319,
+     "dal": "2026-11-16",
+     "forza": 1.9,
+     "testo": "+163/-319 dal 2026-11-16"
+    },
+    "bilancia": {
+     "qmdj": "SHORT",
+     "long_qmdj": 0,
+     "short_qmdj": 1,
+     "long": 2,
+     "short": 1,
+     "dir": "LONG",
+     "voci": [
+      "SHORT 1 | DsHs (ZF e TY paralleli): il giorno controlla l'ora -> segue",
+      "LONG 2 | Lio forte"
+     ],
+     "verso": "per Lio"
+    }
+   },
+   {
+    "cross": "GBPUSD",
+    "lio": "SHORT",
+    "forza": "debole",
+    "trend": "SHORT",
+    "seed": 130,
+    "qmdj": "SHORT",
+    "da": "bilancia",
+    "cascata": "SHORT",
+    "motivo": "Bilancia: per \"segue\" 2, per \"non segue\" 1 -> segue · PER SEGUE: ZFTY: l'ora genera il giorno; lo ZF ha macinato pip sul suo percorso (+109/-285 dal 2026-11-12): si rafforza · PER NON SEGUE: lo stelo del Commander (Wu) clasha il suo palazzo (Li): lo ZF ha meno energia ",
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY",
+    "verso": "accordo",
+    "segueForte": false,
+    "fila": 3,
+    "pip": {
+     "su": 109,
+     "giu": 285,
+     "dal": "2026-11-12",
+     "forza": 3.3,
+     "testo": "+109/-285 dal 2026-11-12"
+    },
+    "bilancia": {
+     "qmdj": "SHORT",
+     "long_qmdj": 1,
+     "short_qmdj": 2,
+     "long": 1,
+     "short": 3,
+     "dir": "SHORT",
+     "voci": [
+      "SHORT 1 | ZFTY: l'ora genera il giorno -> segue",
+      "LONG 1 | lo stelo del Commander (Wu) clasha il suo palazzo (Li): lo ZF ha meno energia ",
+      "SHORT 1 | lo ZF ha macinato pip sul suo percorso (+109/-285 dal 2026-11-12): si rafforza -> segue",
+      "SHORT 1 | Lio debole"
+     ],
+     "verso": "per Lio"
+    }
+   },
+   {
+    "cross": "USDJPY",
+    "lio": "SHORT",
+    "forza": "debole",
+    "trend": "LONG",
+    "seed": 159,
+    "qmdj": "SHORT",
+    "da": "bilancia",
+    "cascata": "SHORT",
+    "motivo": "Bilancia: per \"segue\" 0, per \"non segue\" 1 -> non segue · PER SEGUE: niente · PER NON SEGUE: DsHs (ZF e TY paralleli): il giorno controlla l'ora (反侮)",
+    "flusso": "il qi del mese nutre il TY: Qian (TY)",
+    "verso": "accordo",
+    "segueForte": false,
+    "fila": 0,
+    "pip": {
+     "su": 0,
+     "giu": 0,
+     "dal": null,
+     "forza": 0,
+     "testo": "+0/-0 (azzerato)"
+    },
+    "bilancia": {
+     "qmdj": "SHORT",
+     "long_qmdj": 0,
+     "short_qmdj": 1,
+     "long": 0,
+     "short": 2,
+     "dir": "SHORT",
+     "voci": [
+      "SHORT 1 | DsHs (ZF e TY paralleli): il giorno controlla l'ora (反侮) -> non segue",
+      "SHORT 1 | Lio debole"
+     ],
+     "verso": "per Lio"
+    }
+   }
+  ],
+  "fermi": [
+   {
+    "cross": "EURUSD",
+    "trend": "SHORT",
+    "seed": 108,
+    "qmdj": "SHORT",
+    "long": 2,
+    "short": 5,
+    "scarto": 3,
+    "segue": true,
+    "fila": 3,
+    "pip": {
+     "su": 73,
+     "giu": 228,
+     "dal": "2026-11-12",
+     "forza": 3.2,
+     "testo": "+73/-228 dal 2026-11-12"
+    },
+    "voci": [
+     "SHORT 1 | ZFTY: il giorno controlla l'ora (col Commander) · ponte Birth: passamano, vince l'ora · Commander opposto al vincitore: ribaltato -> segue",
+     "LONG 1 | ZFTY: View clasha il trend -> non segue",
+     "SHORT 1 | ZFTY: il ramo del mese sta con lo ZF -> segue",
+     "SHORT 1 | DsHs: il giorno controlla l'ora (反侮) · Commander opposto al vincitore: ribaltato -> segue",
+     "SHORT 1 | lo ZF controlla il TY e stelo del mese opposto -> segue",
+     "LONG 1 | fan yin di sole stelle e steli (le porte no): pesa meno del totale -> non segue",
+     "SHORT 1 | lo ZF ha macinato pip sul suo percorso (+73/-228 dal 2026-11-12): si rafforza -> segue"
+    ],
+    "flusso": "il qi del mese nutre lo ZF: Qian (ZF)"
+   },
+   {
+    "cross": "USDCAD",
+    "trend": "LONG",
+    "seed": 142,
+    "qmdj": null,
+    "long": 1,
+    "short": 1,
+    "scarto": 0,
+    "segue": null,
+    "fila": 0,
+    "pip": {
+     "su": 0,
+     "giu": 0,
+     "dal": null,
+     "forza": 0,
+     "testo": "+0/-0 (azzerato)"
+    },
+    "voci": [
+     "LONG 1 | ZFTY: l'ora genera il giorno -> segue",
+     "SHORT 1 | lo stelo del Commander (Wu) clasha il suo palazzo (Li): lo ZF ha meno energia "
+    ],
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY"
+   },
+   {
+    "cross": "NZDUSD",
+    "trend": "SHORT",
+    "seed": 54,
+    "qmdj": "SHORT",
+    "long": 0,
+    "short": 3,
+    "scarto": 3,
+    "segue": true,
+    "fila": 3,
+    "pip": {
+     "su": 162,
+     "giu": 335,
+     "dal": "2026-11-02",
+     "forza": 5.2,
+     "testo": "+162/-335 dal 2026-11-02"
+    },
+    "voci": [
+     "SHORT 1 | ZFTY: il giorno controlla l'ora -> segue",
+     "SHORT 2 | lo ZF ha macinato pip sul suo percorso (+162/-335 dal 2026-11-02): si rafforza -> segue"
+    ],
+    "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY"
+   }
+  ]
  }
 }

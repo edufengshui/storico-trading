@@ -1,32 +1,18 @@
 {
- "data": "2026-11-30",
- "generato": "2026-11-30T08:59:10.904Z",
+ "data": "2026-12-01",
+ "generato": "2026-12-01T00:13:00.227Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "trades": [
   {
-   "cross": "EURUSD",
-   "dir": "LONG",
-   "forza": "forte",
+   "cross": "USDCHF",
+   "dir": "SHORT",
+   "forza": "forte-lotto-minimo",
    "forza_lio": "forte",
-   "qmdj": "accordo",
+   "qmdj": "contro",
    "seconda": {
-    "livello": 1.0922,
-    "pip": 11.3,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   }
-  },
-  {
-   "cross": "GBPUSD",
-   "dir": "LONG",
-   "forza": "media",
-   "forza_lio": "media",
-   "qmdj": "accordo",
-   "seconda": {
-    "livello": 1.30829,
-    "pip": 13,
+    "livello": 0.84245,
+    "pip": 10,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
@@ -34,27 +20,13 @@
   },
   {
    "cross": "AUDUSD",
-   "dir": "LONG",
-   "forza": "forte-lotto-minimo",
-   "forza_lio": "forte",
-   "qmdj": "muto",
-   "seconda": {
-    "livello": 0.66383,
-    "pip": 9.8,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   }
-  },
-  {
-   "cross": "USDCAD",
-   "dir": "LONG",
+   "dir": "SHORT",
    "forza": "media",
    "forza_lio": "media",
    "qmdj": "accordo",
    "seconda": {
-    "livello": 1.42419,
-    "pip": 11.6,
+    "livello": 0.66224,
+    "pip": 9.8,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
@@ -63,12 +35,63 @@
   {
    "cross": "EURJPY",
    "dir": "LONG",
-   "forza": "debole",
-   "forza_lio": "debole",
-   "qmdj": "muto"
+   "forza": "forte-lotto-minimo",
+   "forza_lio": "forte",
+   "qmdj": "contro",
+   "seconda": {
+    "livello": 173.539,
+    "pip": 18.2,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   }
+  },
+  {
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "forza": "qimen",
+   "forza_lio": "fermo",
+   "qmdj": "solo",
+   "origine": "qimen"
+  },
+  {
+   "cross": "NZDUSD",
+   "dir": "SHORT",
+   "forza": "qimen",
+   "forza_lio": "fermo",
+   "qmdj": "solo",
+   "origine": "qimen"
   }
  ],
- "saltati": [],
- "qimen_lio_fermo": [],
+ "saltati": [
+  {
+   "cross": "GBPUSD",
+   "dir": "SHORT",
+   "forza_lio": "debole",
+   "motivo": "Lio debole col sistema D contro"
+  },
+  {
+   "cross": "USDJPY",
+   "dir": "SHORT",
+   "forza_lio": "debole",
+   "motivo": "Lio debole col sistema D contro"
+  }
+ ],
+ "qimen_lio_fermo": [
+  {
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "trend": "SHORT",
+   "segue": true,
+   "scarto": 3
+  },
+  {
+   "cross": "NZDUSD",
+   "dir": "SHORT",
+   "trend": "SHORT",
+   "segue": true,
+   "scarto": 3
+  }
+ ],
  "qimen_all_ea": true
 }
