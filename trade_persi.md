@@ -1,6 +1,6 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-01 00:13 GMT · feed del 2026-12-01 · trade proposti oggi: 5 (USDCHF SHORT, AUDUSD SHORT, EURJPY LONG, GBPUSD SHORT, USDJPY SHORT) · esiti compilati stanotte: 5
+Aggiornato: 2026-12-01 16:39 GMT · feed del 2026-12-01 · trade proposti oggi: 5 (USDCHF SHORT, AUDUSD SHORT, EURJPY LONG, GBPUSD SHORT, USDJPY SHORT) · esiti compilati stanotte: 0
 
 ## Statistica dal 2026-09-15
 

@@ -1,6 +1,6 @@
 {
  "data": "2026-12-01",
- "generato": "2026-12-01T00:13:00.227Z",
+ "generato": "2026-12-01T16:39:28.620Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "trades": [
@@ -11,8 +11,8 @@
    "forza_lio": "forte",
    "qmdj": "contro",
    "seconda": {
-    "livello": 0.84245,
-    "pip": 10,
+    "livello": 0.84244,
+    "pip": 9.9,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
@@ -25,8 +25,8 @@
    "forza_lio": "media",
    "qmdj": "accordo",
    "seconda": {
-    "livello": 0.66224,
-    "pip": 9.8,
+    "livello": 0.66225,
+    "pip": 9.9,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
@@ -39,8 +39,8 @@
    "forza_lio": "forte",
    "qmdj": "contro",
    "seconda": {
-    "livello": 173.539,
-    "pip": 18.2,
+    "livello": 173.543,
+    "pip": 17.7,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
@@ -93,5 +93,6 @@
    "scarto": 3
   }
  ],
- "qimen_all_ea": true
+ "qimen_all_ea": true,
+ "qimen_decide": []
 }
