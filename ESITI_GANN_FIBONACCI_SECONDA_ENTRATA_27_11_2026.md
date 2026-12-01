@@ -309,3 +309,19 @@ MISURA (prima del 2024 · dal 2024). richiamaCmd da sola (ora_campo.js): 76 · 9
 un'ora di almeno 10 pip: torna indietro?): ogni ora 49% · 49%, ritorno medio 0,1 · 0,6 pip; ora PASSIVA 58% (36) · 38% (29), non stabile; ora PASSIVA
 SUBITO DOPO l'ora ATTIVA: 6 · 2 casi, torna 67% · 100%, ritorno medio 17,0 · 18,0 pip (GBPUSD 29/06/2020, AUDUSD e USDCAD 26/02/2021, USDCAD e NZDUSD
 27/01/2022, USDJPY 11/09/2023, USDCHF 01/04/2024, EURUSD 15/10/2026). POCHISSIMI CASI.
+
+CARTA ORE 8 (S89, 01/12 sera) — EURJPY 15/10/2026 (seme 176, Ding Wei, yin 3; trend SHORT, salito 40: NON SEGUE; Lio LONG debole giusto;
+bilancia SHORT 3 a 2 sbagliata; ZFTY e DsHs "segue" sbagliati). Bazi: ora Ding Wei, giorno Ren Xu, mese Wu Xu, anno Bing Wu.
+ZF in Qian (Ren sopra Ding, Official, Delusion; Ren = Jia Chen clasha Qian; ramo del mese e del giorno Xu in Qian), TY in Kun (Ding sopra Ji e
+Bing, Heart, Birth = Zhi Shi; ramo dell'ora Wei): TY genera ZF. DS Ren in Qian con lo ZF, HS Ding in Kun col TY. View in Kan (Wu sopra Geng).
+Gen (di fronte al TY): Yi sopra Ren, Assistant, Death. Zhen: Xin sopra Wu, Hero, Shocking. Vuoti del giorno Zi Chou (Kan tutto; Gen NON vuoto:
+Chou yin, Ren yang nel di pan), dell'ora Yin Mao (Zhen tutto; Gen vuoto: Yin yang, Ren yang).
+Ore: XIN CHOU 01-03 41 CONTRO; Gui Mao 05-07 12 con; Ding Wei 13-15 10 contro; Wu Shen 15-17 15 contro. Nessuna forma di qmdj_ore.js segna Xin Chou.
+Stesso giorno e stessa ora di EURUSD 15/10 (carta ore 7, Xin Chou 46 contro): i due cross dell'euro salgono insieme con due carte diverse.
+Lettura di Claude, DA VALIDARE: l'ora colpisce il TY da fuori: Chou (ramo di Gen, di fronte) clasha Wei di Kun (ramo dell'ora della carta, pilastro
+dell'HS); Xin nel cielo di Zhen (attivo), legno che controlla la terra di Kun. Colpito il TY che nutre lo ZF, lo ZF resta senza appoggio: contro il
+trend. Non torna: Chou e' vuoto del giorno e Zhen e' vuoto dell'ora. DOMANDA A EDU IN ATTESA: "Xin Chou qui la leggi come il colpo al TY, o vedi
+altro? E il vuoto di Chou e di Zhen conta?". In pagina "Carte OAP" in cima (versione 1796143407-863a). Niente cablato.
+Candidate con la giornata sopra i 10 pip e l'ora grande non segnata (da /tmp/scan.js: ora >= 40 pip e >= 2 volte la terza): EURJPY 29/09/2026
+(Bing Shen 15-17 54 con, Lio LONG debole sbagliato), USDCHF 01/10/2026 (Ji Wei 13-15 51 contro), GBPUSD 01/10/2026 (Bing Chen 07-09 53 con),
+EURJPY 06/10/2026 (Bing Chen 07-09 54 contro; fu yin gia' letto da Edu per Jia Yin), USDJPY 24/09/2026 (Xin Mao 05-07 56 con).
