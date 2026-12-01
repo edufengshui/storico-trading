@@ -257,3 +257,17 @@ fa scattare il clash di Ji col suo palazzo gia' scritto nella carta; lo stelo Wu
 Xun. Contro: Chen sta anche nella stella Assistant in Gen col TY (autopenalita' con Ren). DOMANDA A EDU IN ATTESA: "Wu Chen la leggi cosi'?".
 In pagina "Carte OAP" in cima (versione 1796140246-3bc9). Candidate rimaste: USDJPY 14/10 (Ding You 59 contro, giornata 2 pip), EURJPY 02/10
 (Xin Wei 78 contro e Wu Chen 44 con, giornata 4 pip), EURUSD 15/10 (Xin Chou 46 contro), USDJPY 22/09 (Wu Chen 50 contro, giornata 1 pip).
+LETTURA DI EDU della carta ore 6 (01/12/2026, ore 17:01; "Il tuo commento e' scritto molto bene"): "Wu Chen elimina il Commander Ji (Xu) di un
+palazzo senza forza, vuoto e untimely. Non c'e' effetto di TY perche' Chen li' combinerebbe con You dentro Shocking."
+CABLATO in trading/qmdj_ore.js (indicazioni, non decidono):
+- eliminaCmd (+ eliminaCmdMotivo): il ramo dell'ora e' un ramo del palazzo dello ZF e clasha il ramo portato dallo stelo del Commander (六仪),
+  col palazzo dello ZF vuoto coi vuoti del GIORNO e untimely nel mese. Sulla carta scatta solo su Wu Chen.
+- autoclash PORTATO: il ramo dell'ora portato da una stella (o porta) non conta se nello stesso palazzo la porta (o stella) contiene il ramo
+  che si combina con lui (六合; QMDJ_ORE_COMBINA=false spegne). NOTA: sulla carta resta segnata Ji Si "autoclash TY portato stella Assistant"
+  (Si non si combina con You): non toccata.
+MISURA (qmdj_lavoro/elimina_cmd.js, ore 01-19 GMT, prima del 2024 · dal 2024): ore che eliminano il Commander 21 · 23; contro il trend 62% · 57%
+(tutte le ore 49% · 47%); media dell'ora -3,0 · -3,7 pip (tutte -0,3 · -0,1); da li' alle 21 GMT -12,6 · -11,0 pip (tutte -2,0 · -0,4); ora piu'
+forte del giorno 5% · 13% (tutte 12%). POCHI CASI, stesso verso nei due periodi. Nel 2026: USDCAD 05/01 Geng Shen 30 con, NZDUSD 16/02 Wu Yin
+1 contro, EURUSD 11/03 Geng Shen 17 con, NZDUSD 02/04 Wu Yin 10 con, EURJPY 22/09 Wu Chen 65 contro.
+NON PUSHATO: in questa sessione il push su trading e storico-trading e' rifiutato (repo non autorizzati nella sessione). Il cambio a
+qmdj_ore.js e' solo nella copia locale: VA RIFATTO O PUSHATO nella prossima chat.
