@@ -60,3 +60,13 @@ Conto dal 2021 (qmdj_lavoro/sr_mese_conto.js; 2021-2023 · dal 2024), segue il t
 forza 2-3: 54% (250) · 51% (560); forza oltre 3: 48% (114) · 47% (449); prezzo dentro la fascia con forza >= 2: 50% · 50%.
 Fan yin + fascia mensile davanti: 49% (185) · 43% (265); fan yin + prezzo dentro la fascia: 54% (100) · 40% (151). Niente di stabile nei due periodi.
 Nel software: il registro scrive anche il livello mensile (campo sr.mese e testo "sul mensile: ..."), senza voto.
+
+## AGGIUNTA DELLE 15:50 — EURUSD CON LA STORIA MENSILE LUNGA (file di Edu esportato da MT4)
+Edu ha esportato da MT4 il mensile di EURUSD (dal 1971; usato dal 1999): sta in mensile/EURUSD.csv e livelliMese lo usa da solo (mesi
+prima del mese della carta). EURUSD 01/12/2026: prezzo dentro la fascia 1,0833-1,0890, forza 4,1, NOVE chiusure di mese (dic 2015,
+feb 2016, gen 2023, mar 2023, ago 2023, nov 2023, mag 2024, ott 2024, nov 2026).
+Conto solo EURUSD dal 2020 (CROSS=EURUSD DAL=2020 node qmdj_lavoro/sr_mese_conto.js; 613 carte; fino al 2023 · dal 2024):
+- con 27 anni di storia OGNI carta ha una fascia mensile davanti entro una giornata (zero carte senza): da sola la fascia non distingue;
+- fascia forza oltre 3: segue 45% (44) · 48% (56); tutte 49% · 46%;
+- fan yin col prezzo DENTRO una fascia mensile: nella giornata segue 56% (18) · 60% (20), ma a 5 giorni il prezzo e' contro il trend
+  61% · 75% (tutte le carte 51% · 54%). 38 carte: un indizio che il giro si prende qualche giorno, non una prova.

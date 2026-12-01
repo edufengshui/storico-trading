@@ -58,3 +58,11 @@ il registro scrive anche sr.mese e nel testo "sul mensile: ...", senza voto; bil
 mensile 1,0832-1,0890, forza 3,9, sette chiusure di mese. Conto dal 2021 (qmdj_lavoro/sr_mese_conto.js): niente di stabile, nemmeno col
 fan yin (dettaglio negli ESITI). LIMITI DETTI A EDU: lo storico parte da febbraio 2020 (il 2019 del suo grafico manca; il Worker da' solo
 barre orarie: per andare indietro serve o una modifica al Worker o un file esportato da MT4); il conto guarda la singola giornata 00-21.
+
+## AGGIUNTA (01/12, ore 15:50) — STORIA MENSILE LUNGA DI EURUSD
+Edu ha esportato da MT4 (F2, Archivio storico, MN, Esporta) il mensile di EURUSD: mensile/EURUSD.csv nel repo storico-trading, usato da
+livelliMese dal 1999 (pushato). Gli altri otto cross NON ci sono ancora (gli e' stato detto: mensile, e se vuole settimanale W1).
+EURUSD 01/12: prezzo dentro la fascia 1,0833-1,0890, forza 4,1, nove chiusure di mese. Conto solo EURUSD dal 2020 (613 carte): con la
+storia lunga ogni carta ha una fascia mensile davanti (non distingue); fan yin + prezzo dentro la fascia: nella giornata segue
+56% (18) · 60% (20), a 5 giorni contro il trend 61% · 75% (base 51% · 54%): 38 carte, indizio che il giro arriva nei giorni dopo.
+PROSSIMO PASSO PROPOSTO A EDU: contare il giro su 3-5 giorni invece che sulla sola giornata, e avere gli altri otto cross per farlo su tutti.

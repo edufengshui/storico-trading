@@ -88,6 +88,9 @@ function livelliMese(DIR, cross, data, prezzo) {
     const M = {}, mese = data.slice(0, 7);
     for (let i = 0; i < n; i++) { const d = gg[i], m = d.slice(0, 7); if (m >= mese) break; const g = by[d], x = M[m] = M[m] || { m, hi: -1e9, lo: 1e9, c: null };
       x.hi = Math.max(x.hi, g.hi); x.lo = Math.min(x.lo, g.lo); if (g.c != null) x.c = g.c; else if (g.cu != null) x.c = g.cu; }
+    // storia lunga: mensile/<CROSS>.csv esportato da MT4 da Edu (data,ora,apertura,massimo,minimo,chiusura,volume), dal 1999, solo mesi
+    // PRIMA del mese della carta; dove c'e' vince sui mesi ricostruiti dalle barre orarie.
+    const lunga = mensileCsv(DIR, cross); for (const m in lunga) if (m < mese && m >= '1999-01') M[m] = lunga[m];
     const ms = Object.keys(M).sort().map(m => M[m]).filter(x => x.c != null); if (ms.length < 6) return null;
     ms.forEach((x, i) => { x.w = Math.pow(0.5, (ms.length - i) / 36); });
     const fasce = ms.filter(x => Math.abs(x.c - px) <= 2.5 * u).map(c0 => { const lo = c0.c - u / 2, hi = c0.c + u / 2; let ch = 0, rs = 0, rr = 0; const mesi = [];
@@ -100,6 +103,13 @@ function livelliMese(DIR, cross, data, prezzo) {
     const cut = (f, k) => f ? { livello: f.livello, da: f.da, a: f.a, forza: f[k], chiusure: f.chiusure, mesi: f.mesi, pip: Math.round(Math.abs(f.livello - px) * pip), dentro: px >= f.da && px <= f.a } : null;
     return { prezzo: px, u: Math.round(u * pip), mesi: ms.length, supporto: cut(sup, 'fSup'), resistenza: cut(res, 'fRes') };
   } catch (e) { return null; }
+}
+const _mens = {};
+function mensileCsv(DIR, cross) {
+  const k = DIR + '|' + cross; if (_mens[k]) return _mens[k]; const o = {};
+  try { for (const r of fs.readFileSync(path.join(DIR, 'mensile', cross + '.csv'), 'utf8').split(/\r?\n/)) { const c = r.split(','); if (c.length < 6) continue;
+      const m = c[0].slice(0, 4) + '-' + c[0].slice(5, 7), hi = +c[3], lo = +c[4], ch = +c[5]; if (isFinite(ch) && ch > 0) o[m] = { m, hi, lo, c: ch }; } } catch (e) {}
+  return (_mens[k] = o);
 }
 function testoMese(L, cross) {
   if (!L) return null; const dec = /JPY$/.test(cross || '') ? 3 : 5, f = x => x.toFixed(dec).replace('.', ',');
