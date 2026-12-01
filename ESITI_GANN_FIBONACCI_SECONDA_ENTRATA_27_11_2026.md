@@ -292,3 +292,11 @@ MISURA (qmdj_lavoro/vuoto_dipan.js, prima del 2024 · dal 2024): bilancia su tut
 +5.534. ZF con un ramo vuoto e di pan di polarita' DIVERSA (non vuoto): il mercato segue 49,6% (127) · 49,0% (96): neutro, come deve. ZF TUTTO vuoto:
 segue 45,0% (262) · 46,8% (267). ZF con un ramo vuoto e di pan della STESSA polarita' (vuoto per la regola): segue 55,6% (135) · 51,9% (154): NON
 si comporta come il tutto vuoto. Detto a Edu. Le ore che eliminano il Commander, con la regola del di pan, scendono da 21 · 23 a 16 · 17: contro il trend 69% · 53%, da li' alle 21 GMT -23,3 · -16,4 pip (tutte le ore -2,0 · -0,4).
+LETTURA DI EDU della carta ore 7 (01/12, 17:23): "Quindi Xin Chou attiva il commander che genera il TY." (conferma la lettura di Claude; il ritorno
+dell'ora Ren Yin resta NON spiegato: Edu non ne ha parlato.)
+CABLATO in trading/qmdj_ore.js (indicazioni, pushato): attivaCmdGeneraTY = lo stelo dell'ora e' lo stelo del Commander nel cielo del palazzo dello
+ZF, il ramo dell'ora e' un ramo di quel palazzo, e lo ZF genera il TY. attivaCmdGeneraTYdshs (PROVA DI CLAUDE, non dettata) = in piu' DS e HS nel
+cielo del palazzo del TY, come nella carta.
+MISURA (qmdj_lavoro/ora_campo.js con CAMPO=..., ore 01-19 GMT, prima del 2024 · dal 2024): attivaCmdGeneraTY 56 · 50 ore, contro il trend 50% · 50%,
+media dell'ora -2,8 · +0,3 pip: da sola neutra. Con DS e HS col TY: 5 · 4 ore, contro il trend 80% · 75%, media dell'ora -20,0 · -8,5 pip.
+POCHISSIMI CASI: da raccogliere con altre carte, non da usare.
