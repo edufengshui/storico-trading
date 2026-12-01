@@ -325,3 +325,11 @@ altro? E il vuoto di Chou e di Zhen conta?". In pagina "Carte OAP" in cima (vers
 Candidate con la giornata sopra i 10 pip e l'ora grande non segnata (da /tmp/scan.js: ora >= 40 pip e >= 2 volte la terza): EURJPY 29/09/2026
 (Bing Shen 15-17 54 con, Lio LONG debole sbagliato), USDCHF 01/10/2026 (Ji Wei 13-15 51 contro), GBPUSD 01/10/2026 (Bing Chen 07-09 53 con),
 EURJPY 06/10/2026 (Bing Chen 07-09 54 contro; fu yin gia' letto da Edu per Jia Yin), USDJPY 24/09/2026 (Xin Mao 05-07 56 con).
+LETTURA DI EDU della carta ore 8 (01/12, 17:51): "Vedo il commander impegnato in una combinazione nel suo stesso palazzo, Xin Chou attiva il
+palazzo contrario Kun." -> in Qian Ren (cielo, stelo del Commander) si combina con Ding (terra): 丁壬, il Commander e' legato; Chou clasha Wei e
+accende Kun, palazzo del TY: non segue. (Differenza con USDCAD 10/11, TY genera ZF e autoclash del TY -> segue: li' il Commander era libero.)
+CABLATO in trading/qmdj_ore.js (indicazione, pushato): cmdLegatoAttivaTY = stelo del Commander nel cielo del suo palazzo in 五合 con uno stelo
+del di pan dello stesso palazzo, e ramo dell'ora che clasha un ramo del palazzo del TY. Sulla carta segna Xin Chou (41 contro) e Ren Yin (4 con).
+cmdLegatoAttivaTYattivo = PROVA DI CLAUDE (non dettata): in piu' stelo dell'ora nel cielo di un palazzo e diverso dallo stelo del Commander.
+MISURA (ora_campo.js, prima del 2024 · dal 2024): cmdLegatoAttivaTY 301 · 257 ore, contro il trend 51% · 44% (tutte 49% · 47%); la prova di Claude
+252 · 210 ore, 51% · 43%. Da sole non separano. Detto a Edu.
