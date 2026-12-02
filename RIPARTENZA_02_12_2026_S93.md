@@ -27,6 +27,12 @@ aggiunti alla sessione. Leggere prima: questo file, poi S92, S91, S90.
     lo compili senza errori).
 
 ## PUNTI APERTI
+- FATTO DA EDU il 02/12 sera: Worker incollato, LioEA 1.30 compilato (0 errori) e sincronizzato sul VPS (20:47 ora di Vienna). EA_KEY
+  cambiata: la vecchia aveva una "&" che rompe l'indirizzo (il Worker riceveva solo meta' chiave -> 403). Ora solo lettere e numeri;
+  dopo le 20:47 nessun "ERRORE chiave" nel diario del VPS. Edu ha chiuso a mano GBPUSD e USDCHF del 02/12.
+- DA CONTROLLARE il 03/12: entrate delle 01:00 GMT e prime entrate delle ORE (diario del VPS, esiti_ea con 13a colonna).
+- /stato-ea risponde sempre {"visto":false}: il segno di vita non arriva nel KV (binding SEEDS? TG_TOKEN non c'e' fra i segreti):
+  l'avviso "EA fermo" probabilmente non ha mai funzionato. Da guardare.
 - Contare dal vivo i trade delle ore (qmdj_live.json ore_ea) e mostrarli nell'app accanto al verdetto.
 - EURJPY 14/10/2026 portata a Edu in S92, senza risposta (verso dell'ora Jia Wu, stessa carta di GBPUSD 14/10/2026).
 - Tutti quelli di S92, S91, S90.
