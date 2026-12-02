@@ -4,7 +4,7 @@ Frase per la chat nuova: "Trading - leggi ripartenza S91. Aggiungi alla sessione
 avanti con le carte che smentiscono le forme delle ore."
 
 Leggere prima: questo file, poi RIPARTENZA_02_12_2026_S90.md (avvio, comandi, formato delle carte: UNA CARTA = UN ARTEFATTO, modello
-qmdj_lavoro/carta_ore_build.py; i generatori di oggi in /home/claude/carte/<CROSS_data>/build.py sono andati persi, le pagine sono in carte_ore/).
+qmdj_lavoro/carta_ore_build.py; i generatori di oggi sono in carte_ore/build_<CROSS_data>.py, le pagine in carte_ore/).
 Avvio come S90: add_repo dei due repo con accesso push (il push passa da solo), clone, link /home/claude/qm, base dei conti misura_vivo.js (3 min).
 
 ## REGOLE DI EDU DI OGGI (tutte nel software, repo trading e copia in storico-trading)
@@ -42,7 +42,7 @@ Coppie di cross con la stessa carta, lo stesso trend, sopra 10 pip: 247 nei sei 
   ("Geng sopra Bing: non segue"). Contare solo la conclusione finale? Su EURJPY 18/09/2026 la bilancia passerebbe a "non segue". Non misurato.
 - Conflitto Bing Wu EURJPY/GBPUSD 09/12/2025 (stessa carta): cosa distingue i due cross.
 - drenaZFauto e bloccaZF neutri sui sei anni: restringere con altre carte.
-- Prossime carte dalla lista (/tmp/fallite.js si ricostruisce, vedi S90): EURGBP 01/08/2025 (colpiscePonteTY), EURJPY 08/12/2025
+- Prossime carte dalla lista (NODE_PATH=node_modules node qmdj_lavoro/fallite.js 2025-06-01 45; le forme di un giorno: node qmdj_lavoro/ore_flag.js CROSS:AAAA-MM-GG): EURGBP 01/08/2025 (colpiscePonteTY), EURJPY 08/12/2025
   (attivaCmdGeneraTY), EURJPY 14/10/2026 (oraNelTY), USDJPY 11/06/2026 (stimolaZF), EURJPY 18/02/2026 (colpiscePonteTY), e quelle di S90.
 - Quelli di S90 (trade di prova nelle ore, ore nell'app, nemico tre volte, attivaCmdTYdebole come ingresso) e prima.
 

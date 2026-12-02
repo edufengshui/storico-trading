@@ -1,0 +1,10 @@
+global.window=global; const lj=require('lunar-javascript'); global.Solar=lj.Solar; global.Lunar=lj.Lunar;
+global.XKDGSolarTime=require('/home/claude/trading/solar-time.js'); global.XKDGJieQiGMT=require('/home/claude/trading/jieqi-gmt.js');
+const Q=require('/home/claude/trading/qmdj.js'), QO=require('/home/claude/trading/qmdj_ore.js'), fs=require('fs'), BR='子丑寅卯辰巳午未申酉戌亥';
+const H=JSON.parse(fs.readFileSync('/home/claude/storico-trading/full1h.json')).crosses, D=JSON.parse(fs.readFileSync('/tmp/dump.json'));
+const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return s.slice(0,Math.abs(Number(p))<1?2:3);};
+const KS=['attivaPonteZF','portaCombinaZF','portaCombinaZFctl','attivaCmdTYvuoto','attivaCmdTYdebole','sollecitaZF','richiamaCmd','stimolaZF','colpiscePonteTY','autoTYgenera','eliminaCmd','oraNelTY','attivaNemicoZF','ponteNemicoZF','colpisceZFopposto','colpisceZFoppostoCtl','clashaZFView','cmdLegatoAttivaTY','attivaCmdGeneraTY','attivaPonteTY','generaIntero','drenaZF','drenaZFgiornoMese','portatoZF','tyVuotoPena','rafforzaZF','drenaZFauto','attaccaZF','bloccaZF','bloccaZFdoppio','liberaZF','stimolaZF','bloccataStagione','bloccataMese','zfVuotoGiorno','oraBloccataGiorno'];
+for(const a of process.argv.slice(2)){ const [cross,date]=a.split(':'); const x=D.find(y=>y.cross===cross&&y.date===date)||{}; const B={}; for(const b of H[cross]) if(b.t.slice(0,10)===date) B[+b.t.slice(11,13)]=b;
+  const pip=cross.includes('JPY')?0.01:0.0001, seed=parseInt(f3(B[0].o),10), p=date.split('-').map(Number), c=Q.oraria(Date.UTC(p[0],p[1]-1,p[2]),BR[((seed-1)%12+12)%12]); const s=x.trend==='LONG'?1:-1;
+  console.log('==',cross,date,'seme',seed,'trend',x.trend,'giorno',x.real,x.move,'| carta',c.pilastro,'g',c.giorno,'m',c.mese,'a',c.anno,c.dun,c.ju,'fyt',Q.fanYinTotale(c));
+  const O=QO.ore(c,null); for(let i=1;i<=9;i++){ const o=O[i],h=2*i-1; if(!B[h]||!B[h+1]) continue; const m=Math.round((B[h+1].c-B[h].o)/pip*s); console.log('  ',o.pilastro,h+'-'+(h+2),(m>=0?'con ':'contro ')+Math.abs(m),'|',KS.filter(k=>o[k]).join(' ')); } }
