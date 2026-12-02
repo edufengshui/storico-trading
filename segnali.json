@@ -1,61 +1,40 @@
 {
- "data": "2026-12-01",
- "generato": "2026-12-01T16:39:28.620Z",
+ "data": "2026-12-02",
+ "generato": "2026-12-02T00:14:14.098Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "trades": [
   {
-   "cross": "USDCHF",
-   "dir": "SHORT",
-   "forza": "forte-lotto-minimo",
+   "cross": "GBPUSD",
+   "dir": "LONG",
+   "forza": "forte",
    "forza_lio": "forte",
-   "qmdj": "contro",
-   "seconda": {
-    "livello": 0.84244,
-    "pip": 9.9,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   }
-  },
-  {
-   "cross": "AUDUSD",
-   "dir": "SHORT",
-   "forza": "media",
-   "forza_lio": "media",
    "qmdj": "accordo",
+   "motivo": "2 trade di Lio contro USD forte: forza media 10.1 oltre 10 (GBPUSD 8.7, AUDUSD 11.5) — il qimen conferma Lio",
    "seconda": {
-    "livello": 0.66225,
-    "pip": 9.9,
+    "livello": 1.30015,
+    "pip": 13.6,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    }
   },
   {
-   "cross": "EURJPY",
+   "cross": "USDCHF",
    "dir": "LONG",
    "forza": "forte-lotto-minimo",
    "forza_lio": "forte",
-   "qmdj": "contro",
+   "qmdj": "muto",
    "seconda": {
-    "livello": 173.543,
-    "pip": 17.7,
+    "livello": 0.84607,
+    "pip": 10.2,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    }
   },
   {
-   "cross": "EURUSD",
-   "dir": "SHORT",
-   "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen"
-  },
-  {
-   "cross": "NZDUSD",
+   "cross": "USDCAD",
    "dir": "SHORT",
    "forza": "qimen",
    "forza_lio": "fermo",
@@ -65,32 +44,31 @@
  ],
  "saltati": [
   {
-   "cross": "GBPUSD",
+   "cross": "AUDUSD",
+   "dir": "LONG",
+   "forza_lio": "media",
+   "motivo": "2 trade di Lio contro USD forte: forza media 10.1 oltre 10 (GBPUSD 8.7, AUDUSD 11.5) — qimen in parita', non si entra"
+  },
+  {
+   "cross": "EURJPY",
    "dir": "SHORT",
-   "forza_lio": "debole",
-   "motivo": "Lio debole col sistema D contro"
+   "forza_lio": "media",
+   "motivo": "trend molto forte: forza 13.7 oltre 12 — qimen in parita', non si entra"
   },
   {
    "cross": "USDJPY",
-   "dir": "SHORT",
+   "dir": "LONG",
    "forza_lio": "debole",
    "motivo": "Lio debole col sistema D contro"
   }
  ],
  "qimen_lio_fermo": [
   {
-   "cross": "EURUSD",
+   "cross": "USDCAD",
    "dir": "SHORT",
-   "trend": "SHORT",
-   "segue": true,
-   "scarto": 3
-  },
-  {
-   "cross": "NZDUSD",
-   "dir": "SHORT",
-   "trend": "SHORT",
-   "segue": true,
-   "scarto": 3
+   "trend": "LONG",
+   "segue": false,
+   "scarto": 1
   }
  ],
  "qimen_all_ea": true,
