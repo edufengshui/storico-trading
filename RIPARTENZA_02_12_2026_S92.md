@@ -1,7 +1,10 @@
 # RIPARTENZA S92 — CARTE CHE SMENTISCONO LE FORME DELLE ORE, SEGUITO (chat del 02/12/2026, sera)
 
-Frase per la chat nuova: "Trading - leggi ripartenza S92. Aggiungi alla sessione i repo storico-trading e trading per poter pushare. Poi andiamo
-avanti con le carte che smentiscono le forme delle ore."
+Frase per la chat nuova: "Trading - leggi ripartenza S92."
+
+PRIMA COSA, SENZA CHIEDERE (Edu, 02/12/2026: "Uffa aggiungili tu"): aggiungere da soli alla sessione i repo edufengshui/storico-trading e
+edufengshui/trading con add_repo (accesso push), clonarli, link /home/claude/qm, base dei conti misura_vivo.js (vedi S90). Poi riprendere:
+le carte dove sbagliano le tre forme larghe delle ore (autoclash del TY, ZF sollecitato, ZF che cede), e dopo l'EA che entra nelle ore segnate.
 
 Leggere prima: questo file, poi RIPARTENZA_02_12_2026_S91.md e S90 (avvio, comandi, formato delle carte: UNA CARTA = UN ARTEFATTO).
 
