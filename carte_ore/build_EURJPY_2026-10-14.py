@@ -1,0 +1,24 @@
+import re
+frag=open('/home/claude/qm/carta.html',encoding='utf8').read()
+frag=re.sub(r'<[^>]*onclick="document\.getElementById\(\'qimen-full-chart\'\)\.remove\(\)"[^>]*>[^<]*</[a-z]+>','',frag)
+frag=re.sub(r' onclick="[^"]*"','',frag).replace('id="qimen-full-chart"','class="qm" data-qc="1"')
+P=lambda *a:''.join('<p>%s</p>'%x for x in a)
+facts=[
+('Le ore','Geng Yin 庚寅 (03-05 GMT) 16 con, Xin Mao 辛卯 (05-07) 7 contro, <b>Jia Wu 甲午 (11-13) 47 con</b>, l\'ora più forte, Yi Wei 乙未 (13-15) 14 con, Ding You 丁酉 (17-19) 16 con, Wu Xu 戊戌 (19-21) 24 contro'),
+('Stessa carta','<b>GBPUSD 14/10/2026</b> (seme 132): trend LONG, il prezzo è SCESO di 68 pip, quindi non ha seguito. Jia Wu 60 contro, Yi Wei 49 contro. Nella stessa ora i due cross scendono tutti e due: per EURJPY è con il trend, per GBPUSD contro'),
+('DS e HS','DS Xin 辛 nel cielo di <b>Kun</b>, insieme allo ZF (Xin è anche lo stelo del Commander, Jia Wu 甲午). HS Bing 丙 nel cielo di <b>Dui</b>, insieme al TY'),
+('ZF','in Kun: stella Hero, porta Delusion. Xin 辛 sopra Ji 己 e Bing 丙. Hero ha come casa Li, quindi contiene Wu 午. Nel mese Xu 戌 la terra è timely'),
+('TY','la stella Rice, in Dui: porta View, con lo Zhi Shi; Ji 己 e Bing 丙 sopra Gui 癸. Kun (terra) genera Dui (metallo): <b>lo ZF genera il TY</b>. Anche View ha come casa Li e contiene Wu'),
+('Mese','Il ramo del mese Xu 戌 sta in Qian (Gui 癸 sopra Ding 丁, stella Pillar, porta Death). Lo stelo del mese Wu 戊 sta nel cielo di Xun'),
+('Vuoti','del giorno Zi Chou 子丑: <b>Kan è vuoto</b> (Zi yang, nel di pan Geng yang). Gen ha Chou (yin) vuoto ma nel di pan c\'è Ren 壬 (yang): <b>Gen non è vuoto</b>. Dell\'ora Chen Si 辰巳: <b>Xun è tutto vuoto</b>. <b>Qian, col ramo del mese, non è toccato dai vuoti</b>'),
+('Bilancia','2 a 2, nessun verdetto (prima LONG 2 a 1, sbagliata). Per «segue»: ZFTY, il giorno genera l\'ora; le ore della carta. Per «non segue»: la porta Delusion in tomba nel palazzo dello ZF; View in Dui, il cross tende a salire'),
+]
+bz=[('丙','申','Bing Shen'),('辛','酉','Xin You'),('戊','戌','Wu Xu'),('丙','午','Bing Wu')]
+com=P(
+'Cosa ho già messo nel software. Jia Wu è l\'ora propria del Commander: Jia è nascosto sotto Xin, Xin sta nel cielo di Kun, e Wu è contenuto nella stella Hero dello ZF. È la tua lettura del 28/10 su GBPUSD e USDCHF 14/10/2026 («il trend accelera»). Il software invece la segnava «ora che vive nel palazzo del TY: non segue», perché Wu sta anche nella porta View in Dui. Ora, quando l\'ora è quella propria del Commander, quella forma non agisce. La bilancia di questa carta passa da LONG 2 a 1 (sbagliata) a 2 a 2.',
+'Cosa non riesco a spiegare. La carta è la stessa di GBPUSD 14/10/2026. Nell\'ora Jia Wu tutti e due i cross scendono: EURJPY 47 pip, GBPUSD 60 pip. Il 28/10 su GBPUSD hai letto «accelerazione nel non seguire il trend, come il flusso del Qi della carta già faceva vedere». Su EURJPY il trend è SHORT, quindi la stessa ora accelera nel seguire. Nella stessa carta il Commander spinge con il trend su un cross e contro il trend sull\'altro.',
+'In più View in Dui dice «il cross tende a salire», e sono scesi tutti e due.',
+'Domanda: cosa decide il verso dell\'ora Jia Wu in questa carta, visto che su EURJPY va con il trend e su GBPUSD contro?')
+sec='<section class="card"><header><h2>EURJPY · 14/10/2026 · seme 177 · Bing Shen 丙申 · yin 3 · carta per le ORE</h2><p style="font-size:1.1rem;font-weight:600;margin:8px 0 0">Il mercato HA seguito il trend. Il trend EMA era SHORT (al ribasso) e il prezzo è SCESO di 74 pip fra le 00 e le 21 GMT. L\'ora più forte: Jia Wu 甲午, 11-13 GMT, 47 pip con il trend.</p><p class="esito"><span>Trend SHORT</span><span>74 pip con il trend</span><span class="good">segue</span><span class="good">Lio SHORT forte, giusto</span><span>Bilancia del qimen: 2 a 2, nessun verdetto (prima LONG 2 a 1, sbagliata)</span></p><p>Carta per l\'ora Jia Wu 甲午: il software la segnava «ora che vive nel palazzo del TY: non segue». L\'ora invece è andata con il trend di 47 pip.</p></header>\n<dl class="facts">'+''.join('<div><dt>%s</dt><dd>%s</dd></div>'%f for f in facts)+'</dl><div class="row"><table class="bz"><thead><tr><th>Ora</th><th>Giorno</th><th>Mese</th><th>Anno</th></tr></thead><tbody><tr>'+''.join('<td>%s</td>'%b[0] for b in bz)+'</tr><tr>'+''.join('<td>%s</td>'%b[1] for b in bz)+'</tr><tr>'+''.join('<td style="font-family:var(--body);font-size:.85rem">%s</td>'%b[2] for b in bz)+'</tr></tbody></table></div>\n<div class="chart">'+frag+'</div><div class="com"><h3>Lettura di Claude (scritta conoscendo l\'esito)</h3>'+com+'</div></section>\n'
+css=open('/home/claude/qm/oap_pagina.css',encoding='utf8').read()
+open('index.html','w',encoding='utf8').write('<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>EURJPY 14/10/2026</title><style>body{margin:0}img{max-width:100%}'+css+'</style></head><body><main>'+sec+'</main></body></html>')

@@ -39,10 +39,12 @@ CABLATO (trading/qmdj_ore.js, qmdj.js), ACCESO:
 ## PUNTI APERTI
 - Voce di bilancia "ZF tutto vuoto: non segue": quando il vuoto e' timely e arriva l'ora del Commander lo ZF esce dal vuoto (Edu); la voce
   resta, da rivedere con un'altra carta.
-- EURJPY 14/10/2026 (oraNelTY "non segue" in Jia Wu, 47 CON; bilancia LONG 2 a 1 sbagliata): Jia Wu = Xin, e Xin sta nel cielo di Kun col
-  Commander, Wu e' nella stella Hero in Kun: e' la forma letta da Edu il 28/10 su GBPUSD e USDCHF 14/10/2026 (Jia sotto Xin col Commander, Wu in
-  Hero: il trend accelera). Il software non la segna cosi' e segna invece oraNelTY: DA CABLARE (Jia come stelo nascosto + ramo portato dalla
-  stella nello ZF) e poi vedere perche' GBPUSD lo stesso giorno accelera nel "non segue" e EURJPY nel "segue".
+- EURJPY 14/10/2026 (seme 177, Bing Shen, yin 3; trend SHORT, 74 con; Jia Wu 47 con). CABLATO: oraNelTY non agisce nell'ora propria del
+  Commander (forma 'identica'), dalla lettura di Edu del 28/10 su GBPUSD/USDCHF 14/10 (QMDJ_ORE_NELTY_CMD=false spegne). Bilancia della carta:
+  da LONG 2 a 1 sbagliata a 2 a 2. Sei anni (bil_nelty_on_off.js): prima del 2024 uguale, dal 2024 4.579 pip invece di 4.548.
+  PORTATA A EDU (artefatto e0a6a3b6-2a8b-4680-a4c2-992390f03a79, file carte_ore/EURJPY_2026-10-14.html), IN ATTESA: stessa carta di GBPUSD
+  14/10/2026 (trend LONG, 68 contro); in Jia Wu scendono tutti e due (EURJPY 47 con il trend, GBPUSD 60 contro). Domanda: cosa decide il verso
+  dell'ora Jia Wu in questa carta? Anche View in Dui ("il cross tende a salire") sbaglia su tutti e due.
 - Ancora da leggere dalla lista: USDJPY 11/06/2026 (stimolaZF in Gui Si, 0 pip nell'ora; il crollo e' in Ding You 17-19, 51 contro, drenaZF),
   EURJPY 18/02/2026 (bilancia gia' giusta LONG 4 a 2; colpiscePonteTY in Gui Mao 15 con), EURJPY 03/07/2025 ora Xin Mao 05-07 (attivaPonteTY,
   -81 fino alle 21), EURUSD 30/03/2026, USDCAD 20/04/2026 (generaIntero).
