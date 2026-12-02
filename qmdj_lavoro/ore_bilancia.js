@@ -8,7 +8,7 @@ const H=JSON.parse(fs.readFileSync(__dirname+'/../full1h.json')).crosses, D=JSON
 const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return s.slice(0,Math.abs(Number(p))<1?2:3);};
 const idx={}; for(const c in H) for(const b of H[c]) ((idx[c+'|'+b.t.slice(0,10)])||(idx[c+'|'+b.t.slice(0,10)]={}))[+b.t.slice(11,13)]=b;
 // forme dettate da Edu: +1 segue, -1 non segue
-const F={ attivaPonteZF:1, attivaCmdTYvuoto:1, sollecitaZF:1, richiamaCmd:1, stimolaZF:1, colpiscePonteTY:1, autoTYgenera:1,
+const F={ attivaPonteZF:1, attivaCmdTYvuoto:1, attivaCmdTYdebole:1, attivaCmdTYdeboleColpito:1, sollecitaZF:1, richiamaCmd:1, stimolaZF:1, colpiscePonteTY:1, autoTYgenera:1,
           eliminaCmd:-1, cmdLegatoAttivaTY:-1, attivaCmdGeneraTY:-1, attivaPonteTY:-1, generaIntero:-1, drenaZFgiornoMese:-1, portatoZF:-1 };
 const S={}, add=(k,per,ok)=>{const r=(S[k+'|'+per])||(S[k+'|'+per]={n:0,ok:0}); r.n++; if(ok) r.ok++;}, perF={};
 for(const x of D){ const B=idx[x.cross+'|'+x.date]; if(!B||!B[0]||!B[21]) continue; const seed=parseInt(f3(B[0].o),10); if(!seed) continue; const p=x.date.split('-').map(Number);
