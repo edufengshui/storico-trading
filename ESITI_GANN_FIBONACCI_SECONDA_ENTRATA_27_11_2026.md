@@ -349,3 +349,7 @@ Massimo 1,09259 alle 10 GMT (42 contro), minimo 1,08527 alle 15. Ore: Wu Chen 07
 Xin Wei 13-15 23 con, Ren Shen 15-17 24 con, poi fermo. Bilancia della notte SHORT 5 a 2 GIUSTA; con le regole del fan yin di S85 (possibile giro
 3 punti, pip fuori dai conti) LONG 6 a 3 SBAGLIATA. EA SHORT 01-21 GMT: circa +29 pip. Edu (02/12): "Ieri poi EURUSD ha continuato il trend
 nonostante la carta fan yin sembrava dare la certezza di un pivot". Base del "possibile giro" (S85): 18 carte, segue 44% · 44%. Niente toccato.
+DECISIONE DI EDU (02/12/2026, 09:00): "Credo dobbiamo annullare la regola del fan yin, non ha resistito alla prova dei fatti". SPENTE in qmdj.js
+(uguale nei due repo, pushato): pip fuori dai conti nel fan yin (QMDJ_BIL_PIP_FANYIN=false la riaccende), possibile giro 3 punti (QMDJ_BIL_GIRO=true),
+niente parita' nel fan yin (QMDJ_BIL_FY_PARI=true). Resta la vecchia voce da 1 punto "fan yin di stelle e steli". EURUSD 01/12: la carta da sola
+3 a 3, coi pip macinati SHORT, come la bilancia della notte.
