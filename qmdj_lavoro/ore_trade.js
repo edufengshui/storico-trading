@@ -8,7 +8,7 @@ const H=JSON.parse(fs.readFileSync(__dirname+'/../full1h.json')).crosses, D=JSON
 const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return s.slice(0,Math.abs(Number(p))<1?2:3);};
 const idx={}; for(const c in H) for(const b of H[c]) ((idx[c+'|'+b.t.slice(0,10)])||(idx[c+'|'+b.t.slice(0,10)]={}))[+b.t.slice(11,13)]=b;
 const F={ attivaPonteZF:1, portaCombinaZF:1, portaCombinaZFctl:1, attivaCmdTYvuoto:1, attivaCmdTYdebole:1, sollecitaZF:1, richiamaCmd:1, stimolaZF:1, colpiscePonteTY:1, autoTYgenera:1,
-          eliminaCmd:-1, oraNelTY:-1, attivaNemicoZF:-1, ponteNemicoZF:1, colpisceZFopposto:-1, colpisceZFoppostoCtl:-1, clashaZFView:-1, clashaZFcompatta:-1, cmdLegatoAttivaTY:-1, attivaCmdGeneraTY:-1, attivaPonteTY:-1, generaIntero:-1, drenaZFgiornoMese:-1, portatoZF:-1 };
+          eliminaCmd:-1, oraNelTY:-1, attivaNemicoZF:-1, ponteNemicoZF:1, colpisceZFopposto:-1, colpisceZFoppostoCtl:-1, clashaZFView:-1, clashaZFcompatta:-1, cmdLegatoAttivaTY:-1, attivaCmdGeneraTY:-1, attivaPonteTY:-1, generaIntero:-1, drenaZFgiornoMese:-1, portatoZF:-1, rafforzaZF:1, drenaZFauto:-1 };
 const FYT=c=>Q.fanYinTotale(c); const R={}, add=(k,per,a,b)=>{const r=(R[k+'|'+per])||(R[k+'|'+per]={n:0,w:0,p2:0,p21:0}); r.n++; if(a>0) r.w++; r.p2+=a; r.p21+=b;};
 for(const x of D){ const B=idx[x.cross+'|'+x.date]; if(!B||!B[0]||!B[21]) continue; const seed=parseInt(f3(B[0].o),10); if(!seed) continue; const p=x.date.split('-').map(Number);
   const pip=x.cross.includes('JPY')?0.01:0.0001, s=x.trend==='LONG'?1:-1, per=x.date<'2024'?'prima':'dopo';
