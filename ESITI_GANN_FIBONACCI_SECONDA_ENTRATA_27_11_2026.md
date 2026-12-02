@@ -353,3 +353,8 @@ DECISIONE DI EDU (02/12/2026, 09:00): "Credo dobbiamo annullare la regola del fa
 (uguale nei due repo, pushato): pip fuori dai conti nel fan yin (QMDJ_BIL_PIP_FANYIN=false la riaccende), possibile giro 3 punti (QMDJ_BIL_GIRO=true),
 niente parita' nel fan yin (QMDJ_BIL_FY_PARI=true). Resta la vecchia voce da 1 punto "fan yin di stelle e steli". EURUSD 01/12: la carta da sola
 3 a 3, coi pip macinati SHORT, come la bilancia della notte.
+LETTURA DI EDU della carta ore 9 (02/12, 09:03): "Su EURJPY 29/09/2026 l'ora Bing Shen e' perfetta, Kun fa da ponte e genera lo ZF ancora di piu'."
+CABLATO in trading/qmdj_ore.js (indicazione, pushato): attivaPonteZF = ora completa (stelo nel cielo, ramo del palazzo) in un palazzo P generato dal
+TY e che genera lo ZF. attivaPonteZFlargo = PROVA DI CLAUDE senza la condizione sul TY.
+MISURA (ora_campo.js, prima del 2024 · dal 2024): attivaPonteZF 52 · 41 ore, con il trend 46% · 56%: non stabile, pochi casi. Largo 495 · 451 ore,
+con il trend 45% · 53%. Ren Chen (07-09, 32 con) resta da spiegare.
