@@ -87,7 +87,14 @@
   function oraria(utcMs, seedBranch) {
     var g = giornoLondra(utcMs), info = juOraria(g.p.day, g.t), gz = hourGZ(g.p.day[0], seedBranch);
     var gzM = (W.QMDJ_PROSSIMO === true && gz[0] === '癸') ? gz[0] + BR[(idx60(gz) + 10) % 12] : gz;   // SPENTO di default: QMDJ_PROSSIMO=true per accenderlo (peggiora il 2024-26)
-    var c = carta(g.t, gzM, info); if (c) { c.pilastro = gz; if (gzM !== gz) c.prossimoComandante = gzM; } if (c) { c.tipo = 'oraria'; c.giorno = g.p.day; c.mese = g.p.month; c.anno = g.p.year; } return c;
+    var c = carta(g.t, gzM, info); if (c) { c.pilastro = gz; if (gzM !== gz) c.prossimoComandante = gzM; }
+    // Edu 02/12/2026 (GBPUSD 01/10/2026, ora della carta Gui Hai, Bing Chen 53 pip con il trend): "Nell'ultima ora del ciclo 60 (Gui Hai) non puoi
+    // ignorare il prossimo Commander Jia Zi Wu. Quindi, in deroga alle regole normali, nell'ora Gui Hai si deve considerare effettivo lo ZF
+    // successivo che sta con Wu". Solo per il pilastro Gui Hai (non per gli altri Gui: QMDJ_PROSSIMO resta spento): il Commander passa nel
+    // palazzo dove sta Wu nel cielo (scambio dei due spiriti, la carta resta quella). QMDJ_GUIHAI=false spegne.
+    if (c && gz === '癸亥' && gzM === gz && W.QMDJ_GUIHAI !== false) { var pcV = null, pcW = null;
+      for (var kq = 1; kq <= 9; kq++) if (kq !== 5) { var dq = c.palaces[kq]; if (dq.deity === 'Commander') pcV = kq; if (dq.tiH === '戊' || dq.ti2H === '戊') pcW = kq; }
+      if (pcV && pcW && pcV !== pcW) { var tmpD = c.palaces[pcW].deity; c.palaces[pcW].deity = 'Commander'; c.palaces[pcV].deity = tmpD; c.zfGuiHai = { da: pcV, a: pcW }; } } if (c) { c.tipo = 'oraria'; c.giorno = g.p.day; c.mese = g.p.month; c.anno = g.p.year; } return c;
   }
   function giornaliera(utcMs) {
     var g = giornoLondra(utcMs), info = juGiornaliera(g.t); if (!info) return null;
@@ -312,6 +319,9 @@
       a = null; b = null; for (var z = 1; z <= 9; z++) if (z !== 5 && c.palaces[z].zhiFu) a = z;
       if (W.QMDJ_ZFTY_ATTORE === 'wu') a = palOf(c, '戊');   // PROVA (Edu 20/11/2026): al posto del Commander lo stelo Wu, contro il suo Tian Yi. Spento.
       if (a) for (z = 1; z <= 9; z++) if (z !== 5 && c.palaces[z].star === HOME[a]) b = z;
+      // Edu 02/12/2026 (GBPUSD 01/10/2026): nell'ora Gui Hai lo ZF effettivo e' quello successivo, che sta con Wu (anche nello ZFTY, in deroga
+      // a "nello ZFTY il Commander non si sposta"). Il TY resta quello della carta.
+      if (c.zfGuiHai && W.QMDJ_GUIHAI !== false) a = c.zfGuiHai.a;
       if (W.QMDJ_ZFTY_CONTRO === 'wu') b = palOf(c, '戊');   // PROVA (Edu 22/11/2026): ZF contro Wu (lo stelo Wu nel cielo al posto del Tian Yi). Spento.
     }
     if (c._sis === 'zfview') {   // prova: ZF contro il palazzo della porta View
@@ -335,7 +345,20 @@
     var r = { palGiorno: a, palOra: b, forzaGiorno: a && f(a), forzaOra: b && f(b), segue: null, motivo: '' };
     r.palCmd = trovaC();
     if (!a || !b) { r.motivo = 'palazzo non trovato'; return r; }
-    if (a === b) { r.motivo = 'stesso palazzo: fermo'; return r; }
+    if (a === b) {
+      // Edu 02/12/2026 (EURJPY 06/10/2026, fu yin, DS Gui Chou e HS Geng Shen tutti e due in Kun, 87 pip contro il trend): "Il DS e' autopunito
+      // dal suo stesso ramo, mentre l'ora Geng Shen al contrario e' compatta su Kun. Basta questo a capire chi vince". DS e HS nello stesso
+      // palazzo: se il pilastro dell'ora e' compatto li' (il suo ramo e' un ramo del palazzo) e il ramo del giorno clasha o punisce (刑) un ramo
+      // del palazzo, vince l'ora: non segue. Solo nel DsHs. QMDJ_STESSO_INTERO=false spegne. Lo specchio (giorno compatto, ora colpita: segue)
+      // e' una PROVA DI CLAUDE, spenta: QMDJ_STESSO_SPECCHIO=true.
+      if (c._sis !== 'zfty' && W.QMDJ_STESSO_INTERO !== false && c.giorno[0] !== c.pilastro[0]) {   // solo con DS e HS steli diversi, come nella carta di Edu (USDJPY 11/03/2026: stesso Gui, sbagliava)
+        var XG = { '子':'卯','卯':'子','寅':'巳','巳':'申','申':'寅','丑':'戌','戌':'未','未':'丑','辰':'辰','午':'午','酉':'酉','亥':'亥' };
+        var colpisce = function (x) { return PBR[a].split('').some(function (y) { return Math.abs(BR.indexOf(x) - BR.indexOf(y)) === 6 || XG[x] === y || XG[y] === x; }); };
+        var intero = function (gz) { return PBR[a].indexOf(gz[1]) >= 0; };
+        if (intero(c.pilastro) && colpisce(c.giorno[1]) && !intero(c.giorno)) { r.segue = false; r.motivo = 'DS e HS nello stesso palazzo: il giorno ' + c.giorno + ' e\' colpito dal suo ramo, l\'ora ' + c.pilastro + ' e\' compatta: vince l\'ora'; return r; }
+        if (W.QMDJ_STESSO_SPECCHIO === true && intero(c.giorno) && colpisce(c.pilastro[1]) && !intero(c.pilastro)) { r.segue = true; r.motivo = 'DS e HS nello stesso palazzo: l\'ora ' + c.pilastro + ' e\' colpita dal suo ramo, il giorno ' + c.giorno + ' e\' compatto: vince il giorno'; return r; }
+      }
+      r.motivo = 'stesso palazzo: fermo'; return r; }
     var x = PEL[a], y = PEL[b], sa = r.forzaGiorno, sb = r.forzaOra, w;
     if (x === y) { r.motivo = 'stesso elemento: fermo'; return r; }
     // Regola del Dun (Edu 25/10/2026): Kan Gen Zhen Xun (1 8 3 4) e Li Kun Dui Qian (9 2 7 6) sono le due sezioni; DS e HS nella stessa
@@ -1273,6 +1296,21 @@
     if (c.srTesto) { var srO = c.srOstacolo, srP = W.QMDJ_BIL_SR_PESO || 0, srForte = srO && srO.forza >= (W.QMDJ_BIL_SR_FORZA || 3);
       var srT = 'supporti e resistenze: ' + c.srTesto + (srO ? ' — il trend ' + trend + ' ha davanti ' + (trend === 'SHORT' ? 'il supporto' : 'la resistenza') + (srForte ? ' (forte)' : ' (debole)') : ' — il trend ' + trend + ' non ha livelli davanti entro una giornata');
       if (srForte && srP > 0) metti('supporto resistenza', srT + ' -> non segue', opp, srP); else voci.push({ k: 'supporto resistenza', t: srT, dir: null, peso: 0 }); }
+    // S90 (Edu 02/12/2026: "Ho letto numerose carte in cui l'ora svolge un ruolo cruciale non solo per spiegare i movimenti importanti del giorno,
+    // ma anche per capire la carta stessa e la sua predizione"; "Iniziamo con le modifiche del software"). Le forme delle ore dettate da Edu
+    // (qmdj_ore.js), dalle 01 alle 19 GMT, ognuna una volta, col suo verso: una voce "ore della carta" di peso 1 col verso della somma.
+    // Misura (qmdj_lavoro/ore_bilancia.js, sei anni, giornate sopra 10 pip, prima del 2024 · dal 2024): bilancia 53,1% · 52,3% -> 52,7% · 53,7%.
+    // QMDJ_BIL_ORE=false la spegne; QMDJ_BIL_ORE_PESO cambia il peso.
+    if (W.QMDJ_BIL_ORE !== false && c.tipo === 'oraria') { var QOr = W.XKDGQimenOre || (typeof require !== 'undefined' ? (function () { try { return require('./qmdj_ore.js'); } catch (e) { return null; } })() : null);
+      var FOR = { attivaPonteZF: [1, 'ponte TY -> ZF'], attivaCmdTYvuoto: [1, 'Commander compatto, TY vuoto'], attivaCmdTYdebole: [1, 'Commander compatto, TY debole'], sollecitaZF: [1, 'ZF timely sollecitato'],
+        richiamaCmd: [1, 'stelo passivo richiama'], stimolaZF: [1, 'ZF stimolato da fronte'], colpiscePonteTY: [1, 'ponte View colpito'], autoTYgenera: [1, 'autoclash del TY che genera lo ZF'],
+        eliminaCmd: [-1, 'Commander eliminato'], cmdLegatoAttivaTY: [-1, 'Commander legato, TY attivato'], attivaCmdGeneraTY: [-1, 'Commander attivo genera il TY'], attivaPonteTY: [-1, 'ponte ZF -> TY'],
+        generaIntero: [-1, 'ora che genera chi e\' intero'], drenaZFgiornoMese: [-1, 'palazzo del mese che drena lo ZF'], portatoZF: [-1, 'ZF cede al TY'] };
+      var OQ = null; try { OQ = QOr && QOr.ore ? QOr.ore(c, null) : null; } catch (e) { OQ = null; }
+      if (OQ) { var vO = 0, visO = {}, nomi = []; for (var hO = 1; hO <= 9; hO++) { var oO = OQ[hO]; if (!oO) continue;
+          for (var fk in FOR) if (oO[fk] && !visO[fk]) { visO[fk] = 1; vO += FOR[fk][0]; nomi.push(FOR[fk][1] + ' (' + oO.pilastro + ')'); } }
+        if (vO) metti('ore della carta', 'ore della carta: ' + nomi.join(', ') + ' -> ' + (vO > 0 ? 'segue' : 'non segue'), vO > 0 ? trend : opp, W.QMDJ_BIL_ORE_PESO === undefined ? 1 : W.QMDJ_BIL_ORE_PESO);
+        else if (nomi.length) voci.push({ k: 'ore della carta', t: 'ore della carta: ' + nomi.join(', ') + ' -> si annullano', dir: null, peso: 0 }); } }
     var L = 0, S = 0; for (k = 0; k < voci.length; k++) { if (voci[k].dir === 'LONG') L += voci[k].peso; else if (voci[k].dir === 'SHORT') S += voci[k].peso; }
     if (L === S && fyOn && W.QMDJ_BIL_FY_PARI === true) { metti('fan yin senza parita', 'carta fan yin a conti pari: il tavolo e\' ribaltato, la parita\' non esiste -> non segue', opp, 1); if (opp === 'LONG') L += 1; else S += 1; }
     var dir = L > S ? 'LONG' : S > L ? 'SHORT' : null;

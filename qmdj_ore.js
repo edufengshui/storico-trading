@@ -1,0 +1,306 @@
+/* qmdj_ore.js — Le ore che eccitano il Commander (Edu, 28/10/2026).
+ * Dottrina di Edu: "quando l'ora colpisce il Commander il trend accelera". Casi letti da Edu:
+ *   - stelo dell'ora nel palazzo del Commander + ramo dell'ora OPPOSTO a un ramo del palazzo (EURUSD 05/10/2026, 辛丑 su Kun)
+ *   - stelo dell'ora nel palazzo del Commander + ramo IDENTICO, nel suo stesso palazzo (EURUSD 07/10/2026, 戊辰 su Xun)
+ *   - il ramo conta anche se e' contenuto nella STELLA o nella PORTA del palazzo (ramo del loro palazzo d'origine):
+ *     GBPUSD e USDCHF 14/10/2026, 甲午 (甲 sotto 辛 col Commander, 午 nella stella Hero)
+ *   - basta anche il solo stelo (EURJPY 07/10/2026, 戊辰 con 戊 in Kun col Commander), e li' il ramo arriva
+ *     attraverso un PONTE: 壬 su Li genera il Commander e 壬 contiene 辰 (六仪 di 甲辰)
+ * La carta e' quella del giorno (carta oraria col seme del cross, XKDGQimen.oraria). Le ore sono quelle della
+ * giornata di trading (00:00-21:00 GMT), pilastro dell'ora con lo stelo del giorno della carta.
+ * Uso: XKDGQimenOre.ore(carta) -> [{ ramo, pilastro, ecc, forma, motivo }] per i 12 rami.
+ *      XKDGQimenOre.oreGMT(ramo) -> le barre orarie GMT (00..20) che cadono in quel ramo.
+ */
+(function () {
+  var W = typeof window !== 'undefined' ? window : globalThis;
+  var BR = '子丑寅卯辰巳午未申酉戌亥', ST = '甲乙丙丁戊己庚辛壬癸';
+  var HOUR_STEM_START = { '甲': 0, '己': 0, '乙': 2, '庚': 2, '丙': 4, '辛': 4, '丁': 6, '壬': 6, '戊': 8, '癸': 8 };
+  var PB = { 1: '子', 8: '丑寅', 3: '卯', 4: '辰巳', 9: '午', 2: '未申', 7: '酉', 6: '戌亥' };
+  var PEL = { 1: 'acqua', 2: 'terra', 3: 'legno', 4: 'legno', 6: 'metallo', 7: 'metallo', 8: 'terra', 9: 'fuoco' };
+  var GEN = { legno: 'fuoco', fuoco: 'terra', terra: 'metallo', metallo: 'acqua', acqua: 'legno' };
+  var DOORHOME = { Rest: 1, Birth: 8, Injury: 3, Delusion: 4, View: 9, Death: 2, Shocking: 7, Open: 6 };
+  var STARHOME = { Grass: 1, Rice: 2, Aggressor: 3, Assistant: 4, Heart: 6, Pillar: 7, Official: 8, Hero: 9 };
+  var YIR = { '戊': '子', '己': '戌', '庚': '申', '辛': '午', '壬': '辰', '癸': '寅' };   // il 六仪 contiene il ramo
+  var LIUHE = { '子': '丑', '丑': '子', '寅': '亥', '亥': '寅', '卯': '戌', '戌': '卯', '辰': '酉', '酉': '辰', '巳': '申', '申': '巳', '午': '未', '未': '午' };   // 六合
+  var XUN = { '子': '戊', '戌': '己', '申': '庚', '午': '辛', '辰': '壬', '寅': '癸' };   // 甲 si nasconde sotto il 六仪 del suo 旬
+
+  function hourGZ(dayStem, hb) { return ST[(HOUR_STEM_START[dayStem] + BR.indexOf(hb)) % 10] + hb; }
+  function stemVisibile(gz) {   // 甲 -> il 六仪 sotto cui si nasconde
+    if (gz[0] !== '甲') return gz[0];
+    var lead = BR[((BR.indexOf(gz[1]) - ST.indexOf(gz[0])) % 12 + 12) % 12];
+    return XUN[lead];
+  }
+  function clash(a, b) { return Math.abs(BR.indexOf(a) - BR.indexOf(b)) === 6; }
+  function palDi(c, s) { for (var p = 1; p <= 9; p++) if (p !== 5 && (c.palaces[p].tiH === s || c.palaces[p].ti2H === s)) return p; return null; }
+  function palCommander(c) { for (var p = 1; p <= 9; p++) if (p !== 5 && c.palaces[p].deity === 'Commander') return p; return null; }
+  // rami del palazzo: i suoi + quello della porta e della stella (palazzo d'origine), Edu 27-28/10/2026
+  function ramiPalazzo(c, p) {
+    var d = c.palaces[p], r = { proprio: PB[p], porta: PB[DOORHOME[d.doorName || d.door]] || '', stella: PB[STARHOME[d.star]] || '' };
+    return r;
+  }
+
+  // rami contenuti in un palazzo: i suoi, quello della porta e della stella (palazzo d'origine), i 六仪 degli steli (cielo e terra)
+  function contiene(c, p) {
+    var d = c.palaces[p], L = [], r = ramiPalazzo(c, p), k;
+    r.proprio.split('').forEach(function (b) { L.push([b, 'nel palazzo']); });
+    r.stella.split('').forEach(function (b) { L.push([b, 'nella stella ' + d.star]); });
+    r.porta.split('').forEach(function (b) { L.push([b, 'nella porta ' + (d.doorName || d.door)]); });
+    [d.tiH, d.ti2H, d.diH].forEach(function (s) { if (s && YIR[s]) L.push([YIR[s], 'in ' + s]); });
+    return L;
+  }
+  // Edu 28/10/2026: lo stelo che sta con lo ZF (Commander) corrisponde a un'ora, e il suo ramo
+  // sta nello stesso palazzo, o nel palazzo contrario (clash), o nel palazzo che genera lo ZF
+  function oraCommander(c, gz) {
+    var pc = palCommander(c); if (!pc) return null;
+    var st = stemVisibile(gz), hb = gz[1], ps = palDi(c, st);
+    var out = { ramo: hb, pilastro: gz, stelo: st, palCmd: pc, ecc: false, forma: null, motivo: '' };
+    if (ps !== pc) return out;
+    out.ecc = true;
+    var i, L = contiene(c, pc);
+    for (i = 0; i < L.length; i++) if (clash(hb, L[i][0])) { out.forma = 'opposta'; out.motivo = st + ' col Commander, ' + hb + ' clasha ' + L[i][0] + ' ' + L[i][1]; return out; }
+    for (i = 0; i < L.length; i++) if (L[i][0] === hb) { out.forma = 'identica'; out.motivo = st + ' col Commander, ' + hb + ' ' + L[i][1]; return out; }
+    for (var p = 1; p <= 9; p++) {
+      if (p === 5 || p === pc || GEN[PEL[p]] !== PEL[pc]) continue;
+      var M = contiene(c, p);
+      for (i = 0; i < M.length; i++) if (M[i][0] === hb) { out.forma = 'genera'; out.motivo = st + ' col Commander, ' + hb + ' ' + M[i][1] + ' del palazzo ' + p + ', che genera lo ZF'; return out; }
+    }
+    out.forma = 'solo stelo'; out.motivo = st + ' col Commander';
+    return out;
+  }
+
+  // Tipo di carta (Edu 28/10/2026): nel fan yin (stelle nel palazzo opposto) e nel fu yin (stelle a casa, tutto fermo:
+  // il clash dell'ora rompe la stabilita') l'ora del Commander va CONTRO il trend; nelle altre carte il trend accelera.
+  var OPP = { 1: 9, 9: 1, 2: 8, 8: 2, 3: 7, 7: 3, 4: 6, 6: 4 };
+  function tipoCarta(c) { var fan = true, fu = true;
+    for (var p = 1; p <= 9; p++) { if (p === 5) continue; var h = STARHOME[c.palaces[p].star]; if (h !== OPP[p]) fan = false; if (h !== p) fu = false; }
+    return fan ? 'fan yin' : fu ? 'fu yin' : 'normale'; }
+  // vuoti del 旬 dell'ora della carta; tempo del palazzo nel mese (囚/死 = untimely)
+  function vuotiDi(gz) { var i = 0; for (var k = 0; k < 60; k++) if (ST[k % 10] === gz[0] && BR[k % 12] === gz[1]) i = k; var s = Math.floor(i / 10) * 10; return [BR[(s + 10) % 12], BR[(s + 11) % 12]]; }
+  var BEL = { '子': 'acqua', '亥': 'acqua', '寅': 'legno', '卯': 'legno', '巳': 'fuoco', '午': 'fuoco', '申': 'metallo', '酉': 'metallo', '辰': 'terra', '戌': 'terra', '丑': 'terra', '未': 'terra' };
+  var CTL = { legno: 'terra', terra: 'acqua', acqua: 'fuoco', fuoco: 'metallo', metallo: 'legno' };
+  function untimely(c, p) { var me = BEL[c.mese[1]], pe = PEL[p]; return CTL[me] === pe || CTL[pe] === me; }
+  // Edu 01/12/2026: non esiste "vuoto a meta'". Palazzo a due rami con un solo ramo vuoto: e' vuoto (tutto) solo se lo stelo del di pan
+  // ha la polarita' (yin/yang) del ramo vuoto. QMDJ_ORE_VUOTO_DIPAN=false rimette "basta un ramo".
+  function palVuoto(c, p, v) { var d = PB[p].split('').filter(function (b) { return v.indexOf(b) >= 0; });
+    if (!d.length) return false;
+    // Edu 25/10 e 27/10/2026, ripetuto il 02/12/2026 (EURJPY 29/09, Zhen): "un palazzo con un clash interno non e' mai vuoto" (gia' acceso in
+    // qmdj.js per ZFTY e DsHs con QMDJ_CLASH_PIENO). Qui anche per le ore: QMDJ_ORE_CLASH_PIENO=false spegne.
+    if (W.QMDJ_ORE_CLASH_PIENO !== false && clashInt(c, p)) return false;
+    if (d.length === PB[p].length || W.QMDJ_ORE_VUOTO_DIPAN === false) return true;
+    return ('甲丙戊庚壬'.indexOf(c.palaces[p].diH) >= 0) === ('子寅辰午申戌'.indexOf(d[0]) >= 0); }
+  var STCL = { '甲': '庚', '庚': '甲', '乙': '辛', '辛': '乙', '丙': '壬', '壬': '丙', '丁': '癸', '癸': '丁' };
+  function clashInt(c, p) { var t = c.palaces[p].tiH, e = c.palaces[p].diH; return STCL[t] === e || !!(YIR[t] && YIR[e] && clash(YIR[t], YIR[e])); }
+  function vuotoP(c, p) { return palVuoto(c, p, vuotiDi(c.pilastro)); }
+  // ore(carta, segue): segue = verdetto della carta (true / false / null) dai metodi QMDJ.
+  // Edu 29/10/2026 (USDJPY 10/09, AUDUSD 10/09): "l'ora del Commander crea il movimento; la direzione la da' la carta:
+  // se la carta non segue, quando arriva la sua ora si attiva il NON SEGUIRE" (era GBPUSD 14/10, prima vista come eccezione).
+  function ore(c, segue) { var ds = c.giorno[0], L = [], t = tipoCarta(c);
+    // Edu 28/10/2026 (USDCAD 13/10): il mese che sta nel palazzo opposto al Commander lo rende molto untimely -> l'ora non accende niente
+    var pc = palCommander(c), spento = !!(pc && PB[OPP[pc]] && PB[OPP[pc]].indexOf(c.mese[1]) >= 0);
+    // Edu 29/10/2026 (USDJPY 10/09, 甲辰壬): "lo ZF e' vuoto e untimely: quando arriva la sua ora inizia la discesa contro il trend".
+    // L'ora propria del Commander e' il 甲 che si nasconde sotto il suo stelo (il 旬首 dell'ora della carta). Misura 2020-26 con ZF vuoto
+    // e mese opposto: 59 giorni, movimento 1,31x il normale, ora piu' forte del giorno 17% (contro 9%), da li' alle 21 61% contro il trend.
+    var zfVuoto = !!(pc && vuotoP(c, pc)), zfUnt = !!(pc && untimely(c, pc)), zs = pc ? c.palaces[pc].tiH : null;
+    // Edu 29/10/2026 (USDJPY 24/09, 戊子 da Kan su Li): l'Output del controllato (TY controllato dallo ZF) timely nel mese:
+    // le ore col ramo in un palazzo dell'Output muovono di piu' (1,20x e 1,03x contro 1,09x e 0,89x del giorno; con anche lo stelo
+    // nel cielo dell'Output, 2024-26: ora piu' forte 16% contro 9%, barra doppia 26% contro 8%). La direzione resta quella della carta.
+    var pty = null; if (pc) for (var q = 1; q <= 9; q++) if (q !== 5 && STARHOME[c.palaces[q].star] === pc) pty = q;
+    var outP = [];
+    if (pc && pty && pty !== pc && CTL[PEL[pc]] === PEL[pty]) { var eo = GEN[PEL[pty]], me = BEL[c.mese[1]];
+      if (eo === me || GEN[me] === eo) for (var q2 = 1; q2 <= 9; q2++) if (q2 !== 5 && PEL[q2] === eo && !vuotoP(c, q2)) outP.push(q2); }
+    for (var i = 0; i < 12; i++) { var gz = hourGZ(ds, BR[i]), o = oraCommander(c, gz);
+      if (o) { o.carta = t; o.propria = gz[0] === '甲' && stemVisibile(gz) === zs;
+        o.zfVuoto = zfVuoto; o.zfUntimely = zfUnt;
+        o.spento = spento && t === 'normale' && !zfVuoto;
+        o.forte = !!(o.ecc && o.propria && zfVuoto && spento);
+        var dirCarta = segue === true ? 'trend' : segue === false ? 'contro il trend' : 'trend';
+        o.verso = !o.ecc ? null : o.forte ? 'contro il trend' : o.spento ? 'niente (mese opposto al Commander)'
+          : (t !== 'normale' ? 'contro il trend' : (o.propria && zfVuoto && zfUnt) ? 'contro il trend' : dirCarta);
+        if (o.forte) o.motivo += ' · ZF vuoto e mese opposto: movimento forte, non segue'; }
+      if (o && outP.length) { var pr = 0; for (var q3 = 0; q3 < outP.length; q3++) if (PB[outP[q3]].indexOf(BR[i]) >= 0) pr = outP[q3];
+        if (pr) { o.output = true; o.outputStelo = outP.some(function (p) { return c.palaces[p].tiH === stemVisibile(gz); });
+          o.outputMotivo = BR[i] + ' nel palazzo ' + pr + ' (Output timely del TY controllato)' + (o.outputStelo ? ', anche lo stelo' : '');
+          o.outputVerso = segue === false ? 'contro il trend' : 'trend'; } }
+      // Edu 27/11/2026 (USDCAD 10/11/2026): "TY genera ZF e l'ora Ji Wei e Geng Shen autoclashano il TY".
+      // Autoclash del TY: lo stelo dell'ora sta nel palazzo del TY (cielo o terra) e il ramo dell'ora clasha un ramo di quel palazzo.
+      // Dettato per il caso in cui il TY genera lo ZF: l'ora muove nel verso del trend. Solo indicazione: non decide niente.
+      if (o && pc && pty && pty !== pc) { var stA = stemVisibile(gz), dT = c.palaces[pty];
+        if ([dT.tiH, dT.ti2H, dT.diH, dT.di2H].indexOf(stA) >= 0 && PB[pty].split('').some(function (b) { return clash(b, BR[i]); })) {
+          o.autoTY = true; o.autoTYgenera = GEN[PEL[pty]] === PEL[pc];
+          o.autoTYlato = 'stelo';
+          o.autoTYMotivo = stA + ' nel palazzo del TY, ' + BR[i] + ' clasha il palazzo' + (o.autoTYgenera ? ': il TY genera lo ZF, con il trend' : ''); }
+        // Edu 27/11/2026 (EURJPY 24/09/2026, Xin Mao): "anche questa ha un autoclash". Al rovescio: il ramo dell'ora e' un ramo del palazzo
+        // del TY e lo stelo dell'ora sta nel palazzo di fronte (il ramo dell'ora clasha un ramo del palazzo dello stelo).
+        else if (PB[pty].indexOf(BR[i]) >= 0 && OPP[pty]) { var dO = c.palaces[OPP[pty]];
+          if ([dO.tiH, dO.ti2H, dO.diH, dO.di2H].indexOf(stA) >= 0 && PB[OPP[pty]].split('').some(function (b) { return clash(b, BR[i]); })) {
+            o.autoTY = true; o.autoTYlato = 'ramo'; o.autoTYgenera = GEN[PEL[pty]] === PEL[pc];
+            o.autoTYMotivo = BR[i] + ' nel palazzo del TY, ' + stA + ' nel palazzo di fronte' + (o.autoTYgenera ? ': il TY genera lo ZF, con il trend' : ''); } } }
+      // Edu 27/11/2026 (EURUSD 01/10/2026): "Bing Chen e' di nuovo un autoclash mentre Geng Shen e' invece completo in TY che genera ZF".
+      // autoZF: l'autoclash sul palazzo dello ZF (Bing nella terra di Qian sotto lo ZF, Chen clasha Xu), nei due modi come per il TY.
+      // completoTY: stelo dell'ora (cielo o terra) e ramo dell'ora tutti e due nel palazzo del TY. Solo indicazioni: non decidono niente.
+      if (o && pc) { var stB = stemVisibile(gz), inPal = function (q) { var d = c.palaces[q]; return [d.tiH, d.ti2H, d.diH, d.di2H].indexOf(stB) >= 0; };
+        var clP = function (q) { return PB[q].split('').some(function (b) { return clash(b, BR[i]); }); };
+        if (pty !== pc || !o.autoTY) { if (inPal(pc) && clP(pc)) { o.autoZF = true; o.autoZFlato = 'stelo'; }
+          else if (PB[pc].indexOf(BR[i]) >= 0 && OPP[pc] && inPal(OPP[pc])) { o.autoZF = true; o.autoZFlato = 'ramo'; } }
+        if (pty && pty !== pc && inPal(pty) && PB[pty].indexOf(BR[i]) >= 0) { o.completoTY = true; o.completoTYgenera = GEN[PEL[pty]] === PEL[pc]; }
+        // Edu 28/11/2026 (GBPUSD 27/11/2026, Gui Wei): "View in quanto Zhi Shi che clasha la HS, clash che si e' attivato proprio all'ora
+        // Gui". viewZS: la porta View e' lo Zhi Shi, il suo palazzo sta di fronte al palazzo dell'HS, e lo stelo dell'ora sta nel CIELO del palazzo
+        // di View (Gui sopra Ren in Dui; la terra e' fuori: Ren Wu 11-13 non ha mosso): l'ora accende il clash. Solo indicazione: non decide.
+        { var pv = null, qv; for (qv = 1; qv <= 9; qv++) if (qv !== 5 && (c.palaces[qv].doorName || c.palaces[qv].door) === 'View') pv = qv;
+          if (pv && c.palaces[pv].zhiShi && OPP[pv] && OPP[pv] === palDi(c, stemVisibile(c.pilastro)) && [c.palaces[pv].tiH, c.palaces[pv].ti2H].indexOf(stB) >= 0) { o.viewZS = true;
+            o.viewZSMotivo = stB + ' nel palazzo di View (Zhi Shi), di fronte all\'HS: l\'ora accende il clash, segue'; } }
+        // Edu 27/11/2026 (EURUSD 01/10/2026, Bing Chen): "Bing e' opposto a Delusion che contiene Chen (anche Assistant). Anche stelle e porte
+        // contengono i rami. Si possono usare nell'interpretazione se rilevanti". Autoclash PORTATO: lo stelo dell'ora sta in un palazzo e il
+        // ramo dell'ora e' contenuto nella porta o nella stella del palazzo di fronte. Segnato a parte (via 'porta' / 'stella'): "se rilevanti".
+        var portato = function (q) { var d = c.palaces[q], v = [];
+          var rPo = PB[DOORHOME[d.doorName || d.door]] || '', rSt = PB[STARHOME[d.star]] || '', socio = LIUHE[BR[i]];
+          // Edu 01/12/2026 (EURJPY 22/09/2026, Wu Chen): "Non c'e' effetto di TY perche' Chen li' combinerebbe con You dentro Shocking".
+          // Il ramo dell'ora portato da una stella (o da una porta) NON agisce se nello stesso palazzo la porta (o la stella) contiene il
+          // ramo che si combina con lui (六合): resta legato. QMDJ_ORE_COMBINA=false spegne.
+          var lega = W.QMDJ_ORE_COMBINA !== false;
+          if (rPo.indexOf(BR[i]) >= 0 && !(lega && rSt.indexOf(socio) >= 0)) v.push('porta ' + (d.doorName || d.door));
+          if (rSt.indexOf(BR[i]) >= 0 && !(lega && rPo.indexOf(socio) >= 0)) v.push('stella ' + d.star);
+          return v.length ? v.join(' e ') : null; };
+        if (pty && pty !== pc && !o.autoTY && OPP[pty]) { var vT = inPal(pty) ? portato(OPP[pty]) : (inPal(OPP[pty]) ? portato(pty) : null);
+          if (vT) { o.autoTY = true; o.autoTYlato = 'portato'; o.autoTYvia = vT; o.autoTYgenera = GEN[PEL[pty]] === PEL[pc]; } }
+        if (!o.autoZF && OPP[pc]) { var vZ = inPal(pc) ? portato(OPP[pc]) : (inPal(OPP[pc]) ? portato(pc) : null);
+          if (vZ) { o.autoZF = true; o.autoZFlato = 'portato'; o.autoZFvia = vZ; } }
+        // Edu 30/11/2026 (USDJPY 30/07/2026, Xin Wei, 362 pip contro il trend; la carta diceva gia' non segue): "nell'ora Xin Wei, Xin
+        // trasportato dal ramo Wei su Kun clasha Wu e l'intero palazzo 'cede' ancor di piu' a favore del TY". Lo stelo dell'ora e' TRASPORTATO
+        // dal ramo dell'ora nel palazzo di quel ramo e li' agisce sugli steli del palazzo. Il clash fra steli e' quello dei Sei Emblemi
+        // (confermato da Edu il 30/11): ogni stelo porta il ramo del suo Jia (YIR), coppie Wu-Xin, Ji-Ren, Geng-Gui.
+        // portatoZF: il ramo dell'ora e' un ramo del palazzo dello ZF e lo stelo dell'ora clasha lo stelo dello ZF nel cielo: lo ZF cede,
+        // a favore del TY. Si AGGIUNGE a cio' che la carta dice gia'. Solo indicazione: non decide niente.
+        { var zsP = c.palaces[pc].tiH;
+          if (PB[pc].indexOf(BR[i]) >= 0 && YIR[stB] && YIR[zsP] && clash(YIR[stB], YIR[zsP])) { o.portatoZF = true;
+            o.portatoZFMotivo = stB + ' portato da ' + BR[i] + ' nel palazzo dello ZF clasha ' + zsP + ': lo ZF cede a favore del TY'; } }
+        // Edu 01/12/2026 (EURJPY 22/09/2026, trend LONG, 23 contro; Wu Chen 07-09 GMT 65 pip contro il trend; ZF in Xun con Ji = Jia Xu,
+        // vuoti del giorno Chen Si, mese You): "Wu Chen elimina il Commander Ji (Xu) di un palazzo senza forza, vuoto e untimely".
+        // eliminaCmd: il ramo dell'ora e' un ramo del palazzo dello ZF e clasha il ramo portato dallo stelo del Commander (六仪), e il
+        // palazzo dello ZF e' vuoto coi vuoti del GIORNO e untimely nel mese. Solo indicazione: non decide niente.
+        { var zsE = c.palaces[pc].tiH, vg = vuotiDi(c.giorno);
+          if (PB[pc].indexOf(BR[i]) >= 0 && YIR[zsE] && clash(BR[i], YIR[zsE]) && untimely(c, pc) && palVuoto(c, pc, vg)) {
+            o.eliminaCmd = true; o.eliminaCmdMotivo = BR[i] + ' clasha ' + YIR[zsE] + ' del Commander ' + zsE + ' nel palazzo dello ZF, vuoto e untimely: elimina il Commander, non segue'; } }
+        // Edu 01/12/2026 (EURUSD 15/10/2026, trend SHORT, 24 contro; Xin Chou 01-03 GMT 46 pip contro il trend; ZF in Gen con Xin, TY in
+        // Dui col DS e l'HS): "Quindi Xin Chou attiva il commander che genera il TY". attivaCmdGeneraTY: lo stelo dell'ora e' lo stelo
+        // del Commander nel cielo del palazzo dello ZF, il ramo dell'ora e' un ramo di quel palazzo, e lo ZF genera il TY: l'ora accende
+        // il Commander, che versa nel TY (non segue). Solo indicazione: non decide niente.
+        // Edu 02/12/2026 (EURJPY 30/10/2025, Ren Yin 73 pip con il trend, Qian del TY tutto vuoto coi vuoti del giorno): "Il TY e' vuoto e Ren Yin
+        // e' compatto con lo ZF". Col TY vuoto (vuoti del giorno, regola del di pan) il qi non passa al TY: l'ora compatta nello ZF lo rafforza,
+        // segue (attivaCmdTYvuoto). La forma "non segue" vale solo col TY non vuoto.
+        if (pty && pty !== pc && stB === c.palaces[pc].tiH && PB[pc].indexOf(BR[i]) >= 0 && GEN[PEL[pc]] === PEL[pty] && palVuoto(c, pty, vuotiDi(c.giorno))) { o.attivaCmdTYvuoto = true;
+          o.attivaCmdTYvuotoMotivo = stB + BR[i] + ' compatta con lo ZF, il TY e\' vuoto: segue'; }
+        // Edu 02/12/2026 (GBPUSD 28/04/2025, mese Chen, TY in Dui; Ren Yin 27 con, giornata 146 con): "Doveva seguire ma Dui e' debole nel mese Chen
+        // e il Giorno Ding Mao lo colpisce da un forte Zhen. A finire la storia c'e' l'ora Ren Yin che rende lo ZF potente". Il TY debole nel mese
+        // (controllato dal mese o dalla stagione del mese, o li' controlla lui) non riceve: l'ora compatta rende lo ZF potente, segue
+        // (attivaCmdTYdebole). La forma "non segue" vale solo col TY non vuoto e non debole.
+        var STG = { '寅':'legno','卯':'legno','辰':'legno','巳':'fuoco','午':'fuoco','未':'fuoco','申':'metallo','酉':'metallo','戌':'metallo','亥':'acqua','子':'acqua','丑':'acqua' };
+        var tyDeb = !!(pty && (untimely(c, pty) || CTL[STG[c.mese[1]]] === PEL[pty] || CTL[PEL[pty]] === STG[c.mese[1]]));
+        if (pty && pty !== pc && stB === c.palaces[pc].tiH && PB[pc].indexOf(BR[i]) >= 0 && GEN[PEL[pc]] === PEL[pty] && !palVuoto(c, pty, vuotiDi(c.giorno)) && tyDeb) {
+          o.attivaCmdTYdebole = true; o.attivaCmdTYdeboleMotivo = stB + BR[i] + ' rende lo ZF potente, il TY e\' debole nel mese: segue';
+          if (PB[pty].split('').some(function (y) { return clash(y, c.giorno[1]); })) o.attivaCmdTYdeboleColpito = true; }
+        if (pty && pty !== pc && stB === c.palaces[pc].tiH && PB[pc].indexOf(BR[i]) >= 0 && GEN[PEL[pc]] === PEL[pty] && !palVuoto(c, pty, vuotiDi(c.giorno)) && !tyDeb) { o.attivaCmdGeneraTY = true;
+          o.attivaCmdGeneraTYMotivo = stB + BR[i] + ' attiva il Commander nel suo palazzo, e lo ZF genera il TY: non segue'; }
+        // Edu 01/12/2026 (stessa carta, ora dopo, Ren Yin 03-05 GMT 24 pip CON il trend; Ren nel di pan di Gen sotto lo ZF, Yin ramo di Gen):
+        // "Xin e' lo stelo del Tien Pan quindi e' attivo. Ren Yin invece e' passivo tiene a se' e richiama". richiamaCmd: lo stelo dell'ora
+        // sta nel DI PAN del palazzo dello ZF (non nel cielo), il ramo dell'ora e' un ramo di quel palazzo, e lo ZF genera il TY: il palazzo
+        // tiene a se' e richiama (torna col trend). Solo indicazione: non decide niente.
+        { var dZ = c.palaces[pc];
+          if (pty && pty !== pc && [dZ.diH, dZ.di2H].indexOf(stB) >= 0 && [dZ.tiH, dZ.ti2H].indexOf(stB) < 0 && PB[pc].indexOf(BR[i]) >= 0 && GEN[PEL[pc]] === PEL[pty]) { o.richiamaCmd = true;
+            o.richiamaCmdMotivo = stB + BR[i] + ': stelo nel di pan del palazzo dello ZF (passivo), tiene a se\' e richiama: segue'; } }
+        // prova di Claude (non dettata): la stessa ora quando nel palazzo del TY stanno anche DS e HS (come nella carta del 15/10).
+        if (o.attivaCmdGeneraTY) { var dT2 = c.palaces[pty], inT = function (st) { return [dT2.tiH, dT2.ti2H].indexOf(st) >= 0; };
+          if (inT(stemVisibile(c.giorno)) && inT(stemVisibile(c.pilastro))) o.attivaCmdGeneraTYdshs = true; }
+        // Edu 01/12/2026 (EURJPY 15/10/2026, trend SHORT, 40 contro; Xin Chou 01-03 GMT 41 pip contro il trend; ZF in Qian con Ren sopra Ding,
+        // TY in Kun): "Vedo il commander impegnato in una combinazione nel suo stesso palazzo, Xin Chou attiva il palazzo contrario Kun".
+        // cmdLegatoAttivaTY: lo stelo del Commander nel cielo del suo palazzo si combina (五合) con uno stelo del di pan dello stesso palazzo,
+        // e il ramo dell'ora clasha un ramo del palazzo del TY (lo attiva). Solo indicazione: non decide niente.
+        { var dL = c.palaces[pc], WUHE = { '甲': '己', '己': '甲', '乙': '庚', '庚': '乙', '丙': '辛', '辛': '丙', '丁': '壬', '壬': '丁', '戊': '癸', '癸': '戊' };
+          var socioL = WUHE[dL.tiH];
+          if (pty && pty !== pc && socioL && [dL.diH, dL.di2H].indexOf(socioL) >= 0 && PB[pty].split('').some(function (y) { return clash(y, BR[i]); })) {
+            o.cmdLegatoAttivaTY = true; o.cmdLegatoAttivaTYMotivo = 'il Commander ' + dL.tiH + ' e\' legato a ' + socioL + ' nel suo palazzo; ' + BR[i] + ' clasha il palazzo del TY e lo attiva: non segue';
+            // PROVA DI CLAUDE (non dettata): lo stelo dell'ora e' nel cielo di un palazzo (attivo) e non e' lo stelo del Commander legato.
+            if (stB !== dL.tiH && [1,2,3,4,6,7,8,9].some(function (q) { var d = c.palaces[q]; return [d.tiH, d.ti2H].indexOf(stB) >= 0; })) o.cmdLegatoAttivaTYattivo = true; } }
+        // Edu 02/12/2026 (EURJPY 29/09/2026, trend SHORT, 51 con; Bing Shen 15-17 GMT 54 pip con il trend; ZF in Dui, TY in Li legato da Ding-Ren,
+        // DS Bing nel cielo di Kun): "l'ora Bing Shen e' perfetta, Kun fa da ponte e genera lo ZF ancora di piu'". attivaPonteZF: lo stelo dell'ora
+        // nel cielo di un palazzo P e il ramo dell'ora ramo di P (ora completa in P), con il TY che genera P e P che genera lo ZF (P = ponte).
+        // attivaPonteZFlargo = PROVA DI CLAUDE (non dettata): senza la condizione sul TY. Solo indicazioni: non decidono niente.
+        for (var qP = 1; qP <= 9; qP++) { if (qP === 5 || qP === pc || qP === pty) continue; var dP = c.palaces[qP];
+          if ([dP.tiH, dP.ti2H].indexOf(stB) >= 0 && PB[qP].indexOf(BR[i]) >= 0 && GEN[PEL[qP]] === PEL[pc]) {
+            o.attivaPonteZFlargo = true;
+            if (pty && GEN[PEL[pty]] === PEL[qP]) { o.attivaPonteZF = true; o.attivaPonteZFMotivo = stB + BR[i] + ' completa nel palazzo ponte (' + qP + '), generato dal TY e che genera lo ZF: segue'; } } }
+        // Edu 02/12/2026 (USDCHF 01/10/2026, trend LONG, 47 contro; Ji Wei 13-15 GMT 51 pip contro il trend; ZF in Li untimely nel mese You,
+        // TY in Qian con l'HS e View, Ji nel cielo di Kun): "l'ora Ji Wei, compatta su Kun, fa da ponte e fa vincere il TY". attivaPonteTY:
+        // lo specchio di attivaPonteZF. Ora completa in P (stelo nel cielo di P, ramo ramo di P), con lo ZF che genera P e P che genera il TY.
+        // Solo indicazione: non decide niente.
+        if (pty && pty !== pc) for (var qQ = 1; qQ <= 9; qQ++) { if (qQ === 5 || qQ === pc || qQ === pty) continue; var dQ = c.palaces[qQ];
+          if ([dQ.tiH, dQ.ti2H].indexOf(stB) >= 0 && PB[qQ].indexOf(BR[i]) >= 0 && GEN[PEL[pc]] === PEL[qQ] && GEN[PEL[qQ]] === PEL[pty]) {
+            o.attivaPonteTYlargo = true;
+            // Edu 02/12/2026 (USDJPY 21/12/2023, stessa carta di USDCHF 01/10/2026, mese Zi, va con il trend 143 pip): "La carta e' la stessa ma
+            // il tempo e' diverso. In quest'ultima l'acqua e' fortissima quindi il TY e' debole. [...] Ji Wei che tecnicamente dovrebbe opporsi a
+            // Chou non puo' farlo perche' Chou invernale e' troppo forte". Il ponte fa vincere il TY solo se 1) il TY e' forte nel mese (stesso
+            // elemento del mese o generato dal mese) e 2) il ramo dell'ora non e' clashato dal ramo del giorno della stagione del mese.
+            var meE = BEL[c.mese[1]], tyForte = PEL[pty] === meE || GEN[meE] === PEL[pty];
+            var STAG = ['亥子丑', '寅卯辰', '巳午未', '申酉戌'], stagM = STAG.filter(function (g) { return g.indexOf(c.mese[1]) >= 0; })[0] || '';
+            var oraBloccata = clash(c.giorno[1], BR[i]) && stagM.indexOf(c.giorno[1]) >= 0;
+            if (oraBloccata) o.oraBloccataGiorno = true;
+            if (tyForte && !oraBloccata) { o.attivaPonteTY = true; o.attivaPonteTYMotivo = stB + BR[i] + ' completa nel palazzo ponte (' + qQ + '), generato dallo ZF e che genera il TY forte nel mese: fa vincere il TY, non segue'; } } }
+        // Edu 02/12/2026 (EURJPY 29/09/2026, Ren Chen 07-09 GMT 32 pip con il trend; ZF in Dui nel mese You): "Ren dal palazzo Zhen che non e' vuoto
+        // a causa del Clash interno, clasha lo ZF su Dui ma poiche' lo ZF sta in un palazzo molto timely l'effetto e' di sollecitare lo ZF ancora di
+        // piu'". sollecitaZF: lo stelo dell'ora nel cielo del palazzo di fronte allo ZF, quel palazzo non vuoto coi vuoti del giorno (un clash
+        // interno lo riempie), e il palazzo dello ZF dello stesso elemento del mese (molto timely). Solo indicazione: non decide niente.
+        if (OPP[pc] && [c.palaces[OPP[pc]].tiH, c.palaces[OPP[pc]].ti2H].indexOf(stB) >= 0 && !palVuoto(c, OPP[pc], vuotiDi(c.giorno)) && PEL[pc] === BEL[c.mese[1]]) {
+          o.sollecitaZF = true; o.sollecitaZFMotivo = stB + ' dal palazzo di fronte clasha lo ZF, che e\' molto timely: lo sollecita, segue'; }
+        // Edu 02/12/2026 (EURJPY 06/10/2026, fu yin, DS Gui Chou e HS Geng Shen in Kun; Bing Chen 07-09 GMT 54 pip contro il trend): "L'ora Bing
+        // genera Kun e favorisce chi e' intero la' dentro". generaIntero: DS e HS nello stesso palazzo Q, l'HS compatto li' (ramo dell'ora della
+        // carta ramo di Q) e il giorno no; lo stelo dell'ora sta nel cielo di un palazzo che genera Q: rafforza l'ora, non segue. Solo indicazione.
+        { var palSt = function (st) { for (var q = 1; q <= 9; q++) if (q !== 5) { var d = c.palaces[q]; if ([d.tiH, d.ti2H].indexOf(st) >= 0) return q; } return null; };
+          var qD = palSt(stemVisibile(c.giorno)), qH = palSt(stemVisibile(c.pilastro));
+          if (qD && qD === qH && PB[qD].indexOf(c.pilastro[1]) >= 0 && PB[qD].indexOf(c.giorno[1]) < 0) {
+            for (var qG = 1; qG <= 9; qG++) { if (qG === 5 || qG === qD) continue; var dG = c.palaces[qG];
+              if ([dG.tiH, dG.ti2H].indexOf(stB) >= 0 && GEN[PEL[qG]] === PEL[qD]) { o.generaIntero = true; o.generaInteroMotivo = stB + ' genera il palazzo dove l\'ora e\' intera e il giorno no: non segue'; } } } }
+        // Edu 02/12/2026 (USDJPY 11/03/2026, trend LONG, 72 con; ZF in Qian, TY Heart in Gen; Bing Chen 07-09 GMT 39 pip con il trend, Bing nel
+        // cielo di Xun e Chen ramo di Xun, di fronte allo ZF): "TY genera ZF e Bing Chen semplicemente lo stimola". stimolaZF: ora completa nel
+        // palazzo di fronte allo ZF (stelo nel cielo, ramo ramo del palazzo) e il TY genera lo ZF: segue. Solo indicazione: non decide niente.
+        if (pty && pty !== pc && OPP[pc] && [c.palaces[OPP[pc]].tiH, c.palaces[OPP[pc]].ti2H].indexOf(stB) >= 0 && PB[OPP[pc]].indexOf(BR[i]) >= 0 && GEN[PEL[pty]] === PEL[pc]) {
+          o.stimolaZF = true; o.stimolaZFMotivo = stB + BR[i] + ' completa di fronte allo ZF, che il TY genera: lo stimola, segue'; }
+        // Edu 02/12/2026 (USDJPY 24/09/2026, trend LONG, 54 con; ZF in Li, TY Hero in Qian, View in Kun che fa da ponte Li -> Kun -> Qian; Xin Mao
+        // 05-07 GMT 56 pip con il trend): "Xin Mao hour punished the View door bridge helping the TY". colpiscePonteTY: il palazzo P con la porta
+        // View fa da ponte (lo ZF genera P, P genera il TY) e l'ora lo colpisce con un autoclash (vedi sotto). Il ponte non aiuta piu' il TY: segue. colpiscePonteTYlargo = PROVA DI CLAUDE (non dettata): lo stesso con qualunque porta.
+        if (pty && pty !== pc) { var XGo = { '子':'卯','卯':'子','寅':'巳','巳':'申','申':'寅','丑':'戌','戌':'未','未':'丑','辰':'辰','午':'午','酉':'酉','亥':'亥' };
+          for (var qB = 1; qB <= 9; qB++) { if (qB === 5 || qB === pc || qB === pty) continue;
+            if (!(GEN[PEL[pc]] === PEL[qB] && GEN[PEL[qB]] === PEL[pty])) continue;
+            // Edu 02/12/2026, correzione: "No aspetta, Xin Mao si autoclasha. Xin sta in Gen e Aggressor (che contiene Mao) sta in Kun. L'autoclash
+            // rende il ponte di View inoperativo". Colpo = autoclash sull'asse del ponte: lo stelo dell'ora nel palazzo di fronte al ponte e il ramo
+            // dell'ora nel ponte (suo ramo, o portato dalla stella o dalla porta), o il contrario. QMDJ_PONTE_COLPO='elemento' = prima lettura di
+            // Claude (l'elemento del ramo controlla il ponte), spenta.
+            var ramiQ = function (q) { var d = c.palaces[q]; return (PB[q] || '') + (PB[STARHOME[d.star]] || '') + (PB[DOORHOME[d.doorName || d.door]] || ''); };
+            var stIn = function (q) { var d = c.palaces[q]; return [d.tiH, d.ti2H, d.diH, d.di2H].indexOf(stB) >= 0; };
+            var colp = W.QMDJ_PONTE_COLPO === 'elemento' ? CTL[BEL[BR[i]]] === PEL[qB] : !!(OPP[qB] && ((stIn(OPP[qB]) && ramiQ(qB).indexOf(BR[i]) >= 0) || (stIn(qB) && ramiQ(OPP[qB]).indexOf(BR[i]) >= 0)));
+            if (!colp) continue; o.colpiscePonteTYlargo = true;
+            var dBn = c.palaces[qB].doorName || c.palaces[qB].door;
+            if (dBn === 'View') { o.colpiscePonteTY = true; o.colpiscePonteTYMotivo = BR[i] + ' colpisce il ponte View (' + qB + ') che aiuta il TY: segue'; } } }
+        // Edu 02/12/2026 (EURJPY 02/09/2026, trend LONG, 177 contro; ZF in Li, TY Hero in Xun, DS Wu in Kun col ramo del mese Shen; Yi Mao 05-07
+        // 70 contro, Ji Wei 13-15 82 contro): "Kun e' attivato ben tre volte: 1. Il giorno Wu Yin auto clasha 2. L'ora Yi Mao clasha da Gen con Yi e
+        // Mao contenuto in Aggressor 3. L'ora Ji Wei. La forte attivazione di Kun sottrae energia allo ZF piu' di quanto il TY possa rifornire da
+        // Xun". drenaZF: P = il palazzo che lo ZF genera (non il TY); l'ora attiva P: il ramo dell'ora e' un ramo di P, o l'ora e' completa o si
+        // autoclasha sull'asse di P (stelo in P o nel palazzo di fronte, ramo nell'altro, suo o portato da stella o porta). drenaZFgiorno: anche
+        // il pilastro del giorno si autoclasha (o e' completo) sull'asse di P. Solo indicazioni: non segue.
+        if (pty && pty !== pc) { var ramiP = function (q) { var d = c.palaces[q]; return (PB[q] || '') + (PB[STARHOME[d.star]] || '') + (PB[DOORHOME[d.doorName || d.door]] || ''); };
+          var stInP = function (q, st) { var d = c.palaces[q]; return [d.tiH, d.ti2H, d.diH, d.di2H].indexOf(st) >= 0; };
+          var attiva = function (q, st, br) { var o2 = OPP[q]; return PB[q].indexOf(br) >= 0 || (stInP(q, st) && ramiP(q).indexOf(br) >= 0) || (o2 && ((stInP(o2, st) && ramiP(q).indexOf(br) >= 0) || (stInP(q, st) && ramiP(o2).indexOf(br) >= 0))); };
+          for (var qO = 1; qO <= 9; qO++) { if (qO === 5 || qO === pc || qO === pty || GEN[PEL[pc]] !== PEL[qO]) continue;
+            if (attiva(qO, stB, BR[i])) { o.drenaZF = true; o.drenaZFMotivo = stB + BR[i] + ' attiva ' + qO + ', che lo ZF genera: lo ZF perde energia, non segue';
+              var gS = stemVisibile(c.giorno), gB = c.giorno[1], oQ = OPP[qO];
+              if ((stInP(qO, gS) && ramiP(qO).indexOf(gB) >= 0) || (oQ && ((stInP(qO, gS) && ramiP(oQ).indexOf(gB) >= 0) || (stInP(oQ, gS) && ramiP(qO).indexOf(gB) >= 0)))) { o.drenaZFgiorno = true; if (PB[qO].indexOf(c.mese[1]) >= 0) o.drenaZFgiornoMese = true; } } } }
+        if (inPal(pc) && PB[pc].indexOf(BR[i]) >= 0) o.completoZF = true;   // gia' dottrina del 28/10 ("identica nel suo stesso palazzo"); qui anche con lo stelo nella terra
+      }
+      L.push(o); }
+    return L; }
+  // barre GMT della giornata di trading (00..20) che cadono in ogni ramo: 子 23-01 -> solo 00
+  function oreGMT(hb) { var i = BR.indexOf(hb); if (i === 0) return [0]; var h = [2 * i - 1, 2 * i]; return h.filter(function (x) { return x <= 20; }); }
+
+  var API = { ore: ore, oraCommander: oraCommander, tipoCarta: tipoCarta, oreGMT: oreGMT, hourGZ: hourGZ };
+  W.XKDGQimenOre = API;
+  if (typeof module !== 'undefined') module.exports = API;
+})();
