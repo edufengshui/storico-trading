@@ -1,6 +1,6 @@
 //+------------------------------------------------------------------+
 //| LioEA.mq4 — S70 (17/11/2026), segno di vita S77 (24/11/2026),   |
-//| seconda entrata S79 (27/11/2026)                                 |
+//| seconda entrata S79 (27/11/2026), ore della carta S93 (02/12/2026)|
 //| Entra alle 01:00 GMT sui segnali di Lio del giorno, esce alle    |
 //| 21:00 GMT, manda i risultati al Worker. Nessuno stop.            |
 //| Lotto: 0,02 sui segnali forti, 0,01 su medi e deboli.            |
@@ -9,12 +9,15 @@
 //| Lio fino al livello mandato coi segnali (0,2 del campo medio      |
 //| giornaliero sotto/sopra l'apertura delle 00:00), si entra una     |
 //| seconda volta a 0,01. Esce alle 21:00 come la prima.              |
+//| ORE DELLA CARTA (Edu 02/12/2026): all'inizio di ogni ora segnata |
+//| nelle carte del qimen (righe ORA;CROSS;VERSO;HH dei segnali) si   |
+//| apre un trade a 0,01 col commento "Ore", chiuso alle 21:00 GMT.   |
 //| Va messo su UN solo grafico (qualsiasi cross).                   |
 //| Strumenti > Opzioni > Consiglieri esperti: permettere WebRequest |
 //| per l'indirizzo del Worker.                                      |
 //+------------------------------------------------------------------+
 #property copyright "Edu - DLR trading"
-#property version   "1.20"
+#property version   "1.30"
 #property strict
 
 input string UrlWorker             = "https://trading-forex-seed.decumano16.workers.dev";
@@ -32,12 +35,16 @@ input bool   SecondaEntrata        = true;    // seconda entrata sul ritracciame
 input double LottoSeconda          = 0.01;    // lotto della seconda entrata
 input int    OraFineSecondaGMT     = 7;       // ultima ora (GMT) in cui si controlla la seconda entrata
 input int    MinutiControlloSeconda = 3;      // si controlla nei primi minuti di ogni ora piena
+input bool   OreCarta              = true;    // entrate nelle ore segnate delle carte del qimen
+input double LottoOre              = 0.01;    // lotto dei trade delle ore
+input int    MinutiFinestraOre     = 30;      // per quanti minuti dall'inizio dell'ora si riprova a entrare
 
 string GV_E, GV_R, GV_P;
 string statoEntrata = "in attesa";
 string statoUscita  = "in attesa";
 string statoSeconda = "nessuna";
-datetime ultimoSegnali = 0, ultimoEsiti = 0, ultimoVivo = 0;
+string statoOre     = "nessuna";
+datetime ultimoSegnali = 0, ultimoEsiti = 0, ultimoVivo = 0, ultimoOre = 0;
 
 int OnInit()
   {
@@ -71,6 +78,9 @@ int ScartoServer()
   }
 
 bool E_Nostro() { return(OrderMagicNumber() == Magic && (OrderType() == OP_BUY || OrderType() == OP_SELL)); }
+// S93: i trade di Lio (prima e seconda entrata) separati da quelli delle ore (commento "Ore ...")
+bool E_Lio() { return(E_Nostro() && StringFind(OrderComment(), "Ore") != 0); }
+string Etichetta() { string c = OrderComment(); int sp = StringFind(c, " "); return(sp > 0 ? StringSubstr(c, 0, sp) : (StringLen(c) > 0 ? c : "Lio")); }
 
 int ContaAperti()
   {
@@ -87,7 +97,8 @@ void Mostra()
            "\nEntrata " + IntegerToString(OraEntrataGMT) + ":00 GMT: " + statoEntrata +
            "\nUscita " + IntegerToString(OraUscitaGMT) + ":00 GMT: " + statoUscita +
            (SecondaEntrata ? "\nSeconda entrata (02-" + IntegerToString(OraFineSecondaGMT) + " GMT): " + statoSeconda : "") +
-           "\nTrade di Lio aperti: " + IntegerToString(ContaAperti()) +
+           (OreCarta ? "\nOre della carta: " + statoOre : "") +
+           "\nTrade aperti (Lio e ore): " + IntegerToString(ContaAperti()) +
            (IsTradeAllowed() ? "" : "\nATTENZIONE: AutoTrading spento"));
   }
 
@@ -118,10 +129,10 @@ bool GiaFatto(string sym, int oggi)
   {
    int i;
    for(i = OrdersTotal() - 1; i >= 0; i--)
-      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && E_Nostro() && OrderSymbol() == sym) return(true);
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && E_Lio() && OrderSymbol() == sym) return(true);
    int sc = ScartoServer();
    for(i = OrdersHistoryTotal() - 1; i >= 0; i--)
-      if(OrderSelect(i, SELECT_BY_POS, MODE_HISTORY) && E_Nostro() && OrderSymbol() == sym &&
+      if(OrderSelect(i, SELECT_BY_POS, MODE_HISTORY) && E_Lio() && OrderSymbol() == sym &&
          GiornoNum(OrderOpenTime() - sc) == oggi) return(true);
    return(false);
   }
@@ -215,10 +226,10 @@ int ContaOggi(string sym, int oggi)
   {
    int n = 0, i, sc = ScartoServer();
    for(i = OrdersTotal() - 1; i >= 0; i--)
-      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && E_Nostro() && OrderSymbol() == sym &&
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && E_Lio() && OrderSymbol() == sym &&
          GiornoNum(OrderOpenTime() - sc) == oggi) n++;
    for(i = OrdersHistoryTotal() - 1; i >= 0; i--)
-      if(OrderSelect(i, SELECT_BY_POS, MODE_HISTORY) && E_Nostro() && OrderSymbol() == sym &&
+      if(OrderSelect(i, SELECT_BY_POS, MODE_HISTORY) && E_Lio() && OrderSymbol() == sym &&
          GiornoNum(OrderOpenTime() - sc) == oggi) n++;
    return(n);
   }
@@ -233,7 +244,7 @@ void Seconda(datetime g, int oggi)
    int n = 0, i, k, sc = ScartoServer();
    for(i = OrdersTotal() - 1; i >= 0; i--)
      {
-      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || !E_Nostro()) continue;
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || !E_Lio()) continue;
       if(GiornoNum(OrderOpenTime() - sc) != oggi) continue;
       string s0 = OrderSymbol();
       bool gia = false;
@@ -264,6 +275,50 @@ void Seconda(datetime g, int oggi)
          Print("LioEA: seconda entrata ", sym, " ", verso, " (livello ", DoubleToString(liv, (int)MarketInfo(sym, MODE_DIGITS)), ")");
         }
      }
+  }
+
+// S93 (02/12/2026, Edu: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine"): all'inizio
+// di ogni ora segnata (righe ORA;CROSS;VERSO;HH dei segnali) si apre un trade a 0,01 col commento "Ore"; chiude alle 21 con gli altri.
+// Ogni ora di ogni cross una volta sola: la variabile globale ...o_<ora>_<simbolo> tiene il giorno in cui e' stata fatta.
+void EntraOre(datetime g, int oggi)
+  {
+   if(!OreCarta) return;
+   int h = TimeHour(g);
+   if(h < 1 || h > 19 || TimeMinute(g) >= MinutiFinestraOre) return;
+   if((int)GlobalVariableGet(GV_P + "oreFatte_" + IntegerToString(h)) == oggi) return;
+   if(TimeLocal() - ultimoOre < 60) return;              // una richiesta al minuto
+   ultimoOre = TimeLocal();
+   if(!IsTradeAllowed()) { statoOre = "AutoTrading spento"; return; }
+   string testo;
+   if(!Http("GET", UrlWorker + "/segnali?k=" + Chiave, "", testo)) { statoOre = "segnali non letti: " + testo; return; }
+   StringReplace(testo, "\r", "");
+   string righe[];
+   int n = StringSplit(testo, '\n', righe), i;
+   string data = "";
+   bool fine = false;
+   for(i = 0; i < n; i++)
+     {
+      if(StringFind(righe[i], "DATA=") == 0) data = StringSubstr(righe[i], 5);
+      if(righe[i] == "FINE") fine = true;
+     }
+   if(!fine || data != GiornoTxt(g)) { statoOre = "segnali non ancora di oggi (" + data + ")"; return; }
+   int fatti = 0, previsti = 0;
+   bool tuttiOk = true;
+   for(i = 0; i < n; i++)
+     {
+      string c[];
+      if(StringSplit(righe[i], ';', c) < 4 || c[0] != "ORA") continue;
+      if(c[2] != "LONG" && c[2] != "SHORT") continue;
+      if((int)StringToInteger(c[3]) != h) continue;
+      previsti++;
+      string sym = c[1] + Suffisso;
+      string gv = GV_P + "o" + IntegerToString(h) + "_" + sym;
+      if((int)GlobalVariableGet(gv) == oggi) { fatti++; continue; }
+      if(Apri(sym, c[2], LottoOre, "Ore")) { GlobalVariableSet(gv, oggi); fatti++; }
+      else tuttiOk = false;
+     }
+   statoOre = "ora " + IntegerToString(h) + ":00 GMT, " + IntegerToString(fatti) + " su " + IntegerToString(previsti) + (tuttiOk ? "" : " (riprovo)");
+   if(tuttiOk) GlobalVariableSet(GV_P + "oreFatte_" + IntegerToString(h), oggi);
   }
 
 // chiude i trade di Lio; se soloVecchi, soltanto quelli aperti in un giorno GMT precedente
@@ -305,7 +360,7 @@ bool MandaRisultati(datetime g)
                OraTxt(OrderOpenTime() - sc) + ";" + DoubleToString(OrderOpenPrice(), cifre) + ";" +
                OraTxt(OrderCloseTime() - sc) + ";" + DoubleToString(OrderClosePrice(), cifre) + ";" +
                DoubleToString(pips, 1) + ";" + DoubleToString(OrderProfit(), 2) + ";" + DoubleToString(OrderSwap(), 2) + ";" +
-               DoubleToString(OrderCommission(), 2) + ";" + AccountCurrency() + "\n";
+               DoubleToString(OrderCommission(), 2) + ";" + AccountCurrency() + ";" + Etichetta() + "\n";   // S93: 13a colonna Lio/Lio2/Ore
       righe++;
      }
    if(righe == 0) { statoUscita = "nessun trade oggi"; return(true); }
@@ -356,6 +411,8 @@ void OnTimer()
       statoEntrata = "finestra chiusa: oggi non si entra (" + statoEntrata + ")";
    if(minuti < OraEntrataGMT * 60) statoSeconda = "nessuna";
    if(minuti < OraUscitaGMT * 60) Seconda(g, oggi);      // S79: seconda entrata sul ritracciamento
+   if(minuti < 60) statoOre = "nessuna";
+   if(minuti < OraUscitaGMT * 60) EntraOre(g, oggi);     // S93: ore segnate delle carte
    Mostra();
   }
 //+------------------------------------------------------------------+

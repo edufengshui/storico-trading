@@ -153,6 +153,9 @@ async function main() {
       trades: weekend ? [] : trades, saltati: (weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno),
       // S80 (28/11/2026): il qimen dove Lio e' fermo, per l'app e per contare in avanti. Da S81 gli stessi stanno anche in "trades".
       qimen_lio_fermo: qmFermi, qimen_all_ea: true,
+      // S93 (02/12/2026, Edu: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine"): le ore
+      // segnate delle carte del giorno. L'EA 1.30 entra a 0,01 all'inizio di ogni ora (commento "Ore") e chiude alle 21:00.
+      ore: (weekend || !QR || !QR.segnaliOre) ? [] : QR.segnaliOre(qmGiorno),
       // S84 (01/12/2026): dove il qimen ha deciso AL POSTO di Lio (trend molto forte o valuta forte), per l'app.
       qimen_decide: (weekend ? [] : trades).filter(t => t.origine === 'qimen-forza').map(t => { const l = lio.find(x => x.cross === t.cross) || {};
         return { cross: t.cross, dir: t.dir, lio: t.lio, trend: l.trend || null, segue: l.trend ? l.trend === t.dir : null }; }) };
@@ -180,7 +183,13 @@ async function main() {
       // nel campo "ea", la seconda nel campo "ea2".
       const viste = {};
       if (qmLive === undefined) { try { qmLive = JSON.parse(fs.readFileSync(path.join(DIR, 'qmdj_live.json'), 'utf8')); } catch (e) { qmLive = null; } }
-      fs.readFileSync(path.join(dirEA, f), 'utf8').split(/\r?\n/).map(r => r.split(';')).filter(c => c.length >= 11 && /^[A-Z]{6}$/.test(c[0]))
+      const righeCsv = fs.readFileSync(path.join(dirEA, f), 'utf8').split(/\r?\n/).map(r => r.split(';')).filter(c => c.length >= 11 && /^[A-Z]{6}$/.test(c[0]));
+      // S93: le righe dei trade delle ORE (13a colonna "Ore", EA 1.30) vanno nel registro del qimen (qmLive[d].ore_ea), non nel trade di Lio.
+      const righeOre = righeCsv.filter(c => c[12] === 'Ore');
+      if (righeOre.length && qmLive && qmLive[d]) { const prima = JSON.stringify(qmLive[d].ore_ea || null);
+        qmLive[d].ore_ea = righeOre.map(c => ({ cross: c[0], verso: c[1], lotti: +c[2], entrata: c[3], prezzoEntrata: +c[4], uscita: c[5], prezzoUscita: +c[6], pip: +c[7], profitto: +c[8] }));
+        if (JSON.stringify(qmLive[d].ore_ea) !== prima) qmLiveToccato = true; }
+      righeCsv.filter(c => c[12] !== 'Ore')
         .sort((a, b) => (a[3] < b[3] ? -1 : a[3] > b[3] ? 1 : 0)).forEach(c => {
         const t = (storico[d] || []).find(x => x.cross === c[0]);
         if (!t) {   // S81: trade del solo qimen (Lio fermo): l'esito vero va nel registro del qimen

@@ -86,6 +86,11 @@ function decideQimen(righe) {
     for (const x of g) if (!x.r.decide) x.r.decide = { chi: 'qimen', dir: x.r.bilancia.qmdj || null,
       motivo: g.length + ' trade di Lio contro ' + v + ' forte: forza media ' + (Math.round(m * 10) / 10) + ' oltre ' + DECIDE_VALUTA + ' (' + g.map(y => y.r.cross + ' ' + (Math.round(y.f * 10) / 10)).join(', ') + ')' }; }
 }
+// S93 (02/12/2026, Edu: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine"): le ore segnate
+// della carta (stesse forme della voce "ore della carta" della bilancia, senza le tre forme larghe), scritte PRIMA dell'entrata.
+// Solo le ore fra le 01 e le 19 GMT: l'EA entra a 0,01 all'inizio dell'ora e chiude alle 21 con gli altri.
+function oreDi(Q, ch, tr) { try { return (Q.oreCarta ? Q.oreCarta(ch, tr) : []).filter(o => o.ora_gmt >= 1 && o.ora_gmt <= 19)
+  .map(o => ({ ora_gmt: o.ora_gmt, pilastro: o.pilastro, dir: o.dir, segue: o.segue, forme: o.forme })); } catch (e) { return []; } }
 function aggiorna(reg, data, DIR, feed) {
   const file = path.join(DIR, 'qmdj_live.json');
   let arch = {}; try { arch = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {}
@@ -112,7 +117,7 @@ function aggiorna(reg, data, DIR, feed) {
         bil.verso = !bil.dir ? 'pari' : (bil.dir === t.signal ? 'per Lio' : 'contro Lio'); } } catch (e) {}
     // S79 (25/11/2026): il verdetto (qmdj) lo da' la bilancia; "cascata" = cosa avrebbe detto la vecchia cascata, per contare in avanti.
     righe.push({ cross: t.cross, lio: t.signal, forza: t.forza || '', trend: tr, seed: t.seed, qmdj: u.dir || null, da: u.da || null, cascata: u.cascata === undefined ? null : u.cascata, motivo: u.motivo || null, flusso: flussoTesto(Q, ch),
-      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, tratto: trt, sr: sr, bilancia: bil });
+      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, tratto: trt, sr: sr, bilancia: bil , ore: oreDi(Q, ch, tr) });
   }
   // S80 (28/11/2026, Edu: "Vale la pena usare il qimen quando Lio tace, fallo"): il verdetto del qimen (bilancia) scritto PRIMA dell'entrata
   // anche sui cross dove Lio e' fermo (nessun trade di Lio nel registro del giorno), col trend EMA consolidato e il seme non sul bordo.
@@ -127,7 +132,7 @@ function aggiorna(reg, data, DIR, feed) {
       const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, r.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
       const b = Q.bilancia ? Q.bilancia(ch, tr) : null; if (!b) continue;
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
-        segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, sr: sr, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) });
+        segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, sr: sr, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) , ore: oreDi(Q, ch, tr) });
     } } catch (e) {}
   try { decideQimen(righe); } catch (e) {}   // S84: quando decide il qimen al posto di Lio
   arch[data] = { scritto: new Date().toISOString(), regole: regole, trades: righe, fermi: fermi };
@@ -175,8 +180,13 @@ function segnaliTrades(lio, qm) {
 }
 function segnaliSaltati(lio, qm) { const per = {}, dec = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; if (r.decide) dec[r.cross] = r.decide; });
   return lio.map(t => ({ t, m: motivoNo(t, per[t.cross]) || (dec[t.cross] && !dec[t.cross].dir ? dec[t.cross].motivo + ' — qimen in parita\', non si entra' : null) })).filter(x => x.m).map(x => ({ cross: x.t.cross, dir: x.t.signal, forza_lio: x.t.forza || 'forte', motivo: x.m })); }
+// S93: le ore segnate di tutti i cross con una carta (trade di Lio e cross fermi), per segnali.json e per l'EA.
+function segnaliOre(qm) { const out = [], visti = {};
+  ((qm && qm.trades) || []).concat((qm && qm.fermi) || []).forEach(r => { if (visti[r.cross]) return; visti[r.cross] = 1;
+    (r.ore || []).forEach(o => out.push({ cross: r.cross, dir: o.dir, ora_gmt: o.ora_gmt, pilastro: o.pilastro, segue: o.segue, forme: o.forme })); });
+  return out.sort((a, b) => a.ora_gmt - b.ora_gmt || (a.cross < b.cross ? -1 : 1)); }
 function segnaliFermi(qm) { return ((qm && qm.fermi) || []).filter(f => f.qmdj).map(f => ({ cross: f.cross, dir: f.qmdj, trend: f.trend, segue: f.segue, scarto: f.scarto })); }
-module.exports = { decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi };
+module.exports = { decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi, segnaliOre };
 if (require.main === module) {   // prova a mano: node qmdj_registro.js AAAA-MM-GG
   global.window = global; const lj = require('lunar-javascript'); global.Solar = lj.Solar; global.Lunar = lj.Lunar;
   const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registro_live.json'), 'utf8')), qm = aggiorna(reg, process.argv[2], __dirname);

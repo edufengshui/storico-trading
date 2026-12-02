@@ -396,6 +396,12 @@ async function leggiSegnali(env) {
       // S79 (27/11/2026): quarto campo = livello della seconda entrata (solo forti e medi; l'EA 1.00/1.10 lo ignora)
       ((t.seconda && t.seconda.livello > 0) ? ';' + t.seconda.livello : ''));
   });
+  // S93 (02/12/2026): le ore segnate delle carte. Righe ORA;CROSS;VERSO;HH dopo i trade: l'EA vecchio le salta (il secondo
+  // campo non e' LONG/SHORT), l'EA 1.30 entra a 0,01 all'ora HH GMT e chiude alle 21.
+  (s.ore || []).forEach(function (o) {
+    if (/^[A-Z]{6}$/.test(o.cross) && (o.dir === 'LONG' || o.dir === 'SHORT') && o.ora_gmt >= 1 && o.ora_gmt <= 19)
+      righe.push('ORA;' + o.cross + ';' + o.dir + ';' + (o.ora_gmt < 10 ? '0' : '') + o.ora_gmt);
+  });
   righe.push('FINE');
   return righe.join('\n') + '\n';
 }
