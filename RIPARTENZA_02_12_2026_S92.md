@@ -24,9 +24,21 @@ Leggere prima: questo file, poi RIPARTENZA_02_12_2026_S91.md e S90 (avvio, coman
   EURJPY 15/12/2022, mese Zi, ZF Xun, TY Li; contraria EURUSD 16/10/2025). Il TY clashato dal mese DA SOLO non distingue (ZF non vuoto: 4 ore su 4
   contro il trend, come dice la forma di Edu).
 
+## LETTURA DI EDU SU EURJPY 08/12/2025 (02/12/2026, 16:31) — e richiamo
+Edu: "Non capisco perche' presenti la carta. Cosa non ti e' chiaro? Geng Yin attiva il palazzo Gen assorbendo il qi dal TY su Li che e' gia'
+molto debole di suo e in piu' ha pure un clash interno. L'ora Xin Mao attiva ZF facendolo uscire dal vuoto."
+-> La lettura di Claude su Xin Mao era giusta: andava cablata e basta, NON portata. Portare solo carte che non si spiegano.
+CABLATO (trading/qmdj_ore.js, qmdj.js), ACCESO:
+- riempieZFvuoto (ora del Commander compatta nello ZF vuoto coi vuoti del giorno e non untimely: esce dal vuoto, vota segue al posto di
+  attivaCmdGeneraTY). QMDJ_ORE_RIEMPIE=false spegne.
+- drenaTY (specchio di drenaZF: l'ora attiva un palazzo che il TY genera, TY untimely nel mese e con clash interno: segue; agisce anche con lo
+  ZF vuoto). QMDJ_ORE_DRENATY=false spegne. Ore drenaTY sui sei anni: 337 · 348, da li' alle 21 +0,9 · +3,6 pip con il trend.
+- Bilancia (bil_riempie_on_off.js, sopra 10 pip, prima del 2024 · dal 2024): spente 53,0% · 52,3%, 7.697 · 4.015 pip; accese 53,0% · 52,5%,
+  7.619 · 4.548 pip. EURJPY 08/12/2025: LONG 3 a 2, giusta.
+
 ## PUNTI APERTI
-- IN ATTESA DI EDU: lettura di EURJPY 08/12/2025; se la conferma, accendere QMDJ_ORE_RIEMPIE di default e rivedere la voce "ZF tutto vuoto: non
-  segue" quando il vuoto e' timely e arriva la sua ora.
+- Voce di bilancia "ZF tutto vuoto: non segue": quando il vuoto e' timely e arriva l'ora del Commander lo ZF esce dal vuoto (Edu); la voce
+  resta, da rivedere con un'altra carta.
 - EURJPY 14/10/2026 (oraNelTY "non segue" in Jia Wu, 47 CON; bilancia LONG 2 a 1 sbagliata): Jia Wu = Xin, e Xin sta nel cielo di Kun col
   Commander, Wu e' nella stella Hero in Kun: e' la forma letta da Edu il 28/10 su GBPUSD e USDCHF 14/10/2026 (Jia sotto Xin col Commander, Wu in
   Hero: il trend accelera). Il software non la segna cosi' e segna invece oraNelTY: DA CABLARE (Jia come stelo nascosto + ramo portato dalla
