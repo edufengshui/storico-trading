@@ -8,7 +8,7 @@ secs=[m.start() for m in re.finditer(r'<section class="card">',s)]
 a=secs[n-1]; b=s.find('</section>',a)+len('</section>')
 html=head+'<main style="max-width:520px;margin:0 auto;padding:10px">'+s[a:b]+'</main></body></html>'
 tmp=out[:-4]+'_tutta.html'; open(tmp,'w',encoding='utf8').write(html)
-for h in (2600,):
+for h in (3300,):
     subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=2','--window-size=540,%d'%h,'--screenshot='+out,'file://'+os.path.abspath(tmp)],capture_output=True)
 from PIL import Image, ImageChops
 im=Image.open(out).convert('RGB'); bg=Image.new('RGB',im.size,im.getpixel((2,im.size[1]-2))); bb=ImageChops.difference(im,bg).getbbox()
