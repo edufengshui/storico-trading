@@ -1,6 +1,6 @@
 {
  "data": "2026-12-02",
- "generato": "2026-12-02T00:14:14.098Z",
+ "generato": "2026-12-02T22:03:18.174Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "trades": [
@@ -72,5 +72,6 @@
   }
  ],
  "qimen_all_ea": true,
+ "ore": [],
  "qimen_decide": []
 }

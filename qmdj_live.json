@@ -1506,7 +1506,17 @@
      "- | trend EMA LONG, tratto LONG dal 2026-10-30: d'accordo",
      "- | supporti e resistenze: prezzo 1,42737: supporto 1,42690 a 5 pip, forza 1,1 (1 rimbalzo, ultimo 2025-03-06); resistenza 1,42972 a 23 pip, forza 6,3 (4 rimbalzi, ultimo 2026-10-14) | sul mensile: supporto mensile 1,42469-1,43041 (il prezzo e' dentro), forza 1 (2 chiusure di mese: 2003-04, 2026-11); resistenza mensile 1,42744-1,43316 a 29 pip, forza 1 (2 chiusure di mese: 2003-04, 2026-11) — il trend LONG ha davanti la resistenza (forte)"
     ],
-    "flusso": "il qi del mese nutre lo ZF: Qian (ZF)"
+    "flusso": "il qi del mese nutre lo ZF: Qian (ZF)",
+    "ea": {
+     "verso": "SHORT",
+     "lotti": 0.01,
+     "entrata": "01:00",
+     "prezzoEntrata": 1.42742,
+     "uscita": "19:33",
+     "prezzoUscita": 1.42325,
+     "pip": 41.7,
+     "profitto": 2.71
+    }
    },
    {
     "cross": "NZDUSD",
