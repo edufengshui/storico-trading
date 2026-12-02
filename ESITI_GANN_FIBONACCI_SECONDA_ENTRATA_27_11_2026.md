@@ -343,3 +343,9 @@ Ore: Ren Chen 07-09 32 con; Gui Si 09-11 12 con; Yi Wei 13-15 20 contro; BING SH
 Lettura di Claude, DA VALIDARE: specchio della carta ore 8 (li' Commander legato e l'ora accende il TY: non segue). Qui il TY e' legato (Ding-Ren
 in Li) e Bing Shen, ora del DS completa in Kun (Bing nel cielo, Shen ramo di Kun), accende il palazzo che genera lo ZF: segue. Non torna: Bing
 si combina con Xin del Commander (Bing-Xin), e Ren Chen (32 con) non spiegata. DOMANDA A EDU IN ATTESA. In pagina "Carte OAP" in cima.
+
+ESITO EURUSD 01/12/2026 (S89, 02/12 mattina; orario_live.json): trend SHORT, apertura 1,08836, 21 GMT 1,08590: 25 pip CON il trend (SEGUE).
+Massimo 1,09259 alle 10 GMT (42 contro), minimo 1,08527 alle 15. Ore: Wu Chen 07-09 24 contro, Ji Si 09-11 6 contro, Geng Wu 11-13 13 con,
+Xin Wei 13-15 23 con, Ren Shen 15-17 24 con, poi fermo. Bilancia della notte SHORT 5 a 2 GIUSTA; con le regole del fan yin di S85 (possibile giro
+3 punti, pip fuori dai conti) LONG 6 a 3 SBAGLIATA. EA SHORT 01-21 GMT: circa +29 pip. Edu (02/12): "Ieri poi EURUSD ha continuato il trend
+nonostante la carta fan yin sembrava dare la certezza di un pivot". Base del "possibile giro" (S85): 18 carte, segue 44% · 44%. Niente toccato.
