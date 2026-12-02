@@ -18,7 +18,10 @@ Tutto pushato; i dettagli sono in ESITI_GANN_FIBONACCI_SECONDA_ENTRATA_27_11_202
 2. CARTA ORE 9, EURJPY 29/09/2026 (Bing Shen 15-17 54 con, segue; Lio LONG sbagliato, bilancia SHORT 4 a 0 giusta). Specchio della carta 8: TY
    legato (Ding-Ren in Li), Bing Shen ora del DS completa in Kun che genera lo ZF. LETTURA DI EDU (02/12): "l'ora Bing Shen e' perfetta, Kun fa
    da ponte e genera lo ZF ancora di piu'". Cablato in qmdj_ore.js: attivaPonteZF (ora completa nel palazzo ponte TY -> P -> ZF), 52 · 41 ore,
-   con il trend 46% · 56%: non stabile. Ren Chen (07-09, 32 con) resta da spiegare.
+   con il trend 46% · 56%: non stabile. Ren Chen (07-09, 32 con), EDU: "Ren dal palazzo Zhen che non e' vuoto a causa del
+   Clash interno, clasha lo ZF su Dui ma poiche' lo ZF sta in un palazzo molto timely l'effetto e' di sollecitare lo ZF ancora di piu'".
+   Cablato: sollecitaZF (504 · 550 ore, con il trend 47% · 51%, ora piu' forte 14% · 15%) e clash interno che riempie il vuoto anche nelle ore
+   (palVuoto di qmdj_ore.js). Da rimisurare eliminaCmd e le altre indicazioni che usano palVuoto.
 3. EURUSD 01/12/2026: HA SEGUITO (25 pip con il trend; giro solo al mattino, 42 contro alle 10 GMT, poi Xin Wei 23 e Ren Shen 24 con). La bilancia
    della notte SHORT 5 a 2 era giusta; con le regole del fan yin di S85 LONG 6 a 3 sbagliata.
    DECISIONE DI EDU (02/12): "Credo dobbiamo annullare la regola del fan yin, non ha resistito alla prova dei fatti". SPENTE in qmdj.js (due
@@ -29,5 +32,5 @@ USDCHF 01/10/2026 (Ji Wei 13-15 51 contro), GBPUSD 01/10/2026 (Bing Chen 07-09 5
 USDJPY 24/09/2026 (Xin Mao 05-07 56 con).
 
 ## PUNTI APERTI
-- Ren Chen della carta ore 9. Carta ore 4 (USDCAD 07/10, Geng Wu) ancora senza risposta.
+Carta ore 4 (USDCAD 07/10, Geng Wu) ancora senza risposta.
 - Quelli di S88, S87, S86, S85 (controlli del 02/12, fine del trend, Lio contro il trend sotto soglia, voce "fila", carte del 30/11) e prima.

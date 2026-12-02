@@ -358,3 +358,11 @@ CABLATO in trading/qmdj_ore.js (indicazione, pushato): attivaPonteZF = ora compl
 TY e che genera lo ZF. attivaPonteZFlargo = PROVA DI CLAUDE senza la condizione sul TY.
 MISURA (ora_campo.js, prima del 2024 · dal 2024): attivaPonteZF 52 · 41 ore, con il trend 46% · 56%: non stabile, pochi casi. Largo 495 · 451 ore,
 con il trend 45% · 53%. Ren Chen (07-09, 32 con) resta da spiegare.
+LETTURA DI EDU su Ren Chen della carta ore 9 (02/12, 09:07): "Ren dal palazzo Zhen che non e' vuoto a causa del Clash interno, clasha lo ZF su Dui
+ma poiche' lo ZF sta in un palazzo molto timely l'effetto e' di sollecitare lo ZF ancora di piu'." (Zhen: Ren = Jia Chen sopra Ji = Jia Xu, clash
+Chen-Xu; Dui metallo nel mese You.)
+CABLATO in trading/qmdj_ore.js (pushato): palVuoto() -> un palazzo con clash interno non e' mai vuoto anche nelle ore (QMDJ_ORE_CLASH_PIENO=false
+spegne; in qmdj.js era gia' acceso per ZFTY e DsHs dal 27/10); indicazione sollecitaZF = stelo dell'ora nel cielo del palazzo di fronte allo ZF,
+quel palazzo non vuoto coi vuoti del giorno, palazzo dello ZF dello stesso elemento del mese. Sulla carta segna solo Ren Chen.
+MISURA (ora_campo.js, prima del 2024 · dal 2024): 504 · 550 ore, con il trend 47% · 51%; ora piu' forte del giorno 14% · 15% (tutte 12%).
+NON rimisurate le altre indicazioni (eliminaCmd ecc.) dopo il cambio di palVuoto.
