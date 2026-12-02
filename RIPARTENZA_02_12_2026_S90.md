@@ -22,7 +22,7 @@ Leggere prima: questo file, poi RIPARTENZA_02_12_2026_S89.md (avvio, base dei co
 - Formato della scheda SEMPRE uguale ("carta per le ORE"): titolo CROSS · data · seme · pilastro · dun ju · carta per le ORE; frase in testa
   (seguito o no, trend, pip, ora piu' forte con stelo e ramo); chip Trend / pip / segue / Lio / "Bilancia del qimen: ..."; facts (Le ore, DS e
   HS, ZF, TY, ..., Vuoti, Bilancia); bazi Ora Giorno Mese Anno; disegno; "Lettura di Claude"; poi "Lettura di Edu" aggiunta dopo. Modello:
-  /tmp/c10/build.py (si ricostruisce: e' il generatore usato per tutte le carte di oggi; il CSS e' qmdj_lavoro/oap_pagina.css).
+  qmdj_lavoro/carta_ore_build.py (il generatore usato per tutte le carte di oggi: copiarlo, cambiare facts/bz/com/titolo, legge /home/claude/qm/carta.html; il CSS e' qmdj_lavoro/oap_pagina.css).
   Edu: "Eddai cambi di nuovo come mi presenti la carta?? Uffa".
 - Nei vuoti scrivere sempre quando un palazzo NON e' vuoto (soprattutto se ospita il ramo del mese) e PERCHE' (regola del di pan, clash interno).
   Edu: "non e' vero che non e' vuoto perche' ospita il ramo del mese!".
@@ -116,7 +116,7 @@ USDJPY 11/03/2026 8fb7f224-f371-430b-b368-cf9e491bf64a · USDJPY 24/09/2026 edd7
 78e6a85b-3ff7-4df4-9c68-0bd9b81c703b · GBPUSD 09/12/2025 d6afad8b-1c25-4dfb-a441-4d3e43ea6c07 · GBPUSD 13/11/2025
 8b6116ce-a7b2-473a-bd70-9c3408b97ff2 · GBPUSD 25/11/2025 d197505e-1e77-4461-8676-99cfdcaccb21. Le carte USDCHF 01/10, USDJPY 21/12/2023,
 GBPUSD 01/10, EURJPY 06/10 stanno nella pagina "Carte OAP" (slug 5ef71a7f-9123-48e2-8d52-fcc0c3cb1b44) con le letture di Edu.
-I file HTML delle carte erano in /home/claude/carte (non nel repo): per aggiornare un artefatto si ricostruisce il file dal generatore.
+I file HTML delle carte sono in storico-trading/carte_ore/: per aggiornare un artefatto si modifica il file e si ripubblica con publish_files (slug + base_version da get_artifact).
 
 ## SCRIPT NUOVI (storico-trading/qmdj_lavoro, pushati)
 ponte_ore.js (CAMPO=<forma>: conto di una forma), guihai.js, stesso_intero.js, drena_zf.js, ore_bilancia.js, bil_ore_on_off.js, ore_trade.js,
