@@ -36,6 +36,21 @@ CABLATO (trading/qmdj_ore.js, qmdj.js), ACCESO:
 - Bilancia (bil_riempie_on_off.js, sopra 10 pip, prima del 2024 · dal 2024): spente 53,0% · 52,3%, 7.697 · 4.015 pip; accese 53,0% · 52,5%,
   7.619 · 4.548 pip. EURJPY 08/12/2025: LONG 3 a 2, giusta.
 
+## LE ORE COME INGRESSO (Edu 02/12/2026: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine")
+- qmdj.js: oreCarta(c, trend) -> ore segnate (ora_gmt, pilastro, dir, forme) con gli stessi filtri della voce "ore della carta". FOR_ORE e
+  TYVINCE_ORE portati fuori dalla bilancia (stesse forme). Misura: qmdj_lavoro/ore_ingresso.js (ingresso all'ora, uscita alle 21).
+- Conto per forma: le forme vicine alle letture di Edu reggono (esce dal vuoto 10 ore +32 pip; Commander eliminato 29 +16; TY vuoto 21 +11;
+  ponte ZF->TY 67 +10; View clasha 31 +8; ponte TY->ZF 73 +6). Quattro forme TROPPO LARGHE (detto a Edu, "Procedi"):
+  autoTYgenera (USDCAD 10/11), sollecitaZF (EURJPY 29/09), portatoZF (USDJPY 30/07), rafforzaZF (EURJPY 09/12/2025).
+- FATTO: rafforzaZF solo dopo un'ora ponte TY->ZF nella stessa giornata (parole di Edu; QMDJ_ORE_RAFFORZA_LARGA=true rimette la larga).
+  Le altre tre: nessuna condizione delle carte di Edu le separa (stelo cielo/terra, tempo di TY e ZF, verdetto della carta senza ore): restano
+  indicazioni ma NON votano nella bilancia e NON vanno alle ore d'ingresso (LARGHE_ORE in qmdj.js, QMDJ_ORE_LARGHE=true le rimette).
+  Bilancia (bil_larghe_on_off.js): dentro 53,0% · 52,5%, 7.619 · 4.579 pip; fuori 53,3% · 52,0%, 9.228 · 3.864 pip.
+  Ore d'ingresso: 2.086 · 1.918 trade, vinti 52,2% · 52,9%, +3,8 · +2,4 pip a trade (prima 1,3 · 1,5).
+- DA FARE: leggere le carte dove le tre forme larghe sbagliano di piu' e restringerle. Poi EA: raccolta notturna (segnali.json "ore"),
+  Worker (righe ORA;cross;dir;hh dopo i trade, l'EA vecchio le salta), LioEA 1.30 (0,01 all'ora segnata, chiude alle 21, commento "Ore",
+  E_Lio per GiaFatto/ContaOggi/Seconda, 13a colonna negli esiti). Edu deve incollare il Worker su Cloudflare e caricare l'EA sul VPS.
+
 ## PUNTI APERTI
 - Voce di bilancia "ZF tutto vuoto: non segue": quando il vuoto e' timely e arriva l'ora del Commander lo ZF esce dal vuoto (Edu); la voce
   resta, da rivedere con un'altra carta.
