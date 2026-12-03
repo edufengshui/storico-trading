@@ -1,19 +1,32 @@
 {
- "data": "2026-12-02",
- "generato": "2026-12-02T22:03:18.174Z",
+ "data": "2026-12-03",
+ "generato": "2026-12-03T00:14:22.600Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "trades": [
   {
    "cross": "GBPUSD",
    "dir": "LONG",
+   "forza": "forte-lotto-minimo",
+   "forza_lio": "forte",
+   "qmdj": "muto",
+   "seconda": {
+    "livello": 1.30038,
+    "pip": 13.2,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   }
+  },
+  {
+   "cross": "USDJPY",
+   "dir": "LONG",
    "forza": "forte",
    "forza_lio": "forte",
    "qmdj": "accordo",
-   "motivo": "2 trade di Lio contro USD forte: forza media 10.1 oltre 10 (GBPUSD 8.7, AUDUSD 11.5) — il qimen conferma Lio",
    "seconda": {
-    "livello": 1.30015,
-    "pip": 13.6,
+    "livello": 160.481,
+    "pip": 13.3,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
@@ -22,19 +35,35 @@
   {
    "cross": "USDCHF",
    "dir": "LONG",
-   "forza": "forte-lotto-minimo",
+   "forza": "debole",
+   "forza_lio": "debole",
+   "qmdj": "accordo"
+  },
+  {
+   "cross": "EURJPY",
+   "dir": "SHORT",
+   "forza": "forte",
    "forza_lio": "forte",
-   "qmdj": "muto",
+   "qmdj": "accordo",
+   "motivo": "trend molto forte: forza 14.1 oltre 12 — il qimen conferma Lio",
    "seconda": {
-    "livello": 0.84607,
-    "pip": 10.2,
+    "livello": 174.343,
+    "pip": 17.8,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    }
   },
   {
-   "cross": "USDCAD",
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "forza": "qimen",
+   "forza_lio": "fermo",
+   "qmdj": "solo",
+   "origine": "qimen"
+  },
+  {
+   "cross": "NZDUSD",
    "dir": "SHORT",
    "forza": "qimen",
    "forza_lio": "fermo",
@@ -46,32 +75,128 @@
   {
    "cross": "AUDUSD",
    "dir": "LONG",
-   "forza_lio": "media",
-   "motivo": "2 trade di Lio contro USD forte: forza media 10.1 oltre 10 (GBPUSD 8.7, AUDUSD 11.5) — qimen in parita', non si entra"
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "SHORT",
-   "forza_lio": "media",
-   "motivo": "trend molto forte: forza 13.7 oltre 12 — qimen in parita', non si entra"
-  },
-  {
-   "cross": "USDJPY",
-   "dir": "LONG",
    "forza_lio": "debole",
-   "motivo": "Lio debole col sistema D contro"
+   "motivo": "casella del cross dove Lio sta intorno al 50%"
   }
  ],
  "qimen_lio_fermo": [
   {
-   "cross": "USDCAD",
+   "cross": "EURUSD",
    "dir": "SHORT",
-   "trend": "LONG",
-   "segue": false,
-   "scarto": 1
+   "trend": "SHORT",
+   "segue": true,
+   "scarto": 3
+  },
+  {
+   "cross": "NZDUSD",
+   "dir": "SHORT",
+   "trend": "SHORT",
+   "segue": true,
+   "scarto": 2
   }
  ],
  "qimen_all_ea": true,
- "ore": [],
+ "ore": [
+  {
+   "cross": "AUDUSD",
+   "dir": "LONG",
+   "ora_gmt": 1,
+   "pilastro": "己丑",
+   "segue": false,
+   "forme": [
+    "autoclash nel palazzo che lo ZF genera"
+   ]
+  },
+  {
+   "cross": "EURJPY",
+   "dir": "LONG",
+   "ora_gmt": 1,
+   "pilastro": "己丑",
+   "segue": false,
+   "forme": [
+    "autoclash nel palazzo che lo ZF genera"
+   ]
+  },
+  {
+   "cross": "NZDUSD",
+   "dir": "LONG",
+   "ora_gmt": 1,
+   "pilastro": "己丑",
+   "segue": false,
+   "forme": [
+    "autoclash nel palazzo che lo ZF genera"
+   ]
+  },
+  {
+   "cross": "USDJPY",
+   "dir": "LONG",
+   "ora_gmt": 9,
+   "pilastro": "癸巳",
+   "segue": true,
+   "forme": [
+    "ponte View colpito"
+   ]
+  },
+  {
+   "cross": "GBPUSD",
+   "dir": "LONG",
+   "ora_gmt": 11,
+   "pilastro": "甲午",
+   "segue": false,
+   "forme": [
+    "ZF bloccato da combinazione"
+   ]
+  },
+  {
+   "cross": "AUDUSD",
+   "dir": "LONG",
+   "ora_gmt": 13,
+   "pilastro": "乙未",
+   "segue": false,
+   "forme": [
+    "autoclash nel palazzo che lo ZF genera"
+   ]
+  },
+  {
+   "cross": "EURJPY",
+   "dir": "LONG",
+   "ora_gmt": 13,
+   "pilastro": "乙未",
+   "segue": false,
+   "forme": [
+    "autoclash nel palazzo che lo ZF genera"
+   ]
+  },
+  {
+   "cross": "NZDUSD",
+   "dir": "LONG",
+   "ora_gmt": 13,
+   "pilastro": "乙未",
+   "segue": false,
+   "forme": [
+    "autoclash nel palazzo che lo ZF genera"
+   ]
+  },
+  {
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "ora_gmt": 15,
+   "pilastro": "丙申",
+   "segue": true,
+   "forme": [
+    "ramo portato nello ZF con stelo che si combina col Commander"
+   ]
+  },
+  {
+   "cross": "USDCHF",
+   "dir": "LONG",
+   "ora_gmt": 15,
+   "pilastro": "丙申",
+   "segue": true,
+   "forme": [
+    "ramo portato nello ZF con stelo che si combina col Commander"
+   ]
+  }
+ ],
  "qimen_decide": []
 }
