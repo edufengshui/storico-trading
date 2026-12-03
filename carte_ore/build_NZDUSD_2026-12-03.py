@@ -1,0 +1,24 @@
+import re
+frag=open('/home/claude/qm/carta.html',encoding='utf8').read()
+frag=re.sub(r'<[^>]*onclick="document\.getElementById\(\'qimen-full-chart\'\)\.remove\(\)"[^>]*>[^<]*</[a-z]+>','',frag)
+frag=re.sub(r' onclick="[^"]*"','',frag).replace('id="qimen-full-chart"','class="qm" data-qc="1"')
+P=lambda *a:''.join('<p>%s</p>'%x for x in a)
+facts=[
+('Le ore','<b>Ji Chou 己丑 (01-03 GMT)</b>: la carta diceva «non segue», quindi LONG (autoclash nel palazzo che lo ZF genera). Il cross invece è sceso. La stessa forma tornava in Yi Wei 乙未 (13-15 GMT), tolta stamattina dagli ingressi'),
+('DS e HS','DS Xin 辛 nel cielo di <b>Qian</b>. HS Gui 癸 nel cielo di <b>Dui</b>, insieme al TY'),
+('ZF','il Commander in <b>Li</b>: stella Aggressor, porta View; Geng 庚 sopra Gui 癸. Fuoco nel mese Hai 亥 (acqua): <b>untimely</b>'),
+('TY','la stella Hero (casa Li), in <b>Dui</b>: porta Shocking; Gui 癸 sopra Bing 丙. Li (fuoco) controlla Dui (metallo): <b>lo ZF controlla il TY</b>'),
+('Palazzo dell\'ora Ji Chou','<b>Kun</b>: Ji 己 nel cielo (stella Assistant, porta Death), Xin 辛 e Wu 戊 nella terra. Chou 丑 clasha Wei 未 di Kun: autoclash. Kun è terra, quella che Li genera: per il software drena lo ZF'),
+('Mese','Il ramo del mese Hai 亥 sta in Qian, con lo stelo del giorno Xin. Lo stelo del mese Ji 己 è nel cielo di Kun'),
+('Vuoti','del giorno Yin Mao 寅卯: Gen (Yin; nel di pan Ding 丁, yin) e Zhen (Mao; nel di pan Geng 庚, yang): per la regola del di pan <b>non sono vuoti</b>. Dell\'ora Wu Wei 午未: <b>Li</b> ha Wu (yang) ma nel di pan c\'è Gui (yin): <b>lo ZF non è vuoto</b>. <b>Kun</b>: Wei (yin) vuoto, il di pan ha Xin (yin): <b>Wei è vuoto</b>. <b>Qian, col ramo del mese, non è toccato dai vuoti</b>'),
+('Bilancia','SHORT 4 a 2, segue. Per «segue»: lo ZF ha macinato 1018 pip al ribasso contro 468 al rialzo dal 21/08 (peso 3); ZFTY, l\'Output di Dui (Kan, acqua) è timely nel mese Hai e torna a chi controlla. Per «non segue»: ZFTY, il giorno controlla l\'ora ma il ponte Birth passa la mano all\'ora; l\'ora Ji Chou'),
+]
+bz=[('癸','巳','Gui Si'),('辛','亥','Xin Hai'),('己','亥','Ji Hai'),('丙','午','Bing Wu')]
+com=P(
+'Perché oggi avevi un buy e un sell aperti insieme. La bilancia della giornata dice SHORT 4 a 2, con il trend, e Lio era fermo: il qimen ha aperto il sell. Le ore della carta sono soltanto una delle voci della bilancia. Qui quella voce diceva LONG ed è stata battuta dalle altre. L\'EA però apriva le ore come trade a sé, e ha aperto anche il buy.',
+'Perché l\'ora Ji Chou ha sbagliato. La forma «autoclash nel palazzo che lo ZF genera» è una mia traduzione della tua lettura di EURJPY 09/12/2025 (Ji You che drena lo ZF). Qui però Kun non può togliere molto allo ZF: è terra nel mese Hai, quindi debole, e Wei, il ramo che Chou va a colpire, è vuoto per l\'ora. Un autoclash su un palazzo debole, contro un ramo vuoto, attiva poco. In più lo ZF è sostenuto dal suo percorso: 1018 pip macinati al ribasso. Per questo il cross ha continuato a scendere.',
+'Esito fino alle 05:53 GMT (dal tuo telefono): il sell entrato a 0,54201 era a 0,54015, 19 pip con il trend; il buy entrato a 0,54213 era 21 pip in perdita. La giornata non è finita.',
+'Lettura mia, da validare.')
+sec='<section class="card"><header><h2>NZDUSD · 03/12/2026 · seme 54 · Gui Si 癸巳 · yin 5 · carta per le ORE</h2><p style="font-size:1.1rem;font-weight:600;margin:8px 0 0">Fino alle 05:53 GMT il mercato HA seguito il trend. Il trend EMA è SHORT (al ribasso) e il prezzo è SCESO di circa 19 pip dall\'apertura delle 01:00 GMT. L\'ora Ji Chou 己丑 (01-03 GMT) diceva LONG e ha sbagliato.</p><p class="esito"><span>Trend SHORT</span><span>circa 19 pip con il trend (giornata in corso)</span><span class="good">segue</span><span>Lio fermo</span><span class="good">Bilancia del qimen: SHORT 4 a 2, segue</span></p><p>Carta per l\'ora Ji Chou 己丑: il software la segnava «autoclash nel palazzo che lo ZF genera: non segue». L\'EA ha aperto un buy contro il sell del qimen.</p></header>\n<dl class="facts">'+''.join('<div><dt>%s</dt><dd>%s</dd></div>'%f for f in facts)+'</dl><div class="row"><table class="bz"><thead><tr><th>Ora</th><th>Giorno</th><th>Mese</th><th>Anno</th></tr></thead><tbody><tr>'+''.join('<td>%s</td>'%b[0] for b in bz)+'</tr><tr>'+''.join('<td>%s</td>'%b[1] for b in bz)+'</tr><tr>'+''.join('<td style="font-family:var(--body);font-size:.85rem">%s</td>'%b[2] for b in bz)+'</tr></tbody></table></div>\n<div class="chart">'+frag+'</div><div class="com"><h3>Lettura di Claude</h3>'+com+'</div></section>\n'
+css=open('/home/claude/qm/oap_pagina.css',encoding='utf8').read()
+open('index.html','w',encoding='utf8').write('<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>NZDUSD 03/12/2026</title><style>body{margin:0}img{max-width:100%}'+css+'</style></head><body><main>'+sec+'</main></body></html>')
