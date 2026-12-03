@@ -6,6 +6,11 @@ PRIMA COSA, SENZA CHIEDERE: add_repo di edufengshui/storico-trading e edufengshu
 passato al secondo tentativo), clonarli, link /home/claude/qm -> storico-trading/qmdj_lavoro, base dei conti misura_vivo.js (vedi S90).
 Leggere prima: questo file, poi S93, S92, S90 (formato delle carte: UNA CARTA = UN ARTEFATTO).
 
+## REGOLA DI EDU (03/12/2026), DA RISPETTARE SEMPRE
+"Non esiste nella vita un unico fattore che decide il risultato ma una combinazione di fattori che lo fanno." Una lettura nuova di Edu
+("influente", "influisce") entra come VOCE della bilancia, sommata alle altre. NON si misura da sola accesa/spenta, NON si riferisce a Edu
+"da sola sta al 50%" o "toglie pip", NON si propone di toglierla. Si guarda come lavora INSIEME alle altre voci, carta per carta.
+
 ## FATTO IN S94
 - 03/12: prime entrate dell'EA 1.30 (10 posizioni: 6 di Lio/qimen alle 01 GMT, 1 seconda entrata GBPUSD, 3 "Ore" Ji Chou). Le ore funzionano.
   Su EURJPY e NZDUSD buy delle ore contro il sell di Lio/qimen: Edu ha chiuso a mano i doppioni in perdita.
