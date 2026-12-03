@@ -16,8 +16,8 @@ Leggere prima: questo file, poi S93, S92, S90 (formato delle carte: UNA CARTA = 
   Piu' ore con lo stesso verso: si entra nella PRIMA. SENZA RISPOSTA: se l'ora segnata ha verso OPPOSTO al trade di Lio (Edu: "col qimen non
   puo' presentarsi", ma NZDUSD 03/12 lo mostra) -> entrare alle 01 o non aprire? Casi mostrati: EURJPY 18/09/2026 (ora contraria giusta, Lio
   -100) e EURJPY 14/10/2026 (ora contraria sbagliata, Lio +74). FINCHE' NON RISPONDE: la raccolta notturna NON deve mandare ore all'EA
-  -> DA FARE SUBITO nella chat nuova: controllare segnali.json di domani e, se "ore" non e' vuoto, svuotarlo o spegnere la scrittura in
-  raccolta_notturna.js (riga "ore:"), poi cablare la regola (raccolta: campo ora_gmt d'ingresso nel trade; EA: entrata a quell'ora -> serve
+  -> FATTO: raccolta_notturna.js non manda piu ore all EA (ORE_EA=1 le rimanda). Resta da
+  cablare la regola (raccolta: campo ora_gmt d'ingresso nel trade; EA: entrata a quell'ora -> serve
   LioEA 1.31 da ricaricare sul VPS).
 - NZDUSD 03/12/2026 (seme 54, Gui Si, yin 5; artefatto d844d601-88a4-4bcf-824f-b475ca939883, carte_ore/NZDUSD_2026-12-03.html). LETTURA DI EDU:
   "Sarebbe dovuto essere non segue partendo proprio dall'ora Ji Chou perche' l'autoclash di Kun fa da ponte con il TY ma il problema e' la

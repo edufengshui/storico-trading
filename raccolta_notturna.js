@@ -155,7 +155,8 @@ async function main() {
       qimen_lio_fermo: qmFermi, qimen_all_ea: true,
       // S93 (02/12/2026, Edu: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine"): le ore
       // segnate delle carte del giorno. L'EA 1.30 entra a 0,01 all'inizio di ogni ora (commento "Ore") e chiude alle 21:00.
-      ore: (weekend || !QR || !QR.segnaliOre) ? [] : QR.segnaliOre(qmGiorno),
+      // S94 (Edu 03/12/2026): le ore non sono trade a se', scelgono quando entra il trade del giorno. Finche' l'EA 1.31 non lo fa, niente ore all'EA (ORE_EA=1 le rimanda).
+      ore: (weekend || !QR || !QR.segnaliOre || process.env.ORE_EA !== '1') ? [] : QR.segnaliOre(qmGiorno),
       // S84 (01/12/2026): dove il qimen ha deciso AL POSTO di Lio (trend molto forte o valuta forte), per l'app.
       qimen_decide: (weekend ? [] : trades).filter(t => t.origine === 'qimen-forza').map(t => { const l = lio.find(x => x.cross === t.cross) || {};
         return { cross: t.cross, dir: t.dir, lio: t.lio, trend: l.trend || null, segue: l.trend ? l.trend === t.dir : null }; }) };
