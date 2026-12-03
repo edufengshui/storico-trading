@@ -149,8 +149,12 @@ async function main() {
     const qmFermi = (weekend || !QR || !QR.segnaliFermi) ? [] : QR.segnaliFermi(qmGiorno);
     qmFermi.forEach(f => { if (!trades.some(t => t.cross === f.cross))
       trades.push({ cross: f.cross, dir: f.dir, forza: 'qimen', forza_lio: 'fermo', qmdj: 'solo', origine: 'qimen' }); });
+    // S95 (regola dell'EA approvata da Edu il 03/12/2026): ogni trade entra nella prima ora segnata col suo verso (o alle 01:00 GMT);
+    // con sole ore contrarie e ZF scoperto non si apre (va in "saltati"). Campo ora_gmt nel trade; l'EA 1.31 entra a quell'ora.
+    let saltatiIng = [], tradesEA = trades;
+    if (!weekend && QR && QR.ingressi) { try { const ig = QR.ingressi(trades, qmGiorno); tradesEA = ig.trades; saltatiIng = ig.saltati; } catch (e) { console.log('ingressi non calcolati: ' + e.message); } }
     const segnali = { data: feed.date, generato: new Date().toISOString(), entrata_gmt: '01:00', uscita_gmt: '21:00',
-      trades: weekend ? [] : trades, saltati: (weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno),
+      trades: weekend ? [] : tradesEA, saltati: ((weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno)).concat(saltatiIng),
       // S80 (28/11/2026): il qimen dove Lio e' fermo, per l'app e per contare in avanti. Da S81 gli stessi stanno anche in "trades".
       qimen_lio_fermo: qmFermi, qimen_all_ea: true,
       // S93 (02/12/2026, Edu: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine"): le ore

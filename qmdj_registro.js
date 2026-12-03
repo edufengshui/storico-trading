@@ -91,6 +91,7 @@ function decideQimen(righe) {
 // Solo le ore fra le 01 e le 19 GMT: l'EA entra a 0,01 all'inizio dell'ora e chiude alle 21 con gli altri.
 function oreDi(Q, ch, tr) { try { return (Q.oreCarta ? Q.oreCarta(ch, tr) : []).filter(o => o.ora_gmt >= 1 && o.ora_gmt <= 19)
   .map(o => ({ ora_gmt: o.ora_gmt, pilastro: o.pilastro, dir: o.dir, segue: o.segue, forme: o.forme })); } catch (e) { return []; } }
+function sostegno(Q, ch) { try { return Q.sostegnoZF ? Q.sostegnoZF(ch) : null; } catch (e) { return null; } }
 function aggiorna(reg, data, DIR, feed) {
   const file = path.join(DIR, 'qmdj_live.json');
   let arch = {}; try { arch = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {}
@@ -117,7 +118,7 @@ function aggiorna(reg, data, DIR, feed) {
         bil.verso = !bil.dir ? 'pari' : (bil.dir === t.signal ? 'per Lio' : 'contro Lio'); } } catch (e) {}
     // S79 (25/11/2026): il verdetto (qmdj) lo da' la bilancia; "cascata" = cosa avrebbe detto la vecchia cascata, per contare in avanti.
     righe.push({ cross: t.cross, lio: t.signal, forza: t.forza || '', trend: tr, seed: t.seed, qmdj: u.dir || null, da: u.da || null, cascata: u.cascata === undefined ? null : u.cascata, motivo: u.motivo || null, flusso: flussoTesto(Q, ch),
-      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, tratto: trt, sr: sr, bilancia: bil , ore: oreDi(Q, ch, tr) });
+      verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, tratto: trt, sr: sr, bilancia: bil , ore: oreDi(Q, ch, tr), zf: sostegno(Q, ch) });
   }
   // S80 (28/11/2026, Edu: "Vale la pena usare il qimen quando Lio tace, fallo"): il verdetto del qimen (bilancia) scritto PRIMA dell'entrata
   // anche sui cross dove Lio e' fermo (nessun trade di Lio nel registro del giorno), col trend EMA consolidato e il seme non sul bordo.
@@ -132,7 +133,7 @@ function aggiorna(reg, data, DIR, feed) {
       const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, r.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
       const b = Q.bilancia ? Q.bilancia(ch, tr) : null; if (!b) continue;
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
-        segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, sr: sr, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) , ore: oreDi(Q, ch, tr) });
+        segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, sr: sr, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) , ore: oreDi(Q, ch, tr), zf: sostegno(Q, ch) });
     } } catch (e) {}
   try { decideQimen(righe); } catch (e) {}   // S84: quando decide il qimen al posto di Lio
   arch[data] = { scritto: new Date().toISOString(), regole: regole, trades: righe, fermi: fermi };
@@ -186,7 +187,24 @@ function segnaliOre(qm) { const out = [], visti = {};
     (r.ore || []).forEach(o => out.push({ cross: r.cross, dir: o.dir, ora_gmt: o.ora_gmt, pilastro: o.pilastro, segue: o.segue, forme: o.forme })); });
   return out.sort((a, b) => a.ora_gmt - b.ora_gmt || (a.cross < b.cross ? -1 : 1)); }
 function segnaliFermi(qm) { return ((qm && qm.fermi) || []).filter(f => f.qmdj).map(f => ({ cross: f.cross, dir: f.qmdj, trend: f.trend, segue: f.segue, scarto: f.scarto })); }
-module.exports = { decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi, segnaliOre };
+// S95 (regola dell'EA approvata da Edu il 03/12/2026, "Ok"): le ore non sono trade a se', scelgono QUANDO entra il trade del giorno.
+// 1. Il trade (Lio o qimen) entra nella PRIMA ora segnata con lo STESSO verso; senza ore segnate entra alle 01:00 GMT.
+// 2. Solo ore di verso OPPOSTO: si entra alle 01:00 se lo ZF e' SOSTENUTO (seme compatto nello ZF e palazzo timely), NON si apre se e'
+//    SCOPERTO (seme non con lo ZF e palazzo untimely). Caso misto (non detto da Edu): si entra alle 01:00 e lo si segna, per leggere la carta.
+// Scrive t.ora_gmt e t.ingresso (motivo); i trade da non aprire escono dalla lista e tornano in "saltati".
+function ingressi(trades, qm) { const per = {}, saltati = [];
+  ((qm && qm.trades) || []).concat((qm && qm.fermi) || []).forEach(r => { if (!per[r.cross]) per[r.cross] = r; });
+  const tenuti = trades.filter(t => { const r = per[t.cross] || {}, ore = (r.ore || []).slice().sort((a, b) => a.ora_gmt - b.ora_gmt);
+    const stesso = ore.find(o => o.dir === t.dir), contro = ore.filter(o => o.dir !== t.dir), pil = o => o.pilastro + ' ' + (o.ora_gmt < 10 ? '0' : '') + o.ora_gmt + ' GMT';
+    if (stesso) { t.ora_gmt = stesso.ora_gmt; t.ingresso = 'prima ora segnata col verso del trade: ' + pil(stesso); return true; }
+    t.ora_gmt = 1;
+    if (!contro.length) { t.ingresso = 'nessuna ora segnata: 01 GMT'; return true; }
+    const z = r.zf || null, oc = contro.map(pil).join(', ');
+    if (z && z.stato === 'scoperto') { saltati.push({ cross: t.cross, dir: t.dir, forza_lio: t.forza_lio || t.forza, motivo: 'ora segnata contro il trade (' + oc + ') e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre' }); return false; }
+    t.ingresso = 'ora segnata contro il trade (' + oc + ') ma ZF ' + (z ? z.stato : 'non letto') + (z && z.stato === 'misto' ? ' (seme ' + (z.seme ? 'con' : 'non con') + ' lo ZF, palazzo ' + (z.timely ? 'timely' : 'untimely') + ': caso non detto, da leggere)' : '') + ': 01 GMT';
+    if (z && z.stato === 'misto') t.misto = true; return true; });
+  return { trades: tenuti, saltati }; }
+module.exports = { ingressi, decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi, segnaliOre };
 if (require.main === module) {   // prova a mano: node qmdj_registro.js AAAA-MM-GG
   global.window = global; const lj = require('lunar-javascript'); global.Solar = lj.Solar; global.Lunar = lj.Lunar;
   const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registro_live.json'), 'utf8')), qm = aggiorna(reg, process.argv[2], __dirname);
