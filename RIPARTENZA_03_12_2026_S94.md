@@ -34,8 +34,8 @@ Leggere prima: questo file, poi S93, S92, S90 (formato delle carte: UNA CARTA = 
   Carte lette senza chiuderle: USDJPY 18/02/2026 (seme Wu Shen in Kun con lo ZF sopra Xin, mese Yin, 169 contro; la bilancia era gia' giusta
   3 a 2), GBPUSD 09/03/2026, EURJPY 25/09/2026 (autoclash TY "portato", 145 contro).
   RISPOSTA DI EDU (03/12): "L'autoclash eccita un palazzo timely ma deprime uno untimely". CABLATO, ACCESO: autoclash del seme sullo ZF
-  timely segue, untimely non segue; sul TY il contrario (untimely = mese controlla il palazzo o viceversa). QMDJ_BIL_SEME_AUTO='negativo'
-  rimette la prima versione; QMDJ_BIL_SEME_TIMELY='stretto' prova mia spenta. Bilancia: 9.202 · 2.509 pip (versione 'negativo' 8.127 · 4.759;
+  timely segue, untimely non segue; sul TY il contrario (timely = elemento del mese o generato dal mese, tutto il resto untimely: correzione di Edu). QMDJ_BIL_SEME_AUTO='negativo'
+  rimette la prima versione; QMDJ_BIL_SEME_TIMELY='stretto' prova mia spenta. Bilancia: 8.696 · 2.823 pip (versione 'negativo' 8.127 · 4.759;
   senza la voce 9.304 · 3.791). Dal 2024 costa: leggere le carte dal 2024 dove l'autoclash del seme sbaglia (anche il lato 'portato').
 
 ## PUNTI APERTI
