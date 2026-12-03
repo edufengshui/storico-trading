@@ -96,47 +96,6 @@
   }
  ],
  "qimen_all_ea": true,
- "ore": [
-  {
-   "cross": "USDJPY",
-   "dir": "LONG",
-   "ora_gmt": 9,
-   "pilastro": "癸巳",
-   "segue": true,
-   "forme": [
-    "ponte View colpito"
-   ]
-  },
-  {
-   "cross": "GBPUSD",
-   "dir": "LONG",
-   "ora_gmt": 11,
-   "pilastro": "甲午",
-   "segue": false,
-   "forme": [
-    "ZF bloccato da combinazione"
-   ]
-  },
-  {
-   "cross": "EURUSD",
-   "dir": "SHORT",
-   "ora_gmt": 15,
-   "pilastro": "丙申",
-   "segue": true,
-   "forme": [
-    "ramo portato nello ZF con stelo che si combina col Commander"
-   ]
-  },
-  {
-   "cross": "USDCHF",
-   "dir": "LONG",
-   "ora_gmt": 15,
-   "pilastro": "丙申",
-   "segue": true,
-   "forme": [
-    "ramo portato nello ZF con stelo che si combina col Commander"
-   ]
-  }
- ],
+ "ore": [],
  "qimen_decide": []
 }
