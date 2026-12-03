@@ -1,0 +1,28 @@
+import re
+frag=open('/home/claude/qm/carta.html',encoding='utf8').read()
+frag=re.sub(r'<[^>]*onclick="document\.getElementById\(\'qimen-full-chart\'\)\.remove\(\)"[^>]*>[^<]*</[a-z]+>','',frag)
+frag=re.sub(r' onclick="[^"]*"','',frag).replace('id="qimen-full-chart"','class="qm" data-qc="1"')
+P=lambda *a:''.join('<p>%s</p>'%x for x in a)
+facts=[
+('Le ore','Quasi tutta la giornata con il trend: Bing Zi 丙子 (00-01 GMT) 32 con, Ding Chou 丁丑 (01-03) 28 con, <b>Wu Yin 戊寅 (03-05) 32 con</b> (è l\'ora del cavallo, Yin 寅), Ji Mao 己卯 (05-07) 22 con, Geng Chen 庚辰 (07-09) 14 con, <b>Xin Si 辛巳 (09-11) 42 con</b>, l\'ora più forte, Ren Wu 壬午 (11-13) 25 con. Poi il pomeriggio ritraccia: Gui Wei 癸未 4 contro, Jia Shen 甲申 16 contro, Yi You 乙酉 20 contro, Bing Xu 丙戌 (19-21) 12 con'),
+('DS e HS','DS Geng 庚 nel cielo di Zhen e nella terra di Li. HS Ren 壬 nel cielo di <b>Li</b>, col TY, e nella terra di <b>Dui</b>, sotto lo ZF'),
+('ZF','in <b>Dui</b> (metallo): stella Grass, porta Birth. Ji 己 sopra Ren 壬. Nel mese Xu 戌 (terra) il metallo è nutrito: <b>Dui è timely</b>'),
+('TY','in <b>Li</b> (fuoco): stella Pillar, porta Open. Ren 壬 sopra Geng 庚. Li controlla Dui: <b>il TY controlla lo ZF</b>. Ma il fuoco nel mese Xu è untimely: Xu è la tomba del fuoco'),
+('Il ponte','Fra i due sta <b>Gen</b> (terra), con la porta View: Li genera Gen, Gen genera Dui. Il qi passa dal TY allo ZF. In Gen: stella Assistant, Bing 丙 sopra Xin 辛'),
+('Cavallo postale','Giorno Geng Shen 庚申: il cavallo è <b>Yin 寅, in Gen</b>, cioè sul ponte View. Gen genera lo ZF (Dui) e drena il TY (Li)'),
+('Mese e anno','Il ramo del mese Xu 戌 sta in Qian; lo stelo del mese Jia (Jia Xu = Ji 己) sta nel cielo di Dui, con lo ZF. Il Tai Sui Jia Chen (= Ren 壬) sta nel cielo di Li, col TY, e nella terra di Dui'),
+('Vuoti','del giorno Zi Chou 子丑: <b>Kan è tutto vuoto</b>. In <b>Gen</b> è vuoto Chou 丑 (yin) e nel di pan c\'è Xin 辛 (yin): <b>Gen è vuoto per il palazzo</b>. <b>Ma il ramo del cavallo, Yin 寅, non è vuoto</b>. Dell\'ora Shen You 申酉: Kun ha Shen vuoto, ma ospita il ramo del giorno Shen: <b>Kun non è vuoto</b>. Dui ha You 酉 (yin) vuoto e nel di pan Ren 壬 (yang): <b>Dui, lo ZF, non è vuoto</b>. Li non è toccato dai vuoti'),
+('Bilancia','Prima di oggi: pari 2 a 2, nessun verdetto (il cavallo taceva perché Gen è vuoto). Adesso: <b>LONG 3 a 2, giusta</b>. Per «segue»: il TY controlla lo ZF ma il ponte View passa il qi allo ZF; l\'ora sopra Geng; il cavallo postale. Per «non segue»: l\'ora del seme Ren Wu compatta nel TY; il palazzo che controlla lo ZF (Li) ospita il giorno ed è attivato da più ore'),
+]
+bz=[('壬','午','Ren Wu'),('庚','申','Geng Shen'),('甲','戌','Jia Xu'),('甲','辰','Jia Chen')]
+com=P(
+'<b>Risposta alla domanda: il cavallo in un palazzo vuoto corre, se il suo ramo non è vuoto.</b>',
+'I due contendenti. Il TY in Li controlla lo ZF in Dui, ma nel mese Xu il fuoco è nella sua tomba e il metallo è nutrito dalla terra: il piatto dello ZF pesa di più. Un controllore debole contro un controllato forte: il controllo non riesce.',
+'Il Qi della data. Lo stelo del mese (Ji) sta nel cielo dello ZF. Il Tai Sui (Ren) sta nel cielo del TY ma anche nella terra di Dui. Pende verso lo ZF.',
+'Il cavallo. Yin 寅 sta in Gen, che è proprio il ponte View fra i due: Li genera Gen, Gen genera Dui. Il cavallo corre sulla strada del qi, dal TY verso lo ZF: genera lo ZF e drena il TY. Segue. Gen è vuoto come palazzo (Chou con Xin nel di pan), ma il ramo vuoto è Chou, non Yin: il cavallo è pieno. L\'ora Wu Yin 戊寅 (03-05 GMT), l\'ora del cavallo, ha fatto 32 pip con il trend.',
+'Il confronto. USDJPY 30/10/2025 (stesso mese Xu, cavallo Yin in Gen): lì era vuoto proprio Yin, coi vuoti dell\'ora Ding Wei 丁未, e il cavallo non ha corso. Qui Yin è pieno e corre. Quindi non conta se è vuoto il palazzo, conta se è vuoto il ramo del cavallo.',
+'Nel software: l\'ho cablato così, acceso. Il cavallo tace solo se il suo ramo è nei vuoti del giorno o dell\'ora. Questa carta passa da pari a LONG 3 a 2, giusta. Lettura mia, da validare.')
+sec='<section class="card"><header><h2>USDJPY · 23/10/2024 · seme 151 · Ren Wu 壬午 · yin 2 · carta del cavallo postale</h2><p style="font-size:1.1rem;font-weight:600;margin:8px 0 0">Il mercato HA seguito il trend. Il trend EMA era LONG (al rialzo) e il prezzo è SALITO di 155 pip fra le 00 e le 21 GMT. L\'ora più forte: Xin Si 辛巳, 09-11 GMT, 42 pip con il trend.</p><p class="esito"><span>Trend LONG</span><span>155 pip con il trend</span><span class="good">segue</span><span class="good">Lio LONG forte, giusto</span><span class="good">Bilancia del qimen: LONG 3 a 2, giusta (prima pari)</span></p><p>Carta per il cavallo postale in un palazzo vuoto: Gen è vuoto, ma il ramo del cavallo no.</p></header>\n<dl class="facts">'+''.join('<div><dt>%s</dt><dd>%s</dd></div>'%f for f in facts)+'</dl><div class="row"><table class="bz"><thead><tr><th>Ora</th><th>Giorno</th><th>Mese</th><th>Anno</th></tr></thead><tbody><tr>'+''.join('<td>%s</td>'%b[0] for b in bz)+'</tr><tr>'+''.join('<td>%s</td>'%b[1] for b in bz)+'</tr><tr>'+''.join('<td style="font-family:var(--body);font-size:.85rem">%s</td>'%b[2] for b in bz)+'</tr></tbody></table></div>\n<div class="chart">'+frag+'</div><div class="com"><h3>Lettura di Claude (scritta conoscendo l\'esito, da validare)</h3>'+com+'</div></section>\n'
+css=open('/home/claude/qm/oap_pagina.css',encoding='utf8').read()
+open('/home/claude/storico-trading/carte_ore/USDJPY_2024-10-23.html','w',encoding='utf8').write('<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>USDJPY 23/10/2024</title><style>body{margin:0}img{max-width:100%}'+css+'</style></head><body><main>'+sec+'</main></body></html>')
+print('ok')
