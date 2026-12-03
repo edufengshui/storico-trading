@@ -43,6 +43,14 @@ Leggere prima: questo file, poi S93, S92, S90 (formato delle carte: UNA CARTA = 
   rimette la prima versione; QMDJ_BIL_SEME_TIMELY='stretto' prova mia spenta. Bilancia: 8.696 · 2.823 pip (versione 'negativo' 8.127 · 4.759;
   senza la voce 9.304 · 3.791). Dal 2024 costa: leggere le carte dal 2024 dove l'autoclash del seme sbaglia (anche il lato 'portato').
 
+## GBPUSD 03/12/2026 (seme 130, Ding You, fan yin totale; artefatto 3db67f5a-fc38-4b98-9898-5c164d6604b7) — LETTURA DI EDU
+"ZF e TY sono paralleli, in tal caso si doveva prendere DsHs ma non sarebbe cambiato niente, sono paralleli anch'essi. Allora si doveva
+vedere la stagione. Gen e' piu' forte in inverno di Kun: +1 per Gen. Poi i pip macinati: molto di piu' a favore del trend = +1 ancora."
+-> la carta diceva SEGUE (SHORT); Lio LONG forte andava fermato. Il software pareggiava 4 a 4 per il fan yin totale (peso 3, scelto da me).
+Edu: "il fan yin significa piu' che altro che l'indice balla molto... credevo che tu l'avessi tolto dal punteggio". FATTO: il fan yin (totale
+e di stelle e steli) NON vota piu' nella bilancia, resta come avviso a peso 0 (QMDJ_BIL_FANYIN_VOTA=true rimette i pesi). GBPUSD 03/12 ora
+SHORT 4 a 1. Da vedere stasera: esito della giornata e dell'ora Jia Wu 11-13 GMT (bloccaZF doppio, non segue).
+
 ## REGOLA DELL'EA APPROVATA DA EDU (03/12/2026, "Ok") — DA SCRIVERE PER PRIMA COSA NELLA CHAT NUOVA
 1. Il trade del giorno (Lio o qimen) entra nella PRIMA ora segnata dalla carta con lo STESSO verso; senza ore segnate entra alle 01:00 GMT.
 2. Ora segnata di verso OPPOSTO al trade: si entra lo stesso alle 01:00 GMT se lo ZF e' SOSTENUTO; NON si apre se lo ZF e' SCOPERTO.
