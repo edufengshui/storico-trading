@@ -2135,26 +2135,7 @@
      ],
      "verso": "per Lio"
     },
-    "ore": [
-     {
-      "ora_gmt": 1,
-      "pilastro": "己丑",
-      "dir": "LONG",
-      "segue": false,
-      "forme": [
-       "autoclash nel palazzo che lo ZF genera"
-      ]
-     },
-     {
-      "ora_gmt": 13,
-      "pilastro": "乙未",
-      "dir": "LONG",
-      "segue": false,
-      "forme": [
-       "autoclash nel palazzo che lo ZF genera"
-      ]
-     }
-    ],
+    "ore": [],
     "decide": {
      "chi": "qimen",
      "dir": "SHORT",
@@ -2292,26 +2273,7 @@
      ],
      "verso": "contro Lio"
     },
-    "ore": [
-     {
-      "ora_gmt": 1,
-      "pilastro": "己丑",
-      "dir": "LONG",
-      "segue": false,
-      "forme": [
-       "autoclash nel palazzo che lo ZF genera"
-      ]
-     },
-     {
-      "ora_gmt": 13,
-      "pilastro": "乙未",
-      "dir": "LONG",
-      "segue": false,
-      "forme": [
-       "autoclash nel palazzo che lo ZF genera"
-      ]
-     }
-    ]
+    "ore": []
    }
   ],
   "fermi": [
@@ -2540,26 +2502,7 @@
      "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (己丑) -> non segue"
     ],
     "flusso": "il qi del mese (Qian) non arriva ne' allo ZF ne' al TY",
-    "ore": [
-     {
-      "ora_gmt": 1,
-      "pilastro": "己丑",
-      "dir": "LONG",
-      "segue": false,
-      "forme": [
-       "autoclash nel palazzo che lo ZF genera"
-      ]
-     },
-     {
-      "ora_gmt": 13,
-      "pilastro": "乙未",
-      "dir": "LONG",
-      "segue": false,
-      "forme": [
-       "autoclash nel palazzo che lo ZF genera"
-      ]
-     }
-    ]
+    "ore": []
    }
   ]
  }

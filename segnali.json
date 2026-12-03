@@ -98,36 +98,6 @@
  "qimen_all_ea": true,
  "ore": [
   {
-   "cross": "AUDUSD",
-   "dir": "LONG",
-   "ora_gmt": 1,
-   "pilastro": "己丑",
-   "segue": false,
-   "forme": [
-    "autoclash nel palazzo che lo ZF genera"
-   ]
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "LONG",
-   "ora_gmt": 1,
-   "pilastro": "己丑",
-   "segue": false,
-   "forme": [
-    "autoclash nel palazzo che lo ZF genera"
-   ]
-  },
-  {
-   "cross": "NZDUSD",
-   "dir": "LONG",
-   "ora_gmt": 1,
-   "pilastro": "己丑",
-   "segue": false,
-   "forme": [
-    "autoclash nel palazzo che lo ZF genera"
-   ]
-  },
-  {
    "cross": "USDJPY",
    "dir": "LONG",
    "ora_gmt": 9,
@@ -145,36 +115,6 @@
    "segue": false,
    "forme": [
     "ZF bloccato da combinazione"
-   ]
-  },
-  {
-   "cross": "AUDUSD",
-   "dir": "LONG",
-   "ora_gmt": 13,
-   "pilastro": "乙未",
-   "segue": false,
-   "forme": [
-    "autoclash nel palazzo che lo ZF genera"
-   ]
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "LONG",
-   "ora_gmt": 13,
-   "pilastro": "乙未",
-   "segue": false,
-   "forme": [
-    "autoclash nel palazzo che lo ZF genera"
-   ]
-  },
-  {
-   "cross": "NZDUSD",
-   "dir": "LONG",
-   "ora_gmt": 13,
-   "pilastro": "乙未",
-   "segue": false,
-   "forme": [
-    "autoclash nel palazzo che lo ZF genera"
    ]
   },
   {
