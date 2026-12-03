@@ -43,8 +43,19 @@ Leggere prima: questo file, poi S93, S92, S90 (formato delle carte: UNA CARTA = 
   rimette la prima versione; QMDJ_BIL_SEME_TIMELY='stretto' prova mia spenta. Bilancia: 8.696 · 2.823 pip (versione 'negativo' 8.127 · 4.759;
   senza la voce 9.304 · 3.791). Dal 2024 costa: leggere le carte dal 2024 dove l'autoclash del seme sbaglia (anche il lato 'portato').
 
+## REGOLA DELL'EA APPROVATA DA EDU (03/12/2026, "Ok") — DA SCRIVERE PER PRIMA COSA NELLA CHAT NUOVA
+1. Il trade del giorno (Lio o qimen) entra nella PRIMA ora segnata dalla carta con lo STESSO verso; senza ore segnate entra alle 01:00 GMT.
+2. Ora segnata di verso OPPOSTO al trade: si entra lo stesso alle 01:00 GMT se lo ZF e' SOSTENUTO; NON si apre se lo ZF e' SCOPERTO.
+   Sostenuto (EURJPY 14/10/2026, 74 con): seme compatto nel palazzo dello ZF e palazzo dello ZF timely. Scoperto (EURJPY 18/09/2026, 100
+   contro): seme non con lo ZF (stelo nel cielo del TY) e palazzo dello ZF untimely. Lettura di Claude su due carte, approvata da Edu.
+   Casi misti (uno solo dei due): NON DETTO da Edu -> leggere le carte e decidere con la combinazione dei fattori, non con un conto.
+3. Da fare: raccolta_notturna.js scrive nel trade l'ora d'ingresso (o lo salta, con motivo); worker_index.js la passa; LioEA 1.31 entra a
+   quell'ora (Edu deve incollare il Worker e ricaricare l'EA sul VPS). Le ore NON sono piu' trade a se' (ORE_EA resta spento).
+Due tipi di fattori (Edu, esempio della Formula 1): quelli che SPINGONO (si sommano: seme, ponte, timely) e il BULLONE (un blocco che
+annulla tutto: porta Death sul ponte, doppia combinazione che blocca lo ZF). "Blocca/impedisce/non puo'" = bullone; "influisce" = spinta.
+
 ## PUNTI APERTI
-- Risposta di Edu sull'ora contraria (sopra) e LioEA 1.31.
+- LioEA 1.31 con la regola approvata (sopra).
 - Completare la voce "ora del seme" leggendo le carte (ruolo del palazzo: ponte, palazzo che lo ZF genera, View...).
 - Yi Wei 13-15 GMT di NZDUSD 03/12 (autoclash in Gen, porta Birth): vedere cosa ha fatto il cross.
 - /stato-ea risponde sempre {"visto":false}: avviso "EA fermo" da guardare.
