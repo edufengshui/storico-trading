@@ -33,8 +33,10 @@ Leggere prima: questo file, poi S93, S92, S90 (formato delle carte: UNA CARTA = 
   di pan dello ZF (lo ZF vola sullo stelo dell'ora), quindi "compatta nello ZF" = il ramo del seme e' un ramo del palazzo dello ZF.
   Carte lette senza chiuderle: USDJPY 18/02/2026 (seme Wu Shen in Kun con lo ZF sopra Xin, mese Yin, 169 contro; la bilancia era gia' giusta
   3 a 2), GBPUSD 09/03/2026, EURJPY 25/09/2026 (autoclash TY "portato", 145 contro).
-  CONFLITTO DA DIRE A EDU: nella dottrina del 28/10 l'ora che colpisce il Commander con stelo/ramo opposti lo ECCITA e il trend accelera;
-  il 03/12 sul seme dice autoclash "in senso negativo". Cablato negativo (parole di oggi).
+  RISPOSTA DI EDU (03/12): "L'autoclash eccita un palazzo timely ma deprime uno untimely". CABLATO, ACCESO: autoclash del seme sullo ZF
+  timely segue, untimely non segue; sul TY il contrario (untimely = mese controlla il palazzo o viceversa). QMDJ_BIL_SEME_AUTO='negativo'
+  rimette la prima versione; QMDJ_BIL_SEME_TIMELY='stretto' prova mia spenta. Bilancia: 9.202 · 2.509 pip (versione 'negativo' 8.127 · 4.759;
+  senza la voce 9.304 · 3.791). Dal 2024 costa: leggere le carte dal 2024 dove l'autoclash del seme sbaglia (anche il lato 'portato').
 
 ## PUNTI APERTI
 - Risposta di Edu sull'ora contraria (sopra) e LioEA 1.31.
