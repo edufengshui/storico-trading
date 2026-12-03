@@ -1,0 +1,46 @@
+# RIPARTENZA S94 — ORE COME MOMENTO D'INGRESSO, PORTA DEATH, ORA DEL SEME (chat del 03/12/2026, mattina)
+
+Frase per la chat nuova: "Trading - leggi ripartenza S94."
+
+PRIMA COSA, SENZA CHIEDERE: add_repo di edufengshui/storico-trading e edufengshui/trading (accesso push; se rifiutato riprovare: in S94 e'
+passato al secondo tentativo), clonarli, link /home/claude/qm -> storico-trading/qmdj_lavoro, base dei conti misura_vivo.js (vedi S90).
+Leggere prima: questo file, poi S93, S92, S90 (formato delle carte: UNA CARTA = UN ARTEFATTO).
+
+## FATTO IN S94
+- 03/12: prime entrate dell'EA 1.30 (10 posizioni: 6 di Lio/qimen alle 01 GMT, 1 seconda entrata GBPUSD, 3 "Ore" Ji Chou). Le ore funzionano.
+  Su EURJPY e NZDUSD buy delle ore contro il sell di Lio/qimen: Edu ha chiuso a mano i doppioni in perdita.
+- drenaZFauto FUORI dagli ingressi delle ore (FUORI_INGRESSO in qmdj.js; QMDJ_ORE_INGRESSO_DRENAAUTO=true la rimette). In bilancia resta.
+- segnali.json del 03/12: "ore" svuotato a mano (niente trade separati delle ore oggi).
+- REGOLA DI EDU SULL'EA (03/12, DA FARE): "se Lio o il qimen approvano un trade allora si deve aprire nell'ora indicata. Se non c'e' nessuna
+  indicazione allora si apre normalmente alle 1:00 am GMT". Le ore NON sono trade a se': scelgono QUANDO entra il trade del giorno.
+  Piu' ore con lo stesso verso: si entra nella PRIMA. SENZA RISPOSTA: se l'ora segnata ha verso OPPOSTO al trade di Lio (Edu: "col qimen non
+  puo' presentarsi", ma NZDUSD 03/12 lo mostra) -> entrare alle 01 o non aprire? Casi mostrati: EURJPY 18/09/2026 (ora contraria giusta, Lio
+  -100) e EURJPY 14/10/2026 (ora contraria sbagliata, Lio +74). FINCHE' NON RISPONDE: la raccolta notturna NON deve mandare ore all'EA
+  -> DA FARE SUBITO nella chat nuova: controllare segnali.json di domani e, se "ore" non e' vuoto, svuotarlo o spegnere la scrittura in
+  raccolta_notturna.js (riga "ore:"), poi cablare la regola (raccolta: campo ora_gmt d'ingresso nel trade; EA: entrata a quell'ora -> serve
+  LioEA 1.31 da ricaricare sul VPS).
+- NZDUSD 03/12/2026 (seme 54, Gui Si, yin 5; artefatto d844d601-88a4-4bcf-824f-b475ca939883, carte_ore/NZDUSD_2026-12-03.html). LETTURA DI EDU:
+  "Sarebbe dovuto essere non segue partendo proprio dall'ora Ji Chou perche' l'autoclash di Kun fa da ponte con il TY ma il problema e' la
+  porta Death che blocca". CABLATO in qmdj_ore.js: deathBlocca (palazzo ponte o che lo ZF genera con la porta Death: attivaPonteTY, drenaZF,
+  drenaZFgiorno, drenaZFauto non agiscono; QMDJ_ORE_DEATH_BLOCCA=false spegne). Bilancia: 9.304 · 3.791 pip (prima 9.228 · 3.864).
+- ORA DEL SEME (Edu: "il seme che calcoliamo coincide con un'ora di quel giorno... in EURJPY 14/10/2026 il seme e' Bing Shen e in Kun c'e'
+  proprio Bing con Shen. Questo spiegherebbe perche' segue il trend anche quando lo ZF genera il TY"; poi: "se il seme e' compatto in un
+  palazzo, questo puo' essere influente nell'interpretazione (dipende da cosa fa questo palazzo nella carta), lo stesso in senso negativo se
+  fa autoclash"). CABLATO in qmdj.js, ACCESO (Edu: "Ok procedi"): voce di bilancia "ora del seme", peso 1: compatta nello ZF segue, nel TY
+  non segue, autoclash dello ZF non segue, del TY segue; tace con ZF e TY nello stesso palazzo. QMDJ_BIL_SEME=false spegne;
+  QMDJ_BIL_SEME_SOLO='ruoli'/'tutte' prove mie (spente). Bilancia sei anni sopra 10 pip: senza 9.304 · 3.791; con 8.127 · 4.759.
+  LA MIA TRADUZIONE E' INCOMPLETA: forma per forma (qmdj_lavoro/seme_voce.js) tutte intorno al 50%. Nota: lo stelo del seme sta sempre nel
+  di pan dello ZF (lo ZF vola sullo stelo dell'ora), quindi "compatta nello ZF" = il ramo del seme e' un ramo del palazzo dello ZF.
+  Carte lette senza chiuderle: USDJPY 18/02/2026 (seme Wu Shen in Kun con lo ZF sopra Xin, mese Yin, 169 contro; la bilancia era gia' giusta
+  3 a 2), GBPUSD 09/03/2026, EURJPY 25/09/2026 (autoclash TY "portato", 145 contro).
+  CONFLITTO DA DIRE A EDU: nella dottrina del 28/10 l'ora che colpisce il Commander con stelo/ramo opposti lo ECCITA e il trend accelera;
+  il 03/12 sul seme dice autoclash "in senso negativo". Cablato negativo (parole di oggi).
+
+## PUNTI APERTI
+- Risposta di Edu sull'ora contraria (sopra) e LioEA 1.31.
+- Completare la voce "ora del seme" leggendo le carte (ruolo del palazzo: ponte, palazzo che lo ZF genera, View...).
+- Yi Wei 13-15 GMT di NZDUSD 03/12 (autoclash in Gen, porta Birth): vedere cosa ha fatto il cross.
+- /stato-ea risponde sempre {"visto":false}: avviso "EA fermo" da guardare.
+- Contare dal vivo i trade delle ore e mostrarli nell'app.
+- EURJPY 14/10/2026: verso dell'ora Jia Wu (in parte risposto da Edu col seme compatto; GBPUSD stessa carta, seme Ji Hai, non segue).
+- Tutti quelli di S93, S92, S91, S90.
