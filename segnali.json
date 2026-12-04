@@ -1,66 +1,61 @@
 {
- "data": "2026-12-03",
- "generato": "2026-12-03T00:14:22.600Z",
+ "data": "2026-12-04",
+ "generato": "2026-12-04T00:14:15.359Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "trades": [
   {
-   "cross": "GBPUSD",
-   "dir": "LONG",
-   "forza": "forte-lotto-minimo",
-   "forza_lio": "forte",
-   "qmdj": "muto",
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "forza": "media",
+   "forza_lio": "media",
+   "qmdj": "accordo",
+   "motivo": "trend molto forte: forza 18 oltre 12 — il qimen conferma Lio",
    "seconda": {
-    "livello": 1.30038,
-    "pip": 13.2,
+    "livello": 1.08242,
+    "pip": 11.4,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
-   }
+   },
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT"
+  },
+  {
+   "cross": "GBPUSD",
+   "dir": "SHORT",
+   "forza": "qimen",
+   "forza_lio": "debole",
+   "qmdj": "decide",
+   "origine": "qimen-forza",
+   "lio": "LONG",
+   "motivo": "3 trade di Lio contro USD forte: forza media 11 oltre 10 (GBPUSD 9.7, USDJPY 11.7, AUDUSD 11.5)",
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
    "cross": "USDJPY",
    "dir": "LONG",
-   "forza": "forte",
-   "forza_lio": "forte",
-   "qmdj": "accordo",
-   "seconda": {
-    "livello": 160.481,
-    "pip": 13.3,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   }
+   "forza": "qimen",
+   "forza_lio": "media",
+   "qmdj": "decide",
+   "origine": "qimen-forza",
+   "lio": "SHORT",
+   "motivo": "3 trade di Lio contro USD forte: forza media 11 oltre 10 (GBPUSD 9.7, USDJPY 11.7, AUDUSD 11.5)",
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
-   "cross": "USDCHF",
-   "dir": "LONG",
-   "forza": "debole",
-   "forza_lio": "debole",
-   "qmdj": "accordo"
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "SHORT",
-   "forza": "forte",
-   "forza_lio": "forte",
-   "qmdj": "accordo",
-   "motivo": "trend molto forte: forza 14.1 oltre 12 — il qimen conferma Lio",
-   "seconda": {
-    "livello": 174.343,
-    "pip": 17.8,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   }
-  },
-  {
-   "cross": "EURUSD",
+   "cross": "AUDUSD",
    "dir": "SHORT",
    "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen"
+   "forza_lio": "media",
+   "qmdj": "decide",
+   "origine": "qimen-forza",
+   "lio": "LONG",
+   "motivo": "3 trade di Lio contro USD forte: forza media 11 oltre 10 (GBPUSD 9.7, USDJPY 11.7, AUDUSD 11.5)",
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
    "cross": "NZDUSD",
@@ -68,34 +63,51 @@
    "forza": "qimen",
    "forza_lio": "fermo",
    "qmdj": "solo",
-   "origine": "qimen"
+   "origine": "qimen",
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT"
   }
  ],
  "saltati": [
   {
-   "cross": "AUDUSD",
+   "cross": "USDCHF",
    "dir": "LONG",
    "forza_lio": "debole",
-   "motivo": "casella del cross dove Lio sta intorno al 50%"
+   "motivo": "Lio debole col sistema D contro"
   }
  ],
  "qimen_lio_fermo": [
-  {
-   "cross": "EURUSD",
-   "dir": "SHORT",
-   "trend": "SHORT",
-   "segue": true,
-   "scarto": 3
-  },
   {
    "cross": "NZDUSD",
    "dir": "SHORT",
    "trend": "SHORT",
    "segue": true,
-   "scarto": 2
+   "scarto": 3
   }
  ],
  "qimen_all_ea": true,
  "ore": [],
- "qimen_decide": []
+ "qimen_decide": [
+  {
+   "cross": "GBPUSD",
+   "dir": "SHORT",
+   "lio": "LONG",
+   "trend": "SHORT",
+   "segue": true
+  },
+  {
+   "cross": "USDJPY",
+   "dir": "LONG",
+   "lio": "SHORT",
+   "trend": "LONG",
+   "segue": true
+  },
+  {
+   "cross": "AUDUSD",
+   "dir": "SHORT",
+   "lio": "LONG",
+   "trend": "SHORT",
+   "segue": true
+  }
+ ]
 }
