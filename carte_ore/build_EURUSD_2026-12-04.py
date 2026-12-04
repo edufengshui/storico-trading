@@ -1,0 +1,29 @@
+import re
+frag=open('/home/claude/qm/carta.html',encoding='utf8').read()
+frag=re.sub(r'<[^>]*onclick="document\.getElementById\(\'qimen-full-chart\'\)\.remove\(\)"[^>]*>[^<]*</[a-z]+>','',frag)
+frag=re.sub(r' onclick="[^"]*"','',frag).replace('id="qimen-full-chart"','class="qm" data-qc="1"')
+P=lambda *a:''.join('<p>%s</p>'%x for x in a)
+frag=frag.replace('voids 寅卯','voids 寅卯 (giorno)')
+facts=[
+('DS e HS','DS Ren 壬 nel cielo di <b>Kun</b>, con lo ZF, e nella terra di Kan. HS Xin 辛 (ora del seme Xin Hai) nel cielo di <b>Zhen</b>, col TY, e nella terra di <b>Kun</b>, sotto lo ZF'),
+('Vuoti','del giorno Yin Mao 寅卯 (il giorno Ren Zi sta nella decade di Jia Chen; presi dal software): <b>Zhen è tutto vuoto: è il palazzo del TY</b>. Gen ha Yin vuoto e Chou pieno. <b>Kun (ZF), Dui (View), Qian (ramo del mese Hai), Kan, Li e Xun non sono vuoti</b>'),
+('ZF','in <b>Kun</b> (terra): stella Grass, porta Delusion, Ren 壬 sopra Xin 辛 (e Wu 戊). Nel mese Hai (acqua, inverno) la terra è debole: <b>Kun è untimely</b>. Il software: lo ZF sopra Xin è indebolito'),
+('TY','in <b>Zhen</b> (legno): stella Rice, porta Rest, Xin 辛 sopra Geng 庚. Nel mese Hai il legno è nutrito: <b>timely, ma vuoto</b>. Il legno di Zhen controlla la terra di Kun: <b>il TY controlla lo ZF</b>'),
+('View','porta View in <b>Dui</b> (metallo), Ding 丁 sopra Bing 丙: Dui sta di fronte a Zhen e clasha il TY. Per il software View in Dui spinge il cross a salire, ma Dui è debole nel mese'),
+('Mese e date','Mese Ji Hai 己亥: il ramo Hai sta in <b>Qian</b>, e il qi del mese non arriva né allo ZF né al TY. Tai Sui Bing Wu 丙午: Bing nel cielo di Xun e nella terra di <b>Dui</b>; il ramo Wu sta in Li'),
+('Cavallo postale','Giorno Ren Zi 壬子: il cavallo è Yin 寅, in <b>Gen</b>. <b>Yin è vuoto: il cavallo non corre</b>'),
+('Le ore','Fino alle 13 GMT il cross è sceso piano, con il trend (da circa 1,0813 a circa 1,0802). Dalle 13:30 GMT, <b>ora Ding Wei 丁未 (13-15)</b>, sale forte contro il trend: è il dato americano sul lavoro, il primo venerdì del mese. Ding sta nel cielo di Dui (porta View) e nella <b>terra di Gen</b>; il ramo Wei è il ramo di <b>Kun, lo ZF</b>. Gen e Kun stanno uno di fronte all\'altro: <b>autoclash sul palazzo dello ZF</b>. Il software l\'aveva messa fra le voci «non segue»'),
+('Bilancia','SHORT 6 a 3 (segue). Per «segue»: il TY controlla lo ZF; l\'ora sopra Geng; View clasha la controparte; lo ZF ha macinato pip sul suo percorso (peso 3). Per «non segue»: lo ZF sopra Xin indebolito; l\'ora del seme Xin Hai con autoclash dello ZF; l\'ora Ding Wei'),
+]
+bz=[('辛','亥','Xin Hai'),('壬','子','Ren Zi'),('己','亥','Ji Hai'),('丙','午','Bing Wu')]
+com=P(
+'<b>Giornata ancora aperta: l\'esito lo aggiungo stasera, dopo le 21 GMT.</b>',
+'La prima cosa che salta all\'occhio: <b>il TY in Zhen è tutto vuoto</b> (Mao, unico ramo di Zhen, è nei vuoti del giorno). La voce più pesante per «segue» è proprio «il TY controlla lo ZF». Con il TY vuoto, quel controllo per me non c\'è: il software lo conta lo stesso, e questo va visto.',
+'Seconda cosa: <b>View in Dui</b> non è vuota. Dui sta di fronte al TY vuoto e, per il software, View in Dui fa salire il cross. Il TY vuoto non può difendersi.',
+'L\'ora del colpo: <b>Ding Wei 丁未</b> mette lo stelo su View in Dui e il ramo nel palazzo dello ZF (Kun). Sveglia insieme lo ZF e View all\'ora del dato: lo ZF, untimely e sopra Xin, viene spinto verso Dui, il palazzo che genera. Da qui la salita contro il trend.',
+'Per lo SHORT restano il pip macinato dallo ZF (peso 3) e il trend molto forte (forza 18). Il cavallo non aiuta nessuno: Yin è vuoto.',
+'Conclusione provvisoria (da validare): con il TY vuoto la bilancia avrebbe dovuto perdere almeno il voto «il TY controlla lo ZF», e la carta sarebbe stata in bilico con l\'ora Ding Wei contro il trend.')
+sec='<section class="card"><header><h2>EURUSD · 04/12/2026 · seme 108 · Xin Hai 辛亥 · yin 5 · carta dell\'ora del seme</h2><p style="font-size:1.1rem;font-weight:600;margin:8px 0 0">Giornata in corso. Il trend EMA è SHORT (al ribasso). Fino alle 13 GMT il prezzo è SCESO di circa 10 pip con il trend; dalle 13:30 GMT, ora Ding Wei 丁未, sta SALENDO forte contro il trend.</p><p class="esito"><span>Trend SHORT</span><span>esito: stasera</span><span>Lio SHORT media</span><span>Bilancia del qimen: SHORT 6 a 3</span></p><p>Prima del colpo (00-13 GMT): con il trend. Durante il colpo (13-15 GMT, Ding Wei): contro il trend. Dopo il colpo: da vedere.</p></header>\n<dl class="facts">'+''.join('<div><dt>%s</dt><dd>%s</dd></div>'%f for f in facts)+'</dl><div class="row"><table class="bz"><thead><tr><th>Ora</th><th>Giorno</th><th>Mese</th><th>Anno</th></tr></thead><tbody><tr>'+''.join('<td>%s</td>'%b[0] for b in bz)+'</tr><tr>'+''.join('<td>%s</td>'%b[1] for b in bz)+'</tr><tr>'+''.join('<td style="font-family:var(--body);font-size:.85rem">%s</td>'%b[2] for b in bz)+'</tr></tbody></table></div>\n<div class="chart">'+frag+'</div><div class="com"><h3>Lettura di Claude (scritta a giornata aperta, da validare)</h3>'+com+'</div><div class="com"><h3>Lettura di Edu</h3><p>«Ding Wei è un autoclash piuttosto forte considerato che Ding sta in Gen e Wei in Kun.» Lo ZF in Kun è untimely nel mese Hai: l\'autoclash lo deprime, il cross va contro il trend.</p><p>Nel software: la voce «autoclash dello ZF nelle ore» è cablata ma spenta (sui sei anni costa circa 1.200 pip prima del 2024 e 800 dopo); accesa, oggi la bilancia diventa LONG 4 a 3.</p></div></section>\n'
+css=open('/home/claude/qm/oap_pagina.css',encoding='utf8').read()
+open('/home/claude/storico-trading/carte_ore/EURUSD_2026-12-04.html','w',encoding='utf8').write('<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>EURUSD 04/12/2026</title><style>body{margin:0}img{max-width:100%}'+css+'</style></head><body><main>'+sec+'</main></body></html>')
+print('ok')
