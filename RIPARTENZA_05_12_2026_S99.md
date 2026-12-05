@@ -41,7 +41,7 @@ Push: in S99 passato da solo. Stampa veloce di una carta: vedi /tmp/carta.js rif
    QMDJ_ORE_COMBINA_UNTIMELY=false rimette la regola vecchia.
 3. autopenaZF (GBPUSD 01/08/2025, Jia Wu, 116 contro; artefatto b89e5fe3-5653-47da-b180-a197d2989f43). Edu: "Nell'ora Jia Wu Xin scatta
    l'autopenalita' che colpisce il commander". Xin nel cielo dello ZF in Li + ora Jia Wu. 46 ore; sopra 20 pip 11 su 16 contro il trend.
-   Mia per simmetria, SPENTA: Ren in Xun all'ora Jia Chen (QMDJ_ORE_AUTOPENA_REN=true).
+   Edu: "L'autopenalita' e' dottrina quindi scatta sempre se c'e'": ACCESA anche Ren in Xun all'ora Jia Chen (QMDJ_ORE_AUTOPENA_REN=false spegne).
 Con queste, sul 04/12 la previsione e' giusta su tutti e 5 (EURUSD, GBPUSD, USDJPY ribalta; AUDUSD, NZDUSD resta).
 Misure: qmdj_lavoro/autozf_blocca.js (FLAG=nome, DATO=1, SOGLIA, LISTA), pivot_nfp.js (primi venerdi' del mese; TRADE=trend), ribalta_dato.js.
 
