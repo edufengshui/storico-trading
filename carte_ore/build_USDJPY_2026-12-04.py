@@ -1,0 +1,30 @@
+import re
+frag=open('/home/claude/qm/carta.html',encoding='utf8').read()
+frag=re.sub(r'<[^>]*onclick="document\.getElementById\(\'qimen-full-chart\'\)\.remove\(\)"[^>]*>[^<]*</[a-z]+>','',frag)
+frag=re.sub(r' onclick="[^"]*"','',frag).replace('id="qimen-full-chart"','class="qm" data-qc="1"')
+P=lambda *a:''.join('<p>%s</p>'%x for x in a)
+frag=frag.replace('voids 寅卯','voids 寅卯 (giorno)')
+facts=[
+('DS e HS','DS Ren 壬 nel cielo di <b>Qian</b> e nella terra di <b>Kan</b>. HS Gui 癸 (ora del seme Gui Mao) nel cielo di <b>Xun</b>, col TY, e nella terra di <b>Li</b>, sotto lo ZF'),
+('Vuoti','del giorno Yin Mao 寅卯 (il giorno Ren Zi sta nella decade di Jia Chen): <b>Zhen è tutto vuoto</b>, Gen è vuoto a metà (Yin). <b>Li (ZF), Xun (TY), Kan (ramo del giorno Zi), Qian (ramo del mese Hai), Kun e Dui non sono vuoti</b>'),
+('ZF','in <b>Li</b> (fuoco): stella Rice, porta View, Xin 辛 e Wu 戊 sopra Gui 癸. Nel mese Hai (acqua) il fuoco è controllato: <b>Li è untimely</b>. In Li sta il ramo del Tai Sui, Wu 午'),
+('TY','in <b>Xun</b> (legno): stella Hero, porta Delusion, Gui 癸 sopra Ji 己. Nel mese Hai l\'acqua nutre il legno: <b>Xun è timely</b>. Il legno genera il fuoco: <b>il TY genera lo ZF</b>'),
+('Di fronte allo ZF','<b>Kan</b> (acqua, il più forte nel mese Hai): stella Official, porta Rest, Ding 丁 sopra Ren 壬. Ospita il giorno intero: lo stelo Ren nella terra e il ramo Zi. Kan controlla Li, e il giorno Ren Zi 壬子 clasha il Tai Sui Bing Wu 丙午 che sta nel palazzo dello ZF, stelo contro stelo e ramo contro ramo'),
+('Mese e date','Mese Ji Hai 己亥: Hai sta in <b>Qian</b>; Ji nel cielo di Zhen (vuoto) e nella terra di Xun (TY). Tai Sui Bing Wu 丙午: Bing nel cielo di Kun, Wu in Li con lo ZF'),
+('Cavallo postale','Giorno Zi: il cavallo è Yin 寅, in Gen. <b>Yin è vuoto: il cavallo non agisce</b>'),
+('Le ore','Fino alle 13 GMT il cross è salito di circa 9 pip con il trend, senza direzione (Xin Chou 辛丑 01-03: 14 contro; Jia Chen 甲辰 07-09: 26 con). Dato americano sul lavoro alle 13:30 GMT: <b>Ding Wei 丁未 (13-15) 45 pip contro il trend</b>. Poi Wu Shen 戊申 (15-17) 1 contro, Ji You 己酉 (17-19) 3 con: il cross non è tornato'),
+('L\'ora del dato','Ding Wei 丁未: <b>Ding sta nel cielo di Kan</b>, di fronte allo ZF, sopra Ren (lo stelo del giorno); sta anche nella terra di Gen. <b>Wei sta in Kun</b>, il palazzo che lo ZF genera, con la porta Death. Ding clasha Gui 癸, che sta sotto lo ZF nella terra di Li e sopra il TY nel cielo di Xun'),
+('Bilancia','LONG 4 a 1 (segue), sbagliata. Per «segue»: il TY genera lo ZF; lo ZF ha macinato pip sul suo percorso (peso 3). Per «non segue»: il palazzo che controlla lo ZF ospita il giorno ed è attivato dalle ore Xin Chou, Ren Yin, Jia Chen, Ding Wei. Lio diceva SHORT media: il qimen ha deciso LONG al suo posto (dollaro forte) e ha sbagliato'),
+]
+bz=[('癸','卯','Gui Mao'),('壬','子','Ren Zi'),('己','亥','Ji Hai'),('丙','午','Bing Wu')]
+com=P(
+'<b>Perché te la porto: è una delle tre carte che hanno girato al dato del 04/12. Su EURUSD e GBPUSD c\'è la tua forma di Ding Wei (autoclash sullo ZF, Ding che blocca Ren e clasha Gui). Qui lo ZF sta in Li e quella forma non c\'è: devo capire cosa ha fatto girare questa.</b>',
+'I due contendenti: lo ZF in Li è untimely, ma il TY in Xun è timely e lo genera. Da soli direbbero «segue».',
+'Quello che vedo contro lo ZF: Kan, di fronte, è il palazzo più forte del mese e ospita il giorno intero (Ren e Zi). Il giorno Ren Zi clasha il Tai Sui Bing Wu, che sta proprio nel palazzo dello ZF. Lo ZF untimely ha quindi di fronte un nemico forte, che lo controlla e lo clasha.',
+'L\'ora Ding Wei accende questo nemico: Ding è lo stelo nel cielo di Kan. Nello stesso momento Wei accende Kun, che drena lo ZF e ha la porta Death. E Ding clasha Gui, lo stelo che lega lo ZF (terra di Li) al TY che lo nutre (cielo di Xun): l\'aiuto del TY viene colpito proprio in quell\'ora.',
+'La mia conclusione: all\'ora Ding Wei lo ZF perde insieme il sostegno del TY e riceve il colpo di Kan. Il cross gira contro il trend e non torna, perché l\'ora dopo (Wu Shen) non ridà niente a uno ZF untimely.',
+'Domanda: è giusto leggere il giro così, cioè Kan col giorno che clasha il Tai Sui nello ZF, acceso da Ding? O il motivo è un altro?')
+sec='<section class="card"><header><h2>USDJPY · 04/12/2026 · seme 160 · Gui Mao 癸卯 · yin 5 · carta dell\'ora del seme</h2><p style="font-size:1.1rem;font-weight:600;margin:8px 0 0">Il mercato NON ha seguito il trend. Il trend EMA era LONG (al rialzo) e il prezzo è SCESO di 25 pip fra le 00 e le 21 GMT. L\'ora più forte: Ding Wei 丁未, 13-15 GMT, 45 pip contro il trend, all\'uscita del dato americano sul lavoro.</p><p class="esito"><span>Trend LONG</span><span>25 pip contro il trend</span><span class="bad">non segue</span><span class="good">Lio SHORT media: aveva ragione</span><span class="bad">Bilancia del qimen: LONG 4 a 1, sbagliata</span></p><p>Prima del colpo (00-13 GMT): con il trend, poco (9 pip). Durante il colpo (13-15 GMT, Ding Wei): 45 contro il trend. Dopo il colpo (15-21 GMT): fermo, 11 pip con il trend, il cross non è tornato.</p></header>\n<dl class="facts">'+''.join('<div><dt>%s</dt><dd>%s</dd></div>'%f for f in facts)+'</dl><div class="row"><table class="bz"><thead><tr><th>Ora</th><th>Giorno</th><th>Mese</th><th>Anno</th></tr></thead><tbody><tr>'+''.join('<td>%s</td>'%b[0] for b in bz)+'</tr><tr>'+''.join('<td>%s</td>'%b[1] for b in bz)+'</tr><tr>'+''.join('<td style="font-family:var(--body);font-size:.85rem">%s</td>'%b[2] for b in bz)+'</tr></tbody></table></div>\n<div class="chart">'+frag+'</div><div class="com"><h3>Lettura di Claude (scritta conoscendo l\'esito, da validare)</h3>'+com+'</div></section>'
+css=open('/home/claude/qm/oap_pagina.css',encoding='utf8').read()
+open('/home/claude/storico-trading/carte_ore/USDJPY_2026-12-04.html','w',encoding='utf8').write('<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>USDJPY 04/12/2026</title><style>body{margin:0}img{max-width:100%}'+css+'</style></head><body><main>'+sec+'</main></body></html>')
+print('ok')

@@ -12,7 +12,7 @@ const add=(k,per,a,b)=>{const r=R[k+'|'+per]||(R[k+'|'+per]={n:0,ora:0,pOra:0,fi
 for(const x of D){ const B=idx[x.cross+'|'+x.date]; if(!B||!B[0]||!B[21]) continue; const seed=parseInt(f3(B[0].o),10); if(!seed) continue;
   const p=x.date.split('-').map(Number); let c; try{ c=Q.oraria(Date.UTC(p[0],p[1]-1,p[2]),BR[((seed-1)%12+12)%12]); }catch(e){continue;} if(!c) continue;
   const O=QO.ore(c,null), pip=x.cross.includes('JPY')?0.01:0.0001, s=x.trend==='LONG'?1:-1, per=x.date<'2024'?'prima':'dopo';
-  for(let i=1;i<=10;i++){ const o=O[i]; if(!o||!o.autoZFblocca) continue; const h=2*i-1; if(!B[h]||!B[h+1]) continue;
+  for(let i=1;i<=10;i++){ const o=O[i]; if(!o||!(process.env.FLAG||'autoZFblocca').split(',').every(f=>o[f])) continue; const h=2*i-1; if(!B[h]||!B[h+1]) continue;
     if(process.env.DATO && BR[i]!==(dst(x.date)?'午':'未')) continue;
     const a=s*(B[h+1].c-B[h].o)/pip, b=s*(B[21].c-B[h].o)/pip; if(Math.abs(a)<SO) continue;
     add('autoZFblocca',per,a,b); casi.push([x.cross,x.date,o.pilastro,h,Math.round(a),Math.round(b)]); } }
