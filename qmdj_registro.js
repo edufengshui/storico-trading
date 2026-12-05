@@ -209,11 +209,13 @@ function ingressi(trades, qm) { const per = {}, saltati = [];
 // ogni trade dei cross col dollaro t.dato = { ora del dato, ora d'uscita, previsione 'ribalta' | 'resta', motivo }.
 // PREVISIONE ATTUALE, MIA E INCOMPLETA (S98: sui trade di Lio ribalta giusto solo 36-39%): l'ora cinese del dato e' segnata dal software
 // col verso CONTRARIO al trade -> ribalta. Per questo segnali.ribalta_attivo resta false finche' Edu non l'accende.
+// S100: ev puo' essere un dato solo (vecchio uso, solo cross col dollaro) o una funzione cross -> dato (dati USA ed EUR, dati_usa.perCross)
 function pivotDato(trades, qm, ev) { if (!ev) return trades; const per = {};
   ((qm && qm.trades) || []).concat((qm && qm.fermi) || []).forEach(r => { if (!per[r.cross]) per[r.cross] = r; });
-  trades.forEach(t => { if (t.cross.indexOf('USD') < 0) return;
+  const evDi = typeof ev === 'function' ? ev : (c => c.indexOf('USD') >= 0 ? ev : null);
+  trades.forEach(t0 => { const t = t0, ev = evDi(t.cross); if (!ev) return;
     const o = ((per[t.cross] || {}).ore || []).find(x => x.ora_gmt === ev.ora_cinese_gmt), contro = !!(o && o.dir !== t.dir);
-    t.dato = { ora_gmt: ev.ora_gmt, titolo: ev.titolo, esci_gmt: ev.esci_gmt, previsione: contro ? 'ribalta' : 'resta',
+    t.dato = { ora_gmt: ev.ora_gmt, valuta: ev.valuta || 'USD', titolo: ev.titolo, esci_gmt: ev.esci_gmt, previsione: contro ? 'ribalta' : 'resta',
       motivo: o ? 'ora del dato ' + o.pilastro + ' segnata ' + o.dir + ' (' + (o.forme || []).join(', ') + ')' : 'ora del dato non segnata' }; });
   return trades; }
 module.exports = { pivotDato, ingressi, decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi, segnaliOre };
