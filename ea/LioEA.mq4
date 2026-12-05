@@ -13,12 +13,17 @@
 //| carta non sono trade a se', scelgono QUANDO entra il trade del    |
 //| giorno. Quinto campo della riga del trade = ora GMT d'ingresso    |
 //| (HH); senza quinto campo si entra alle 01:00 GMT come sempre.     |
+//| DATO USA (1.32, regola di Edu del 05/12/2026): se coi segnali     |
+//| arriva la riga DATO;CROSS;HHMM;RIBALTA, a quell'ora GMT (un'ora   |
+//| prima del dato) l'EA chiude i trade di Lio di quel cross e apre   |
+//| il contrario con lo stesso lotto (commento "Giro"), fino alle 21. |
+//| Senza quella riga non cambia niente.                              |
 //| Va messo su UN solo grafico (qualsiasi cross).                   |
 //| Strumenti > Opzioni > Consiglieri esperti: permettere WebRequest |
 //| per l'indirizzo del Worker.                                      |
 //+------------------------------------------------------------------+
 #property copyright "Edu - DLR trading"
-#property version   "1.31"
+#property version   "1.32"
 #property strict
 
 input string UrlWorker             = "https://trading-forex-seed.decumano16.workers.dev";
@@ -37,12 +42,15 @@ input double LottoSeconda          = 0.01;    // lotto della seconda entrata
 input int    OraFineSecondaGMT     = 7;       // ultima ora (GMT) in cui si controlla la seconda entrata
 input int    MinutiControlloSeconda = 3;      // si controlla nei primi minuti di ogni ora piena
 input int    UltimaOraIngressoGMT  = 19;      // ultima ora (GMT) in cui un trade puo' entrare
+input bool   RibaltaSulDato        = true;    // dato USA: esce e rientra al contrario quando lo dicono i segnali
+input int    MinutiFinestraGiro    = 20;      // per quanti minuti si riprova a ribaltare
 
 string GV_E, GV_R, GV_P;
 string statoEntrata = "in attesa";
 string statoUscita  = "in attesa";
 string statoSeconda = "nessuna";
 string statoOre     = "nessuna";   // ingressi dopo l'01:00
+string statoGiro    = "nessuno";   // ribaltamenti sul dato USA
 datetime ultimoSegnali = 0, ultimoEsiti = 0, ultimoVivo = 0;
 
 int OnInit()
@@ -97,6 +105,7 @@ void Mostra()
            "\nUscita " + IntegerToString(OraUscitaGMT) + ":00 GMT: " + statoUscita +
            (SecondaEntrata ? "\nSeconda entrata (02-" + IntegerToString(OraFineSecondaGMT) + " GMT): " + statoSeconda : "") +
            "\nIngressi dopo l'01:00: " + statoOre +
+           (RibaltaSulDato ? "\nRibaltamento sul dato USA: " + statoGiro : "") +
            "\nTrade aperti: " + IntegerToString(ContaAperti()) +
            (IsTradeAllowed() ? "" : "\nATTENZIONE: AutoTrading spento"));
   }
@@ -195,6 +204,20 @@ void Entra(datetime g, int h)
      { stato = "segnali non ancora di oggi (" + data + ")"; Print("LioEA: ", stato); if(h == OraEntrataGMT) statoEntrata = stato; else statoOre = stato; return; }
    int oggi = GiornoNum(g), aperti = 0, previsti = 0;
    bool tuttiOk = true;
+   // S99 (1.32): righe DATO;CROSS;HHMM;RIBALTA -> l'ora del ribaltamento di oggi per quel cross
+   for(i = 0; i < n; i++)
+     {
+      string d[];
+      if(StringSplit(righe[i], ';', d) < 4 || d[0] != "DATO" || d[3] != "RIBALTA" || StringLen(d[2]) != 4) continue;
+      int md = (int)StringToInteger(StringSubstr(d[2], 0, 2)) * 60 + (int)StringToInteger(StringSubstr(d[2], 2, 2));
+      string sd = d[1] + Suffisso;
+      if((int)GlobalVariableGet(GV2(sd, "gd")) != oggi)
+        {
+         GlobalVariableSet(GV2(sd, "md"), md);
+         GlobalVariableSet(GV2(sd, "gd"), oggi);
+         Print("LioEA: dato USA, ", sd, " si ribalta alle ", StringSubstr(d[2], 0, 2), ":", StringSubstr(d[2], 2, 2), " GMT");
+        }
+     }
    for(i = 0; i < n; i++)
      {
       string c[];
@@ -204,6 +227,9 @@ void Entra(datetime g, int h)
       previsti++;
       string sym = c[0] + Suffisso;
       bool fatto = GiaFatto(sym, oggi);
+      // S99: il trade entrerebbe dopo l'ora del ribaltamento sul dato: oggi non si apre
+      if(!fatto && RibaltaSulDato && (int)GlobalVariableGet(GV2(sym, "gd")) == oggi && h * 60 >= (int)GlobalVariableGet(GV2(sym, "md")))
+        { Print("LioEA: ", sym, " non aperto, la sua ora viene dopo il ribaltamento sul dato"); aperti++; continue; }
       if(!fatto)
         {
          double lotti = (c[2] == "forte") ? LottoForte : LottoAltri;
@@ -286,6 +312,83 @@ void Seconda(datetime g, int oggi)
          GlobalVariableSet(GV2(sym, "f2"), oggi);
          statoSeconda = "ultima " + sym + " " + verso + " alle " + OraTxt(g) + " GMT";
          Print("LioEA: seconda entrata ", sym, " ", verso, " (livello ", DoubleToString(liv, (int)MarketInfo(sym, MODE_DIGITS)), ")");
+        }
+     }
+  }
+
+// S99 (1.32, Edu 05/12/2026: "si esce un'ora prima se si prevede un pivot... si rientra subito andando al contrario"; stesso lotto).
+// All'ora scritta nella riga DATO chiude i trade di Lio di quel cross aperti oggi e apre il contrario con la somma dei lotti.
+void Giro(datetime g, int oggi)
+  {
+   if(!RibaltaSulDato || !IsTradeAllowed()) return;
+   int minuti = TimeHour(g) * 60 + TimeMinute(g), sc = ScartoServer(), i, k, n = 0;
+   string sim[];
+   for(i = OrdersTotal() - 1; i >= 0; i--)
+     {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || !E_Lio()) continue;
+      if(GiornoNum(OrderOpenTime() - sc) != oggi) continue;
+      string s0 = OrderSymbol();
+      bool gia = false;
+      for(k = 0; k < n; k++) if(sim[k] == s0) gia = true;
+      if(gia) continue;
+      ArrayResize(sim, n + 1);
+      sim[n] = s0;
+      n++;
+     }
+   for(k = 0; k < n; k++)
+     {
+      string sym = sim[k];
+      if((int)GlobalVariableGet(GV2(sym, "gd")) != oggi) continue;      // oggi nessun ribaltamento per questo cross
+      if((int)GlobalVariableGet(GV2(sym, "fd")) == oggi) continue;      // gia' fatto
+      int md = (int)GlobalVariableGet(GV2(sym, "md"));
+      if(minuti < md || minuti >= md + MinutiFinestraGiro) continue;
+      double lotti = 0;
+      int verso = 0;
+      bool chiusi = true;
+      for(i = OrdersTotal() - 1; i >= 0; i--)
+        {
+         if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || !E_Lio() || OrderSymbol() != sym) continue;
+         if(GiornoNum(OrderOpenTime() - sc) != oggi) continue;
+         double l = OrderLots();
+         int tp = OrderType();
+         RefreshRates();
+         double prezzo = (tp == OP_BUY) ? MarketInfo(sym, MODE_BID) : MarketInfo(sym, MODE_ASK);
+         ResetLastError();
+         if(!OrderClose(OrderTicket(), l, NormalizeDouble(prezzo, (int)MarketInfo(sym, MODE_DIGITS)), Slippage, clrNONE))
+           { Print("LioEA: giro, chiusura ", sym, " non passata, errore ", GetLastError()); chiusi = false; continue; }
+         lotti += l;
+         verso = (tp == OP_BUY) ? 1 : -1;
+        }
+      // i lotti gia' chiusi restano scritti, cosi' al tentativo dopo il contrario si apre col lotto intero
+      double prima = ((int)GlobalVariableGet(GV2(sym, "gl")) == oggi) ? GlobalVariableGet(GV2(sym, "ld")) : 0;
+      lotti += prima;
+      if(verso != 0) GlobalVariableSet(GV2(sym, "vd"), verso);
+      GlobalVariableSet(GV2(sym, "ld"), lotti);
+      GlobalVariableSet(GV2(sym, "gl"), oggi);
+      if(!chiusi) continue;                                             // si riprova al prossimo giro del timer
+     }
+   // apre i contrari dei cross gia' chiusi (anche se la chiusura e' riuscita a un tentativo precedente)
+   for(i = GlobalVariablesTotal() - 1; i >= 0; i--)
+     {
+      string nome = GlobalVariableName(i);
+      if(StringFind(nome, GV_P + "gl_") != 0 || (int)GlobalVariableGet(nome) != oggi) continue;
+      string sy = StringSubstr(nome, StringLen(GV_P + "gl_"));
+      if((int)GlobalVariableGet(GV2(sy, "fd")) == oggi) continue;
+      int m2 = (int)GlobalVariableGet(GV2(sy, "md"));
+      if(minuti < m2 || minuti >= m2 + MinutiFinestraGiro) continue;
+      bool ancora = false;
+      for(k = OrdersTotal() - 1; k >= 0; k--)
+         if(OrderSelect(k, SELECT_BY_POS, MODE_TRADES) && E_Lio() && OrderSymbol() == sy && StringFind(OrderComment(), "Giro") != 0) ancora = true;
+      if(ancora) continue;                                              // c'e' ancora un trade di Lio da chiudere
+      double lt = GlobalVariableGet(GV2(sy, "ld"));
+      double vd = GlobalVariableGet(GV2(sy, "vd"));
+      if(lt <= 0 || vd == 0) continue;
+      string contrario = (vd > 0) ? "SHORT" : "LONG";
+      if(Apri(sy, contrario, lt, "Giro"))
+        {
+         GlobalVariableSet(GV2(sy, "fd"), oggi);
+         statoGiro = "ultimo " + sy + " " + contrario + " alle " + OraTxt(g) + " GMT";
+         Print("LioEA: ribaltato sul dato USA ", sy, " ora ", contrario, " ", DoubleToString(lt, 2));
         }
      }
   }
@@ -383,6 +486,8 @@ void OnTimer()
       statoEntrata = "finestra chiusa: oggi non si entra (" + statoEntrata + ")";
    if(minuti < OraEntrataGMT * 60) statoSeconda = "nessuna";
    if(minuti < OraUscitaGMT * 60) Seconda(g, oggi);      // S79: seconda entrata sul ritracciamento
+   if(minuti < OraUscitaGMT * 60) Giro(g, oggi);         // S99: ribaltamento sul dato USA
+   if(minuti < 60) statoGiro = "nessuno";
    if(minuti < 60) statoOre = "nessuna";
    Mostra();
   }

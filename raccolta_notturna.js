@@ -153,7 +153,20 @@ async function main() {
     // con sole ore contrarie e ZF scoperto non si apre (va in "saltati"). Campo ora_gmt nel trade; l'EA 1.31 entra a quell'ora.
     let saltatiIng = [], tradesEA = trades;
     if (!weekend && QR && QR.ingressi) { try { const ig = QR.ingressi(trades, qmGiorno); tradesEA = ig.trades; saltatiIng = ig.saltati; } catch (e) { console.log('ingressi non calcolati: ' + e.message); } }
+    // S99 (Edu 05/12/2026): giorni col dato USA. Calendario pubblico della settimana -> calendario_dati.json; in ogni trade col dollaro
+    // il campo "dato" (ora, uscita un'ora prima, previsione ribalta/resta). Il ribaltamento parte solo con RIBALTA_EA=1 (ora SPENTO:
+    // la previsione e' incompleta); intanto ribalta_live.json tiene le previsioni giorno per giorno, per contarle dal vivo.
+    let datoOggi = null;
+    if (!weekend) { try { const DU = require(path.join(DIR, 'dati_usa.js')), cal = process.argv[2] ? DU.leggi(DIR) : await DU.aggiorna(DIR);
+      datoOggi = DU.delGiorno(cal, feed.date);
+      if (datoOggi && QR && QR.pivotDato) { QR.pivotDato(tradesEA, qmGiorno, datoOggi);
+        const fl = path.join(DIR, 'ribalta_live.json'); let rl = {}; try { rl = JSON.parse(fs.readFileSync(fl, 'utf8')); } catch (e) {}
+        if (!rl[feed.date]) { rl[feed.date] = { dato: datoOggi, trades: tradesEA.filter(t => t.dato).map(t => ({ cross: t.cross, dir: t.dir, previsione: t.dato.previsione, motivo: t.dato.motivo })) };
+          fs.writeFileSync(fl, JSON.stringify(rl, null, 1)); } }
+      ['calendario_dati.json', 'ribalta_live.json'].forEach(f => { if (fs.existsSync(path.join(DIR, f))) { try { require('child_process').execSync('git add ' + f, { cwd: DIR, stdio: 'ignore' }); } catch (e) {} } });
+    } catch (e) { console.log('dato USA non calcolato: ' + e.message); } }
     const segnali = { data: feed.date, generato: new Date().toISOString(), entrata_gmt: '01:00', uscita_gmt: '21:00',
+      dato_usa: datoOggi, ribalta_attivo: process.env.RIBALTA_EA === '1',
       trades: weekend ? [] : tradesEA, saltati: ((weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno)).concat(saltatiIng),
       // S80 (28/11/2026): il qimen dove Lio e' fermo, per l'app e per contare in avanti. Da S81 gli stessi stanno anche in "trades".
       qimen_lio_fermo: qmFermi, qimen_all_ea: true,

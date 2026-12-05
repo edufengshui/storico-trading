@@ -404,6 +404,13 @@ async function leggiSegnali(env) {
     if (/^[A-Z]{6}$/.test(o.cross) && (o.dir === 'LONG' || o.dir === 'SHORT') && o.ora_gmt >= 1 && o.ora_gmt <= 19)
       righe.push('ORA;' + o.cross + ';' + o.dir + ';' + (o.ora_gmt < 10 ? '0' : '') + o.ora_gmt);
   });
+  // S99 (05/12/2026, Edu: uscire un'ora prima del dato USA e rientrare al contrario SE si prevede un pivot). Righe DATO;CROSS;HHMM;RIBALTA
+  // dopo i trade, solo se il ribaltamento e' acceso nella raccolta (ribalta_attivo). L'EA 1.32 a quell'ora GMT chiude il trade del
+  // cross e apre il contrario con lo stesso lotto, fino alle 21. Gli EA vecchi saltano la riga (il secondo campo non e' LONG/SHORT).
+  if (s.ribalta_attivo === true) (s.trades || []).forEach(function (t) {
+    if (/^[A-Z]{6}$/.test(t.cross) && t.dato && t.dato.previsione === 'ribalta' && /^\d\d:\d\d$/.test(t.dato.esci_gmt || ''))
+      righe.push('DATO;' + t.cross + ';' + t.dato.esci_gmt.replace(':', '') + ';RIBALTA');
+  });
   righe.push('FINE');
   return righe.join('\n') + '\n';
 }

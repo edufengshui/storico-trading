@@ -204,7 +204,19 @@ function ingressi(trades, qm) { const per = {}, saltati = [];
     t.ingresso = 'ora segnata contro il trade (' + oc + ') ma ZF ' + (z ? z.stato : 'non letto') + (z && z.stato === 'misto' ? ' (seme ' + (z.seme ? 'con' : 'non con') + ' lo ZF, palazzo ' + (z.timely ? 'timely' : 'untimely') + ': caso non detto, da leggere)' : '') + ': 01 GMT';
     if (z && z.stato === 'misto') t.misto = true; return true; });
   return { trades: tenuti, saltati }; }
-module.exports = { ingressi, decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi, segnaliOre };
+// S99 (Edu 04-05/12/2026: "uscire dal trade almeno 1 ora prima dei dati e rientrare subito SE si prevede una forte inversione, altrimenti
+// rimane nel trade"; "se prevediamo un pivot si rientra subito andando al contrario", stesso lotto). Nei giorni col dato USA scrive in
+// ogni trade dei cross col dollaro t.dato = { ora del dato, ora d'uscita, previsione 'ribalta' | 'resta', motivo }.
+// PREVISIONE ATTUALE, MIA E INCOMPLETA (S98: sui trade di Lio ribalta giusto solo 36-39%): l'ora cinese del dato e' segnata dal software
+// col verso CONTRARIO al trade -> ribalta. Per questo segnali.ribalta_attivo resta false finche' Edu non l'accende.
+function pivotDato(trades, qm, ev) { if (!ev) return trades; const per = {};
+  ((qm && qm.trades) || []).concat((qm && qm.fermi) || []).forEach(r => { if (!per[r.cross]) per[r.cross] = r; });
+  trades.forEach(t => { if (t.cross.indexOf('USD') < 0) return;
+    const o = ((per[t.cross] || {}).ore || []).find(x => x.ora_gmt === ev.ora_cinese_gmt), contro = !!(o && o.dir !== t.dir);
+    t.dato = { ora_gmt: ev.ora_gmt, titolo: ev.titolo, esci_gmt: ev.esci_gmt, previsione: contro ? 'ribalta' : 'resta',
+      motivo: o ? 'ora del dato ' + o.pilastro + ' segnata ' + o.dir + ' (' + (o.forme || []).join(', ') + ')' : 'ora del dato non segnata' }; });
+  return trades; }
+module.exports = { pivotDato, ingressi, decideQimen, contatorePip, filaTrend, aggiorna, segnaliTrades, segnaliSaltati, segnaliFermi, segnaliOre };
 if (require.main === module) {   // prova a mano: node qmdj_registro.js AAAA-MM-GG
   global.window = global; const lj = require('lunar-javascript'); global.Solar = lj.Solar; global.Lunar = lj.Lunar;
   const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registro_live.json'), 'utf8')), qm = aggiorna(reg, process.argv[2], __dirname);
