@@ -1,0 +1,54 @@
+{
+ "2026-12-07": [
+  {
+   "ora_gmt": "13:30",
+   "valuta": "EUR",
+   "titolo": "ECB President-Designate Hernandez de Cos Speaks"
+  }
+ ],
+ "2026-12-09": [
+  {
+   "ora_gmt": "19:00",
+   "valuta": "USD",
+   "titolo": "Federal Funds Rate"
+  },
+  {
+   "ora_gmt": "19:00",
+   "valuta": "USD",
+   "titolo": "FOMC Economic Projections"
+  },
+  {
+   "ora_gmt": "19:00",
+   "valuta": "USD",
+   "titolo": "FOMC Statement"
+  },
+  {
+   "ora_gmt": "19:30",
+   "valuta": "USD",
+   "titolo": "FOMC Press Conference"
+  }
+ ],
+ "2026-12-10": [
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "Core CPI m/m"
+  },
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "Core CPI y/y"
+  },
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "CPI m/m"
+  },
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "CPI y/y"
+  }
+ ],
+ "_letto": "2026-12-06T08:12:13.092Z"
+}

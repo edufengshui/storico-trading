@@ -1,8 +1,14 @@
 {
  "data": "2026-12-04",
- "generato": "2026-12-05T08:27:29.690Z",
+ "generato": "2026-12-06T08:12:13.097Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
+ "dato_usa": null,
+ "dati_giorno": {
+  "USD": null,
+  "EUR": null
+ },
+ "ribalta_attivo": false,
  "trades": [
   {
    "cross": "EURUSD",
