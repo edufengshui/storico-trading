@@ -14,7 +14,8 @@ const _O = JSON.parse(fs.readFileSync(path.join(DIR, process.env.ORARIO || 'orar
 const pip = c => /JPY$/.test(c) ? 100 : 10000, festivo = d => [0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay());
 const perGiorno = {}; for (const c in O) { perGiorno[c] = {}; O[c].forEach(b => { const d = b.t.slice(0, 10); (perGiorno[c][d] = perGiorno[c][d] || []).push(b); }); }
 // l'app come nel browser
-const store = {}; if (process.env.SCALA) store.SCALA = process.env.SCALA; if (process.env.SENZA_SEMP) store.SENZA_SEMP = '1';  // SCALA=PIRAMIDE_LY per la piramide S58 const el = () => ({ style: {}, innerHTML: '', textContent: '', value: '', dataset: {}, querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, scrollIntoView() {} });
+const store = {}; if (process.env.SCALA) store.SCALA = process.env.SCALA; if (process.env.SENZA_SEMP) store.SENZA_SEMP = '1';  // SCALA=PIRAMIDE_LY per la piramide S58
+const el = () => ({ style: {}, getAttribute: () => null, setAttribute() {}, appendChild() {}, classList: { add() {}, remove() {}, toggle() {} }, innerHTML: '', textContent: '', value: '', dataset: {}, querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, scrollIntoView() {} });
 const sb = { console, Math, Date, JSON, Object, Array, String, Number, Boolean, RegExp, Error, parseInt, parseFloat, isNaN, isFinite, Promise, setTimeout,
   localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
   navigator: {}, addEventListener() {}, fetch: async () => { throw new Error('offline'); },

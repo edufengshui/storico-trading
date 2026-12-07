@@ -5,7 +5,7 @@
  */
 'use strict';
 
-var CACHE = 'trading-app-v72';
+var CACHE = 'trading-app-v76';
 
 // Core files precached at install so the app opens offline. Relative paths only.
 var CORE = [
@@ -13,6 +13,9 @@ var CORE = [
   './index.html',
   './styles.css',
   './app.js',
+  './qimen_en.js',
+  './grafico.js',
+  './i18n.js',
   './lunar.js',
   './solar-time.js',
   './jieqi-gmt.js',
@@ -26,6 +29,7 @@ var CORE = [
   './lettura_trend.js',
   './inventario_carta.js',
   './livello_d.js',
+  './leggo_io.js',
   './livello_ly.js',
   './livello_pb.js',
   './livello_dlr.js',
