@@ -1,0 +1,28 @@
+name: Posizioni dei trader (prova di lettura)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/posizioni.yml'
+permissions:
+  contents: write
+jobs:
+  posizioni:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Legge Myfxbook
+        env:
+          MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
+          MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
+        run: node -e "require('./posizioni_trader.js').aggiorna('.', new Date().toISOString().slice(0,10)).then(r=>console.log(r?'letti '+(Object.keys(r).length-1)+' cross':'niente'))"
+      - name: Salva
+        run: |
+          git config user.name "raccolta-notturna"
+          git config user.email "raccolta-notturna@users.noreply.github.com"
+          git add posizioni_live.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Posizioni dei trader $(date -u +%F) (prova)"
+          git push
