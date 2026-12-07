@@ -181,6 +181,9 @@ async function main() {
         return { cross: t.cross, dir: t.dir, lio: t.lio, trend: l.trend || null, segue: l.trend ? l.trend === t.dir : null }; }) };
     fs.writeFileSync(path.join(DIR, 'segnali.json'), JSON.stringify(segnali, null, 1));
     require('child_process').execSync('git add segnali.json', { cwd: DIR, stdio: 'ignore' });
+    // S100 (Edu 07/12/2026): grafici.json per la sezione "Grafico" dell'app (candele, EMA, canale del tratto, commenti del giorno).
+    if (!weekend && QR) { try { require(path.join(DIR, 'grafici.js')).costruisci(DIR, feed.date, reg, qmGiorno, segnali, QR);
+      require('child_process').execSync('git add grafici.json', { cwd: DIR, stdio: 'ignore' }); } catch (e) { console.log('grafici.json non scritto: ' + e.message); } }
   } catch (e) { console.log('segnali.json non scritto: ' + e.message); }
 
   // storico permanente: ogni trade una volta sola (giorno + cross), l'esito si aggiorna

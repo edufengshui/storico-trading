@@ -62,7 +62,7 @@ function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
     if (toccoS >= 0 && toccoS >= toccoT && c[n - 1] > c[n - 2] && c[n - 1] > sup(n - 1) - CAN_AREA * u) stato = 'supporto';
     else if (pos >= CAN_ALTO || (toccoT >= 0 && toccoT < n - 1 && c[n - 1] < c[toccoT])) stato = 'tetto';   // vicino al tetto, o toccato e da allora chiude piu' in basso
     const f = x => (dir > 0 ? x : -x).toFixed(cifre), nL = dir > 0 ? 'supporto del trend' : 'resistenza del trend', nB = dir > 0 ? 'tetto del canale' : 'fondo del canale';
-    return { stato, pos: Math.round(pos * 100) / 100, linea: +f(sup(n)), bordo: +f(tet(n)),
+    return { stato, pos: Math.round(pos * 100) / 100, linea: +f(sup(n)), bordo: +f(tet(n)), da: S.a, linea0: +f(sup(S.a)), bordo0: +f(tet(S.a)), n: n,
       testo: nL + ' ' + f(sup(n)) + ', ' + nB + ' ' + f(tet(n)) + ', prezzo al ' + Math.round(pos * 100) + '% del canale: ' +
         (stato === 'tetto' ? (dir > 0 ? 'vicino al tetto o appena respinto verso il basso' : 'vicino al fondo o appena respinto verso l\'alto') + ', i pip macinati hanno meno forza'
           : stato === 'supporto' ? (dir > 0 ? 'ha toccato il supporto del trend e ricomincia a salire' : 'ha toccato la resistenza del trend e ricomincia a scendere') + ', i pip macinati ingranano la marcia' : 'a meta\' strada') };
@@ -72,7 +72,7 @@ function contatorePip(DIR, cross, data, tr) {
     if (_orario === undefined) { try { _orario = JSON.parse(fs.readFileSync(path.join(DIR, 'orario_live.json'), 'utf8')); } catch (e) { _orario = null; } }
     const B = _orario && (_orario[cross] || (_orario.crosses && _orario.crosses[cross])); if (!B) return null;
     const fest = d => [0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()), by = {}, med = a => { const x = a.slice().sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
-    for (const b of B) { const d = b.t.slice(0, 10), h = b.t.slice(11, 13), g = by[d] = by[d] || { hi: -1e9, lo: 1e9 }; g.hi = Math.max(g.hi, b.o, b.c); g.lo = Math.min(g.lo, b.o, b.c); if (h === '00') g.o = b.o; else if (h === '21') g.c = b.c; }
+    for (const b of B) { const d = b.t.slice(0, 10), h = b.t.slice(11, 13), g = by[d] = by[d] || { hi: -1e9, lo: 1e9, hv: -1e9, lv: 1e9 }; g.hi = Math.max(g.hi, b.o, b.c); g.lo = Math.min(g.lo, b.o, b.c); g.hv = Math.max(g.hv, b.h != null ? b.h : Math.max(b.o, b.c)); g.lv = Math.min(g.lv, b.l != null ? b.l : Math.min(b.o, b.c)); if (h === '00') g.o = b.o; else if (h === '21') g.c = b.c; }
     const gg = Object.keys(by).sort().filter(d => d < data && !fest(d) && by[d].o != null && by[d].c != null); if (gg.length < 45) return null;
     const C = gg.map(d => by[d].c), Rg = gg.map(d => by[d].hi - by[d].lo), pip = /JPY$/.test(cross) ? 100 : 10000, P0 = 10;
     let dir = 0, ext = P0, nato = P0, u = 0;
@@ -83,7 +83,8 @@ function contatorePip(DIR, cross, data, tr) {
     if (!dir || !u) return { su: 0, giu: 0, dal: null, forza: 0, sale: 0, verso: null, testo: '+0/-0 (nessun tratto)' };
     let up = 0, dn = 0; for (let k = nato + 1; k < gg.length; k++) { const m = C[k] - C[k - 1]; if (m > 0) up += m; else dn -= m; }
     const sale = (up - dn) / u, net = tr === 'LONG' ? sale : -sale;
-    const can = canaleTratto(gg.map(d => by[d].hi), gg.map(d => by[d].lo), C, nato, dir, u, /JPY$/.test(cross) ? 3 : 5);
+    const can = canaleTratto(gg.map(d => by[d].hv), gg.map(d => by[d].lv), C, nato, dir, u, /JPY$/.test(cross) ? 3 : 5);
+    if (can) { can.dal = gg[can.da]; can.giorni = can.n - can.da; delete can.da; delete can.n; }
     return { canale: can, su: Math.round(up * pip), giu: Math.round(dn * pip), dal: gg[nato], fino: gg[gg.length - 1], verso: dir > 0 ? 'LONG' : 'SHORT', forza: Math.round(net * 10) / 10, sale: Math.round(sale * 10) / 10,
       testo: '+' + Math.round(up * pip) + '/-' + Math.round(dn * pip) + ' dal ' + gg[nato] + ' (tratto ' + (dir > 0 ? 'LONG' : 'SHORT') + ')' };
   } catch (e) { return null; }
