@@ -30,6 +30,39 @@ function filaTrend(DIR, cross, data, tr) {
 // forza = (pip nel verso del trend EMA - pip contro) / escursione giornaliera mediana (40 giorni). sale = lo stesso saldo col segno del
 // prezzo (positivo = il cross sale), per la forza delle valute. Tutto sui giorni PRIMA di data. Il contatore di S83 (periodo calmo) e' in git.
 const PIP_GIRO = 4;
+// S100 (07/12/2026): IL CANALE DEL TRATTO. Edu, col grafico giornaliero di USDJPY e le due linee disegnate (supporto sotto, tetto sopra):
+// "quando il prezzo si avvicina al tetto o e' appena rimbalzato verso il basso, i 'macinati' di un trend long hanno meno forza di quando
+// invece si ha una situazione contraria in cui il prezzo va a sbattere contro il supporto del trend in basso e ricomincia a salire. Qui i
+// macinati ingranando la marcia ed esprimono piu' potenza"; "e' un'area di rimbalzo e vale anche per la linea di resistenza in alto".
+// COME LO CALCOLA IL SOFTWARE (geometria e numeri di Claude, detti a Edu): dalla nascita del tratto a ieri, la linea di SUPPORTO e' l'ultimo
+// lato lungo (almeno CAN_LATO 8 giorni, finito almeno CAN_FERMO 3 giorni fa) del guscio che sta sotto tutti i minimi; il TETTO e' la
+// parallela al supporto per il massimo piu' lontano da li' in poi (per un tratto SHORT tutto rovesciato: la linea del trend sta sopra,
+// il fondo del canale sotto). pos = dove sta l'ultima chiusura fra linea del trend (0) e bordo
+// opposto (1). Stato: 'tetto' = pos >= CAN_ALTO (0,75), oppure negli ultimi CAN_GIORNI (5) il prezzo ha toccato l'area del bordo (entro
+// CAN_AREA 0,25 giornate) e da li' ha chiuso contro il tratto; 'supporto' = negli ultimi 5 giorni ha toccato l'area della linea del trend
+// e l'ultima chiusura e' nel verso del tratto. Altrimenti 'mezzo'.
+const CAN_LATO = 8, CAN_FERMO = 3, CAN_ALTO = 0.75, CAN_AREA = 0.25, CAN_GIORNI = 5;
+function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
+  try { const n = C.length; if (!dir || n - nato < CAN_LATO + CAN_FERMO + 2) return null;
+    const lo = dir > 0 ? LO : HI.map(x => -x), hi = dir > 0 ? HI : LO.map(x => -x), c = dir > 0 ? C : C.map(x => -x);   // tratto SHORT: tutto rovesciato
+    const lato = (v, sotto) => { const h = [];   // guscio sotto i minimi (sotto) o sopra i massimi
+        for (let j = nato; j < n; j++) { while (h.length >= 2) { const p = h[h.length - 2], q = h[h.length - 1], x = (v[q] - v[p]) * (j - p) - (v[j] - v[p]) * (q - p); if (sotto ? x >= 0 : x <= 0) h.pop(); else break; } h.push(j); }
+        for (let k = h.length - 1; k >= 1; k--) if (h[k] - h[k - 1] >= CAN_LATO && h[k] <= n - 1 - CAN_FERMO) return { a: h[k - 1], b: h[k], m: (v[h[k]] - v[h[k - 1]]) / (h[k] - h[k - 1]) };
+        return null; };
+    const S = lato(lo, true); if (!S || S.m <= 0) return null; const sup = j => lo[S.a] + S.m * (j - S.a);
+    let w = 0; for (let j = S.a; j < n; j++) w = Math.max(w, hi[j] - sup(j)); const tet = j => sup(j) + w;   // canale classico: parallela per il massimo piu' lontano
+    if (tet(n) - sup(n) < u) return null;   // canale piu' stretto di una giornata: non e' un canale
+    const pos = (c[n - 1] - sup(n - 1)) / (tet(n - 1) - sup(n - 1));
+    let toccoT = -1, toccoS = -1; for (let j = Math.max(S.b + 1, n - CAN_GIORNI); j < n; j++) { if (hi[j] >= tet(j) - CAN_AREA * u) toccoT = j; if (lo[j] <= sup(j) + CAN_AREA * u) toccoS = j; }
+    let stato = 'mezzo';
+    if (toccoS >= 0 && toccoS >= toccoT && c[n - 1] > c[n - 2] && c[n - 1] > sup(n - 1) - CAN_AREA * u) stato = 'supporto';
+    else if (pos >= CAN_ALTO || (toccoT >= 0 && c[n - 1] < hi[toccoT] - CAN_AREA * u && c[n - 1] < c[toccoT > 0 ? toccoT - 1 : 0])) stato = 'tetto';
+    const f = x => (dir > 0 ? x : -x).toFixed(cifre), nL = dir > 0 ? 'supporto del trend' : 'resistenza del trend', nB = dir > 0 ? 'tetto del canale' : 'fondo del canale';
+    return { stato, pos: Math.round(pos * 100) / 100, linea: +f(sup(n)), bordo: +f(tet(n)),
+      testo: nL + ' ' + f(sup(n)) + ', ' + nB + ' ' + f(tet(n)) + ', prezzo al ' + Math.round(pos * 100) + '% del canale: ' +
+        (stato === 'tetto' ? (dir > 0 ? 'vicino al tetto o appena respinto verso il basso' : 'vicino al fondo o appena respinto verso l\'alto') + ', i pip macinati hanno meno forza'
+          : stato === 'supporto' ? (dir > 0 ? 'ha toccato il supporto del trend e ricomincia a salire' : 'ha toccato la resistenza del trend e ricomincia a scendere') + ', i pip macinati ingranano la marcia' : 'a meta\' strada') };
+  } catch (e) { return null; } }
 function contatorePip(DIR, cross, data, tr) {
   try {
     if (_orario === undefined) { try { _orario = JSON.parse(fs.readFileSync(path.join(DIR, 'orario_live.json'), 'utf8')); } catch (e) { _orario = null; } }
@@ -46,7 +79,8 @@ function contatorePip(DIR, cross, data, tr) {
     if (!dir || !u) return { su: 0, giu: 0, dal: null, forza: 0, sale: 0, verso: null, testo: '+0/-0 (nessun tratto)' };
     let up = 0, dn = 0; for (let k = nato + 1; k < gg.length; k++) { const m = C[k] - C[k - 1]; if (m > 0) up += m; else dn -= m; }
     const sale = (up - dn) / u, net = tr === 'LONG' ? sale : -sale;
-    return { su: Math.round(up * pip), giu: Math.round(dn * pip), dal: gg[nato], fino: gg[gg.length - 1], verso: dir > 0 ? 'LONG' : 'SHORT', forza: Math.round(net * 10) / 10, sale: Math.round(sale * 10) / 10,
+    const can = canaleTratto(gg.map(d => by[d].hi), gg.map(d => by[d].lo), C, nato, dir, u, /JPY$/.test(cross) ? 3 : 5);
+    return { canale: can, su: Math.round(up * pip), giu: Math.round(dn * pip), dal: gg[nato], fino: gg[gg.length - 1], verso: dir > 0 ? 'LONG' : 'SHORT', forza: Math.round(net * 10) / 10, sale: Math.round(sale * 10) / 10,
       testo: '+' + Math.round(up * pip) + '/-' + Math.round(dn * pip) + ' dal ' + gg[nato] + ' (tratto ' + (dir > 0 ? 'LONG' : 'SHORT') + ')' };
   } catch (e) { return null; }
 }
@@ -106,7 +140,7 @@ function aggiorna(reg, data, DIR, feed) {
     const tr = /LONG/i.test(t.trend) ? 'LONG' : /SHORT/i.test(t.trend) ? 'SHORT' : null; if (!tr) continue;
     const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), BR[((t.seed - 1) % 12 + 12) % 12]); if (!ch) continue;
     const fila = filaTrend(DIR, t.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
-    const cpip = contatorePip(DIR, t.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, t.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
+    const cpip = contatorePip(DIR, t.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; ch.pipCanale = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.stato : null; ch.pipCanaleTesto = cpip && cpip.canale ? cpip.canale.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, t.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
     const u = Q.unito(ch, tr) || {};
     // S78 (Edu 25/11/2026): la BILANCIA scritta prima dell'entrata. Indicazioni del QMDJ (pesi a 1) + Lio (1 punto, 2 se forte).
     // Non decide niente: serve a contare in avanti.
@@ -130,7 +164,7 @@ function aggiorna(reg, data, DIR, feed) {
       const tr = r.direction === 'up' ? 'LONG' : r.direction === 'down' ? 'SHORT' : null; if (!tr) continue;
       const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), r.branch); if (!ch) continue;
       const fila = filaTrend(DIR, r.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
-      const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, r.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
+      const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; ch.pipCanale = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.stato : null; ch.pipCanaleTesto = cpip && cpip.canale ? cpip.canale.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, r.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
       const b = Q.bilancia ? Q.bilancia(ch, tr) : null; if (!b) continue;
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
         segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, sr: sr, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) , ore: oreDi(Q, ch, tr), zf: sostegno(Q, ch) });
