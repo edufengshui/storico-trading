@@ -35,28 +35,32 @@ const PIP_GIRO = 4;
 // invece si ha una situazione contraria in cui il prezzo va a sbattere contro il supporto del trend in basso e ricomincia a salire. Qui i
 // macinati ingranando la marcia ed esprimono piu' potenza"; "e' un'area di rimbalzo e vale anche per la linea di resistenza in alto".
 // COME LO CALCOLA IL SOFTWARE (geometria e numeri di Claude, detti a Edu): dalla nascita del tratto a ieri, la linea di SUPPORTO e' l'ultimo
-// lato lungo (almeno CAN_LATO 8 giorni, finito almeno CAN_FERMO 3 giorni fa) del guscio che sta sotto tutti i minimi; il TETTO e' la
-// parallela al supporto per il massimo piu' lontano da li' in poi (per un tratto SHORT tutto rovesciato: la linea del trend sta sopra,
+// lato lungo (almeno CAN_LATO 8 giorni, finito almeno CAN_FERMO 3 giorni fa) del guscio che sta sotto tutti i minimi; il TETTO e' l'ultimo
+// lato lungo del guscio sopra i massimi, da dove parte il supporto (senza: la parallela per il massimo piu' lontano; per un tratto SHORT tutto rovesciato: la linea del trend sta sopra,
 // il fondo del canale sotto). pos = dove sta l'ultima chiusura fra linea del trend (0) e bordo
 // opposto (1). Stato: 'tetto' = pos >= CAN_ALTO (0,75), oppure negli ultimi CAN_GIORNI (5) il prezzo ha toccato l'area del bordo (entro
-// CAN_AREA 0,25 giornate) e da li' ha chiuso contro il tratto; 'supporto' = negli ultimi 5 giorni ha toccato l'area della linea del trend
+// CAN_AREA 0,25 giornate) e l'ultima chiusura e' sotto quella del giorno del tocco; 'supporto' = negli ultimi 5 giorni ha toccato l'area della linea del trend
 // e l'ultima chiusura e' nel verso del tratto. Altrimenti 'mezzo'.
 const CAN_LATO = 8, CAN_FERMO = 3, CAN_ALTO = 0.75, CAN_AREA = 0.25, CAN_GIORNI = 5;
 function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
   try { const n = C.length; if (!dir || n - nato < CAN_LATO + CAN_FERMO + 2) return null;
     const lo = dir > 0 ? LO : HI.map(x => -x), hi = dir > 0 ? HI : LO.map(x => -x), c = dir > 0 ? C : C.map(x => -x);   // tratto SHORT: tutto rovesciato
-    const lato = (v, sotto) => { const h = [];   // guscio sotto i minimi (sotto) o sopra i massimi
-        for (let j = nato; j < n; j++) { while (h.length >= 2) { const p = h[h.length - 2], q = h[h.length - 1], x = (v[q] - v[p]) * (j - p) - (v[j] - v[p]) * (q - p); if (sotto ? x >= 0 : x <= 0) h.pop(); else break; } h.push(j); }
-        for (let k = h.length - 1; k >= 1; k--) if (h[k] - h[k - 1] >= CAN_LATO && h[k] <= n - 1 - CAN_FERMO) return { a: h[k - 1], b: h[k], m: (v[h[k]] - v[h[k - 1]]) / (h[k] - h[k - 1]) };
+    const lato = (v, sotto, da, fermo) => { const h = [];   // guscio sotto i minimi (sotto) o sopra i massimi
+        for (let j = da; j < n; j++) { while (h.length >= 2) { const p = h[h.length - 2], q = h[h.length - 1], x = (v[q] - v[p]) * (j - p) - (v[j] - v[p]) * (q - p); if (sotto ? x >= 0 : x <= 0) h.pop(); else break; } h.push(j); }
+        for (let k = h.length - 1; k >= 1; k--) if (h[k] - h[k - 1] >= CAN_LATO && h[k] <= n - 1 - fermo) return { a: h[k - 1], b: h[k], m: (v[h[k]] - v[h[k - 1]]) / (h[k] - h[k - 1]) };
         return null; };
-    const S = lato(lo, true); if (!S || S.m <= 0) return null; const sup = j => lo[S.a] + S.m * (j - S.a);
-    let w = 0; for (let j = S.a; j < n; j++) w = Math.max(w, hi[j] - sup(j)); const tet = j => sup(j) + w;   // canale classico: parallela per il massimo piu' lontano
+    const S = lato(lo, true, nato, CAN_FERMO); if (!S || S.m <= 0) return null; const sup = j => lo[S.a] + S.m * (j - S.a);
+    // Edu 07/12/2026 (USDJPY: "il prezzo e' appena sbattuto sul tetto e sta tornando indietro"): il tetto e' la linea PER I MASSIMI come la
+    // disegna lui, non la parallela (che su USDJPY stava a 162,4 e non vedeva il tocco del 02/12): ultimo lato lungo del guscio sopra i
+    // massimi, contati da dove parte la linea di supporto. Senza un lato lungo che sale: la parallela per il massimo piu' lontano.
+    const T = lato(hi, false, S.a, 0); let tet;
+    if (T && T.m > 0) tet = j => hi[T.a] + T.m * (j - T.a); else { let w = 0; for (let j = S.a; j < n; j++) w = Math.max(w, hi[j] - sup(j)); tet = j => sup(j) + w; }
     if (tet(n) - sup(n) < u) return null;   // canale piu' stretto di una giornata: non e' un canale
     const pos = (c[n - 1] - sup(n - 1)) / (tet(n - 1) - sup(n - 1));
     let toccoT = -1, toccoS = -1; for (let j = Math.max(S.b + 1, n - CAN_GIORNI); j < n; j++) { if (hi[j] >= tet(j) - CAN_AREA * u) toccoT = j; if (lo[j] <= sup(j) + CAN_AREA * u) toccoS = j; }
     let stato = 'mezzo';
     if (toccoS >= 0 && toccoS >= toccoT && c[n - 1] > c[n - 2] && c[n - 1] > sup(n - 1) - CAN_AREA * u) stato = 'supporto';
-    else if (pos >= CAN_ALTO || (toccoT >= 0 && c[n - 1] < hi[toccoT] - CAN_AREA * u && c[n - 1] < c[toccoT > 0 ? toccoT - 1 : 0])) stato = 'tetto';
+    else if (pos >= CAN_ALTO || (toccoT >= 0 && toccoT < n - 1 && c[n - 1] < c[toccoT])) stato = 'tetto';   // vicino al tetto, o toccato e da allora chiude piu' in basso
     const f = x => (dir > 0 ? x : -x).toFixed(cifre), nL = dir > 0 ? 'supporto del trend' : 'resistenza del trend', nB = dir > 0 ? 'tetto del canale' : 'fondo del canale';
     return { stato, pos: Math.round(pos * 100) / 100, linea: +f(sup(n)), bordo: +f(tet(n)),
       testo: nL + ' ' + f(sup(n)) + ', ' + nB + ' ' + f(tet(n)) + ', prezzo al ' + Math.round(pos * 100) + '% del canale: ' +
