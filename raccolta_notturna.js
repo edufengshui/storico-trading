@@ -183,6 +183,8 @@ async function main() {
     require('child_process').execSync('git add segnali.json', { cwd: DIR, stdio: 'ignore' });
     // S101 (Edu 07/12/2026): posizioni long e short dei piccoli trader (Myfxbook), solo registrate. Senza i segreti non fa niente.
     if (!weekend && !process.argv[2]) { try { if (await require(path.join(DIR, 'posizioni_trader.js')).aggiorna(DIR, feed.date)) require('child_process').execSync('git add posizioni_live.json', { cwd: DIR, stdio: 'ignore' }); } catch (e) { console.log('posizioni dei trader non lette: ' + e.message); } }
+    // S102 (Edu 07/12/2026): volume orario letto dall'EA su MT4 (volumi_ea/*.csv -> volumi_live.json), solo dati.
+    try { if (require(path.join(DIR, 'volumi.js')).aggiorna(DIR)) require('child_process').execSync('git add volumi_live.json', { cwd: DIR, stdio: 'ignore' }); } catch (e) { console.log('volumi non uniti: ' + e.message); }
     // S100 (Edu 07/12/2026): grafici.json per la sezione "Grafico" dell'app (candele, EMA, canale del tratto, commenti del giorno).
     if (!weekend && QR) { try { require(path.join(DIR, 'grafici.js')).costruisci(DIR, feed.date, reg, qmGiorno, segnali, QR);
       require('child_process').execSync('git add grafici.json', { cwd: DIR, stdio: 'ignore' }); } catch (e) { console.log('grafici.json non scritto: ' + e.message); } }

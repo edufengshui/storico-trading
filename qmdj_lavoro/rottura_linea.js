@@ -8,7 +8,7 @@
 const fs=require('fs'),QR=require(__dirname+'/../qmdj_registro.js'); const N=+(process.argv[2]||5);
 const M=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')), D=JSON.parse(fs.readFileSync('/tmp/dump.json')).filter(x=>x.trend);
 const CL={},RG={}; for(const c in M){ CL[c]={}; const g={}; for(const b of M[c]){ const d=b.t.slice(0,10),h=+b.t.slice(11,13); if(h>21) continue; const r=g[d]||(g[d]=[1e9,-1e9]); r[0]=Math.min(r[0],b.o,b.c); r[1]=Math.max(r[1],b.o,b.c); if(h===21) CL[c][d]=b.c; } RG[c]=g; }
-const days=Object.keys(CL.EURUSD).sort();
+const days=Object.keys(CL.EURUSD).filter(d=>![0,6].includes(new Date(d+'T12:00:00Z').getUTCDay())).sort();
 const USD={EUR:['EURUSD',1],GBP:['GBPUSD',1],JPY:['USDJPY',-1],CHF:['USDCHF',-1],AUD:['AUDUSD',1],CAD:['USDCAD',-1],NZD:['NZDUSD',1]};
 function classifica(i){ const a=days[i-1], b=days[i-1-N]; if(!a||!b) return null; const r={USD:0};
   for(const v in USD){ const [c,s]=USD[v], x=CL[c][a], y=CL[c][b]; if(!x||!y) return null; r[v]=s*Math.log(x/y); }

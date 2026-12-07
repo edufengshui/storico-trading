@@ -32,6 +32,7 @@
  *         POST /esiti?k=EA_KEY&date=AAAA-MM-GG → l'EA manda i risultati veri (CSV); finiscono nel repo in
  *                                             esiti_ea/AAAA-MM-GG.csv
  *         GET  /sveglia?k=EA_KEY            → sveglia la raccolta a mano (prova)
+ *   S102 (07/12/2026): POST /volumi?k=EA_KEY&nome=... → volume orario dell'EA, nel repo in volumi_ea/<nome>.csv
  *   S77 (24/11/2026): GET /vivo?k=EA_KEY&aperti=N → segno di vita dell'EA (ogni 30 minuti);
  *         GET /stato-ea → da quanto tace (pubblico); GET /prova-avviso?k=EA_KEY → avviso di prova.
  *         GET /telegram-collega?k=EA_KEY → registra la chat Telegram di Edu (dopo che ha scritto al bot).
@@ -414,14 +415,14 @@ async function leggiSegnali(env) {
   righe.push('FINE');
   return righe.join('\n') + '\n';
 }
-async function salvaEsiti(env, data, corpo) {
-  var percorso = '/contents/esiti_ea/' + data + '.csv';
+async function salvaEsiti(env, data, corpo, cartella) {
+  var percorso = '/contents/' + (cartella || 'esiti_ea') + '/' + data + '.csv';
   var sha = null;
   var g = await ghFetch(env, percorso + '?ref=main');
   if (g.ok) { try { sha = (await g.json()).sha; } catch (e) {} }
   var bytes = new TextEncoder().encode(corpo), bin = '';
   for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  var dati = { message: 'Esiti EA ' + data, content: btoa(bin), branch: 'main' };
+  var dati = { message: (cartella === 'volumi_ea' ? 'Volumi EA ' : 'Esiti EA ') + data, content: btoa(bin), branch: 'main' };
   if (sha) dati.sha = sha;
   var r = await ghFetch(env, percorso, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) });
   return r.status;
@@ -531,6 +532,22 @@ export default {
         if (!corpoE || corpoE.length > 20000) return testo('ERRORE corpo\n', 400);
         var st = await salvaEsiti(env, dataE, corpoE);
         return testo((st === 200 || st === 201) ? 'OK\n' : 'ERRORE github ' + st + '\n', (st === 200 || st === 201) ? 200 : 502);
+      } catch (e) { return testo('ERRORE ' + String((e && e.message) || e) + '\n', 500); }
+    }
+
+    // S102 (07/12/2026): POST /volumi?k=EA_KEY&nome=AAAA-MM-GG oppure storico_CROSS_AAAA -> il volume orario letto dall'EA su MT4
+    // finisce nel repo in volumi_ea/<nome>.csv (solo dati, non decide niente).
+    if (url.pathname === '/volumi') {
+      if (!env.EA_KEY || url.searchParams.get('k') !== env.EA_KEY) return testo('ERRORE chiave\n', 403);
+      if (!env.GH_TOKEN) return testo('ERRORE manca GH_TOKEN\n', 500);
+      if (request.method !== 'POST') return testo('ERRORE serve POST\n', 405);
+      try {
+        var nomeV = url.searchParams.get('nome') || '';
+        if (!/^(\d{4}-\d{2}-\d{2}|storico_[A-Z]{6}_\d{4})$/.test(nomeV)) return testo('ERRORE nome\n', 400);
+        var corpoV = await request.text();
+        if (!corpoV || corpoV.length > 200000) return testo('ERRORE corpo\n', 400);
+        var stV = await salvaEsiti(env, nomeV, corpoV, 'volumi_ea');
+        return testo((stV === 200 || stV === 201) ? 'OK\n' : 'ERRORE github ' + stV + '\n', (stV === 200 || stV === 201) ? 200 : 502);
       } catch (e) { return testo('ERRORE ' + String((e && e.message) || e) + '\n', 500); }
     }
 

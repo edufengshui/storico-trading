@@ -18,12 +18,18 @@
 //| prima del dato) l'EA chiude i trade di Lio di quel cross e apre   |
 //| il contrario con lo stesso lotto (commento "Giro"), fino alle 21. |
 //| Senza quella riga non cambia niente.                              |
+//| VOLUME (1.33, Edu 07/12/2026: "Fai leggere il volume all'EA da   |
+//| MT4"): dopo l'uscita delle 21 l'EA manda al Worker il volume     |
+//| (tick) ora per ora degli ultimi 3 giorni dei cross di            |
+//| CrossVolumi; una volta sola manda anche tutto lo storico orario  |
+//| che MT4 ha in memoria, un cross e un anno per volta. Solo dati:  |
+//| non cambia nessun trade.                                         |
 //| Va messo su UN solo grafico (qualsiasi cross).                   |
 //| Strumenti > Opzioni > Consiglieri esperti: permettere WebRequest |
 //| per l'indirizzo del Worker.                                      |
 //+------------------------------------------------------------------+
 #property copyright "Edu - DLR trading"
-#property version   "1.32"
+#property version   "1.33"
 #property strict
 
 input string UrlWorker             = "https://trading-forex-seed.decumano16.workers.dev";
@@ -44,6 +50,10 @@ input int    MinutiControlloSeconda = 3;      // si controlla nei primi minuti d
 input int    UltimaOraIngressoGMT  = 19;      // ultima ora (GMT) in cui un trade puo' entrare
 input bool   RibaltaSulDato        = true;    // dato USA: esce e rientra al contrario quando lo dicono i segnali
 input int    MinutiFinestraGiro    = 20;      // per quanti minuti si riprova a ribaltare
+input bool   MandaVolumi           = true;    // manda al Worker il volume orario (solo dati)
+input string CrossVolumi           = "EURUSD,GBPUSD,USDJPY,USDCHF,AUDUSD,USDCAD,NZDUSD,EURJPY,EURGBP";
+input int    AnnoInizioVolumi      = 2020;    // primo anno dello storico dei volumi
+input int    RimandaStoricoVolumi  = 0;       // cambiare il numero per rimandare tutto lo storico
 
 string GV_E, GV_R, GV_P;
 string statoEntrata = "in attesa";
@@ -51,7 +61,8 @@ string statoUscita  = "in attesa";
 string statoSeconda = "nessuna";
 string statoOre     = "nessuna";   // ingressi dopo l'01:00
 string statoGiro    = "nessuno";   // ribaltamenti sul dato USA
-datetime ultimoSegnali = 0, ultimoEsiti = 0, ultimoVivo = 0;
+string statoVolumi  = "in attesa"; // volume orario mandato al Worker
+datetime ultimoSegnali = 0, ultimoEsiti = 0, ultimoVivo = 0, ultimoVolumi = 0;
 
 int OnInit()
   {
@@ -106,6 +117,7 @@ void Mostra()
            (SecondaEntrata ? "\nSeconda entrata (02-" + IntegerToString(OraFineSecondaGMT) + " GMT): " + statoSeconda : "") +
            "\nIngressi dopo l'01:00: " + statoOre +
            (RibaltaSulDato ? "\nRibaltamento sul dato USA: " + statoGiro : "") +
+           (MandaVolumi ? "\nVolumi: " + statoVolumi : "") +
            "\nTrade aperti: " + IntegerToString(ContaAperti()) +
            (IsTradeAllowed() ? "" : "\nATTENZIONE: AutoTrading spento"));
   }
@@ -457,12 +469,93 @@ void SegnoDiVita(datetime g)
       Print("LioEA: segno di vita non mandato: ", risposta);
   }
 
+// S102 (1.33): VOLUME ORARIO. Righe "CROSS;AAAAMMGG;v0,v1,...,v23" (giorno e ore DEL SERVER; in testa SCARTO=secondi fra server e GMT).
+// Le barre H1 di [da, a) del simbolo; stringa vuota se MT4 non ha barre in quel periodo.
+string RigheVolumi(string sym, string cross, datetime da, datetime a)
+  {
+   string out = "";
+   if(!SymbolSelect(sym, true)) return(out);
+   ResetLastError();
+   int n = iBars(sym, PERIOD_H1);
+   if(n <= 0) return(out);
+   int i = iBarShift(sym, PERIOD_H1, da, false);
+   if(i < 0 || i >= n) i = n - 1;
+   long v[24];
+   int giorno = 0, k;
+   bool pieno = false;
+   for(; i >= 0; i--)
+     {
+      datetime t = iTime(sym, PERIOD_H1, i);
+      if(t < da) continue;
+      if(t >= a) break;
+      int gn = GiornoNum(t);
+      if(gn != giorno)
+        {
+         if(pieno)
+           {
+            out += cross + ";" + IntegerToString(giorno) + ";";
+            for(k = 0; k < 24; k++) out += IntegerToString(v[k]) + (k < 23 ? "," : "\n");
+           }
+         for(k = 0; k < 24; k++) v[k] = 0;
+         giorno = gn;
+         pieno = false;
+        }
+      v[TimeHour(t)] = iVolume(sym, PERIOD_H1, i);
+      pieno = true;
+     }
+   if(pieno)
+     {
+      out += cross + ";" + IntegerToString(giorno) + ";";
+      for(k = 0; k < 24; k++) out += IntegerToString(v[k]) + (k < 23 ? "," : "\n");
+     }
+   return(out);
+  }
+
+// una richiesta per volta: prima i volumi del giorno (ultimi 3 giorni, tutti i cross), poi lo storico un cross e un anno per volta
+void Volumi(datetime g, int oggi, bool festivo)
+  {
+   if(!MandaVolumi) return;
+   int minuti = TimeHour(g) * 60 + TimeMinute(g);
+   if(!festivo && minuti < OraUscitaGMT * 60 + 10) { if(minuti < 60) statoVolumi = "in attesa"; return; }   // nei giorni di mercato solo dopo l'uscita
+   if(TimeLocal() - ultimoVolumi < 40) return;
+   string cr[];
+   int nc = StringSplit(CrossVolumi, ',', cr), j;
+   if(nc <= 0) return;
+   string testa = "SCARTO=" + IntegerToString(ScartoServer()) + ";" + GiornoTxt(g) + "\n", corpo, risposta;
+   if(!festivo && (int)GlobalVariableGet(GV_P + "volumi") != oggi)
+     {
+      ultimoVolumi = TimeLocal();
+      corpo = testa;
+      datetime ora = TimeCurrent();
+      for(j = 0; j < nc; j++) corpo += RigheVolumi(cr[j] + Suffisso, cr[j], ora - 4 * 86400, ora + 86400);
+      if(Http("POST", UrlWorker + "/volumi?k=" + Chiave + "&nome=" + GiornoTxt(g), corpo, risposta))
+        { GlobalVariableSet(GV_P + "volumi", oggi); statoVolumi = "mandati quelli di oggi"; Print("LioEA: volumi di oggi mandati"); }
+      else { statoVolumi = "non mandati: " + risposta; Print("LioEA: volumi ", statoVolumi); }
+      return;
+     }
+   int annoOra = TimeYear(TimeCurrent());
+   for(j = 0; j < nc; j++)
+      for(int y = AnnoInizioVolumi; y <= annoOra; y++)
+        {
+         string gv = GV_P + "vs_" + cr[j] + "_" + IntegerToString(y);
+         if((int)GlobalVariableGet(gv) == RimandaStoricoVolumi + 1) continue;
+         string righe = RigheVolumi(cr[j] + Suffisso, cr[j], StringToTime(IntegerToString(y) + ".01.01 00:00"), StringToTime(IntegerToString(y + 1) + ".01.01 00:00"));
+         if(StringLen(righe) == 0) continue;                         // MT4 non ha (ancora) barre di quell'anno: si riguarda al prossimo giro
+         ultimoVolumi = TimeLocal();
+         if(Http("POST", UrlWorker + "/volumi?k=" + Chiave + "&nome=storico_" + cr[j] + "_" + IntegerToString(y), testa + righe, risposta))
+           { GlobalVariableSet(gv, RimandaStoricoVolumi + 1); statoVolumi = "storico " + cr[j] + " " + IntegerToString(y) + " mandato"; Print("LioEA: volumi, ", statoVolumi); }
+         else { statoVolumi = "storico non mandato: " + risposta; Print("LioEA: volumi ", statoVolumi); }
+         return;
+        }
+   if(StringFind(statoVolumi, "non mandat") < 0) statoVolumi = "fatto (oggi e lo storico che MT4 ha)";
+  }
+
 void OnTimer()
   {
    datetime g = TimeGMT();
    int gs = TimeDayOfWeek(g), oggi = GiornoNum(g), minuti = TimeHour(g) * 60 + TimeMinute(g);
    SegnoDiVita(g);                                       // S77: anche il sabato e la domenica
-   if(gs == 0 || gs == 6) { statoEntrata = "fine settimana"; statoUscita = "fine settimana"; Mostra(); return; }
+   if(gs == 0 || gs == 6) { statoEntrata = "fine settimana"; statoUscita = "fine settimana"; Volumi(g, oggi, true); Mostra(); return; }
    if((int)GlobalVariableGet(GV_E) != oggi && minuti < OraEntrataGMT * 60) statoEntrata = "in attesa";
    if((int)GlobalVariableGet(GV_R) != oggi && minuti < OraUscitaGMT * 60) statoUscita = "in attesa";
    if((int)GlobalVariableGet(GV_E) == oggi && statoEntrata == "in attesa") statoEntrata = "fatto";
@@ -489,6 +582,7 @@ void OnTimer()
    if(minuti < OraUscitaGMT * 60) Giro(g, oggi);         // S99: ribaltamento sul dato USA
    if(minuti < 60) statoGiro = "nessuno";
    if(minuti < 60) statoOre = "nessuna";
+   if(ContaAperti() == 0 || minuti < OraUscitaGMT * 60) Volumi(g, oggi, false);   // S102: solo dati, dopo l'uscita
    Mostra();
   }
 //+------------------------------------------------------------------+
