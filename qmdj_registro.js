@@ -41,7 +41,7 @@ const PIP_GIRO = 4;
 // opposto (1). Stato: 'tetto' = pos >= CAN_ALTO (0,75), oppure negli ultimi CAN_GIORNI (5) il prezzo ha toccato l'area del bordo (entro
 // CAN_AREA 0,25 giornate) e l'ultima chiusura e' sotto quella del giorno del tocco; 'supporto' = negli ultimi 5 giorni ha toccato l'area della linea del trend
 // e l'ultima chiusura e' nel verso del tratto. Altrimenti 'mezzo'.
-const CAN_LATO = 8, CAN_FERMO = 3, CAN_ALTO = 0.75, CAN_AREA = 0.25, CAN_GIORNI = 5;
+const CAN_LATO = 8, CAN_FERMO = process.env.CAN_FERMO != null ? +process.env.CAN_FERMO : 3, CAN_ALTO = 0.75, CAN_AREA = 0.25, CAN_GIORNI = 5;
 function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
   try { const n = C.length; if (!dir || n - nato < CAN_LATO + CAN_FERMO + 2) return null;
     const lo = dir > 0 ? LO : HI.map(x => -x), hi = dir > 0 ? HI : LO.map(x => -x), c = dir > 0 ? C : C.map(x => -x);   // tratto SHORT: tutto rovesciato
@@ -57,7 +57,7 @@ function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
     if (T && T.m > 0) tet = j => hi[T.a] + T.m * (j - T.a); else { let w = 0; for (let j = S.a; j < n; j++) w = Math.max(w, hi[j] - sup(j)); tet = j => sup(j) + w; }
     if (tet(n) - sup(n) < u) return null;   // canale piu' stretto di una giornata: non e' un canale
     const pos = (c[n - 1] - sup(n - 1)) / (tet(n - 1) - sup(n - 1));
-    let toccoT = -1, toccoS = -1; for (let j = Math.max(S.b + 1, n - CAN_GIORNI); j < n; j++) { if (hi[j] >= tet(j) - CAN_AREA * u) toccoT = j; if (lo[j] <= sup(j) + CAN_AREA * u) toccoS = j; }
+    let toccoT = -1, toccoS = -1; for (let j = Math.max(S.b + (S.b > n - 4 ? 0 : 1), n - CAN_GIORNI); j < n; j++) { if (hi[j] >= tet(j) - CAN_AREA * u) toccoT = j; if (lo[j] <= sup(j) + CAN_AREA * u) toccoS = j; }
     let stato = 'mezzo';
     if (toccoS >= 0 && toccoS >= toccoT && c[n - 1] > c[n - 2] && c[n - 1] > sup(n - 1) - CAN_AREA * u) stato = 'supporto';
     else if (pos >= CAN_ALTO || (toccoT >= 0 && toccoT < n - 1 && c[n - 1] < c[toccoT])) stato = 'tetto';   // vicino al tetto, o toccato e da allora chiude piu' in basso
