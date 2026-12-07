@@ -1,12 +1,12 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-06 08:12 GMT · feed del 2026-12-04 · trade proposti oggi: 5 (EURUSD SHORT, GBPUSD LONG, USDJPY SHORT, AUDUSD LONG, USDCHF LONG) · esiti compilati stanotte: 0
+Aggiornato: 2026-12-07 00:14 GMT · feed del 2026-12-07 · trade proposti oggi: 6 (GBPUSD LONG, USDJPY LONG, USDCHF SHORT, AUDUSD LONG, NZDUSD LONG, EURJPY LONG) · esiti compilati stanotte: 5
 
 ## Statistica dal 2026-09-15
 
 | | trade chiusi | vinti | persi | successo | pip |
 |---|---|---|---|---|---|
-| **Totale** | 154 | 83 | 68 | 55% | +440 |
+| **Totale** | 159 | 85 | 71 | 54,5% | +431 |
 | *Scala dal 09/10/2026: A = sistema attuale e DLR concordi · B = PB e LY concordi, DLR tace · C = DLR e Lettura concordi; i trade prima del 09/10 sono tradotti nella scala nuova* | | | | | |
 | Livello A | 28 | 15 | 13 | 53,6% | +150 |
 | Livello B | 6 | 4 | 2 | 66,7% | +162 |
@@ -16,11 +16,38 @@ Aggiornato: 2026-12-06 08:12 GMT · feed del 2026-12-04 · trade proposti oggi: 
 | Mese 2026-09 | 22 | 15 | 7 | 68,2% | +258 |
 | Mese 2026-10 | 65 | 31 | 33 | 48,4% | -189 |
 | Mese 2026-11 | 52 | 28 | 22 | 56% | +355 |
-| Mese 2026-12 | 15 | 9 | 6 | 60% | +16 |
+| Mese 2026-12 | 20 | 11 | 9 | 55% | +7 |
 
-Trade ancora senza esito: 15. Un trade a 0 pip non conta ne' come vinto ne' come perso.
+Trade ancora senza esito: 16. Un trade a 0 pip non conta ne' come vinto ne' come perso.
 
 Trade perdenti del report:
+
+EURUSD, 2026-12-04
+Trend EMA: SHORT
+Il sistema dice: SHORT (segue il trend)
+Esito: -15 pip
+Seme 108 · superiore 5 · inferiore 4 · mutante L4
+Bazi: 丙午 亥 壬子
+Livello: LI · fiducia alta · LEGGO IO: Metodo Liu Yao: Liu Yao SHORT (§104) 59%, lettura della carta LONG (T0g3) 46%, non pesa, sistema D SHORT 52%, LY per forma SHORT 52% → SHORT, affidabile 61% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma SHORT 57% → SHORT, affidabile 57% · Metodo Da Liu Ren: Da Liu Ren LONG (驛馬 sopra lo stelo) 61%, DLR per forma SHORT 51% → LONG, affidabile 60%, peso 0,75 · Conclusione: SHORT (margine 0,43, media) ‖ PB LONG · LY SHORT · attuale SHORT · DLR LONG · lettura della carta LONG (T0g3 la mobile generata indietro) · Spirito LONG · stelo tace · Sistema-trend segue (+1, SHORT) · Metodo del trend segue (+1, SHORT) · Sistema D SHORT (5/4 L4: Se Shi morto (死) → NON SEGUE il trend (2/3); altrimenti SEGUE (9/10) · casi giusti 11/13 · oggi il tratto non c'e': segue il trend) · Sistema LY per forma SHORT (5/4 L4: Se Shi morto (死) → ALTO (2/3); altrimenti BASSO (7/10) · casi giusti 9/13 · oggi il tratto non c'e': basso) · Sistema PB per forma SHORT (5/4 L4: Se Trend in piena stagione (旺) → NON SEGUE il trend (2/3); altrimenti SEGUE (9/10) · casi giusti 11/13 · oggi il tratto non c'e': segue il trend) · Colpo del mese tace · Semplificato LONG (regola 16: se il giorno danneggia (害) la partenza e partenza prigioniera -> opposto al trend (42 carte, 66.7%)) · Sistema DLR per forma SHORT (CWCW: Se R1 (testa dell'Host) prigioniero (囚) → ALTO (8/9); altrimenti BASSO (8/13) · casi giusti 16/22 · oggi il tratto non c'e': basso) · via DLR: 驛馬 sopra lo stelo
+Deciso da: Livello LI · Leggo io, conclusione media · LEGGO IO: Metodo Liu Yao: Liu Yao SHORT (§104) 59%, lettura della carta LONG (T0g3) 46%, non pesa, sistema D SHORT 52%, LY per forma SHORT 52% → SHORT, affidabile 61% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma SHORT 57% → SHORT, affidabile 57% · Metodo Da Liu Ren: Da Liu Ren LONG (驛馬 sopra lo stelo) 61%, DLR per forma SHORT 51% → LONG, affidabile 60%, peso 0,75 · Conclusione: SHORT (margine 0,43, media) ‖ PB LONG · LY SHORT · attuale SHORT · DLR LONG · lettura della carta LONG (T0g3 la mobile generata indietro) · Spirito LONG · stelo tace · Sistema-trend segue (+1, SHORT) · Metodo del trend segue (+1, SHORT) · Sistema D SHORT (5/4 L4: Se Shi morto (死) → NON SEGUE il trend (2/3); altrimenti SEGUE (9/10) · casi giusti 11/13 · oggi il tratto non c'e': segue il trend) · Sistema LY per forma SHORT (5/4 L4: Se Shi morto (死) → ALTO (2/3); altrimenti BASSO (7/10) · casi giusti 9/13 · oggi il tratto non c'e': basso) · Sistema PB per forma SHORT (5/4 L4: Se Trend in piena stagione (旺) → NON SEGUE il trend (2/3); altrimenti SEGUE (9/10) · casi giusti 11/13 · oggi il tratto non c'e': segue il trend) · Colpo del mese tace · Semplificato LONG (regola 16: se il giorno danneggia (害) la partenza e partenza prigioniera -> opposto al trend (42 carte, 66.7%)) · Sistema DLR per forma SHORT (CWCW: Se R1 (testa dell'Host) prigioniero (囚) → ALTO (8/9); altrimenti BASSO (8/13) · casi giusti 16/22 · oggi il tratto non c'e': basso)
+
+AUDUSD, 2026-12-04
+Trend EMA: SHORT
+Il sistema dice: LONG (non segue il trend)
+Esito: -36 pip
+Seme 66 · superiore 8 · inferiore 2 · mutante L5
+Bazi: 丙午 亥 壬子
+Livello: LI · fiducia media · LEGGO IO: Metodo Liu Yao: Liu Yao LONG (—) 56%, lettura della carta SHORT (T0j) 57%, sistema D LONG 52%, LY per forma SHORT 52% → SHORT, affidabile 51% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma LONG 57% → LONG, affidabile 58% · Metodo Da Liu Ren: Da Liu Ren LONG (W sul primo messaggio) 62%, DLR per forma SHORT 51% → LONG, affidabile 60%, peso 0,75 · Conclusione: LONG (margine 0,59, media) ‖ PB LONG · LY LONG · attuale LONG · DLR LONG · lettura della carta SHORT (T0j la bestia penalizza la sede) · Spirito tace · stelo tace · Sistema-trend tace · Metodo del trend non segue (-1, LONG) · Sistema D LONG (8/2 L5: Se arrivo della mobile fuori stagione → NON SEGUE il trend (8/10); altrimenti SEGUE (8/11) · casi giusti 16/21 · oggi il tratto c'e': non segue il trend) · Sistema LY per forma SHORT (8/2 L5: Se Shi morto (死) → ALTO (2/3); altrimenti BASSO (13/18) · casi giusti 15/21 · oggi il tratto non c'e': basso) · Sistema PB per forma LONG (8/2 L5: Se l'anno genera il Trend → SEGUE il trend (7/9); altrimenti NON SEGUE (9/12) · casi giusti 16/21 · oggi il tratto non c'e': non segue il trend) · Colpo del mese tace · Semplificato LONG (regola 4: se mobile = Ying e il mese stesso ramo la partenza -> opposto al trend (40 carte, 70%)) · Sistema DLR per forma SHORT (PWPW: Se R1 (testa dell'Host) in piena stagione (旺) → ALTO (5/6); altrimenti BASSO (10/13) · casi giusti 15/19 · oggi il tratto non c'e': basso) · via DLR: W sul primo messaggio
+Deciso da: Livello LI · Leggo io, conclusione media · LEGGO IO: Metodo Liu Yao: Liu Yao LONG (—) 56%, lettura della carta SHORT (T0j) 57%, sistema D LONG 52%, LY per forma SHORT 52% → SHORT, affidabile 51% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma LONG 57% → LONG, affidabile 58% · Metodo Da Liu Ren: Da Liu Ren LONG (W sul primo messaggio) 62%, DLR per forma SHORT 51% → LONG, affidabile 60%, peso 0,75 · Conclusione: LONG (margine 0,59, media) ‖ PB LONG · LY LONG · attuale LONG · DLR LONG · lettura della carta SHORT (T0j la bestia penalizza la sede) · Spirito tace · stelo tace · Sistema-trend tace · Metodo del trend non segue (-1, LONG) · Sistema D LONG (8/2 L5: Se arrivo della mobile fuori stagione → NON SEGUE il trend (8/10); altrimenti SEGUE (8/11) · casi giusti 16/21 · oggi il tratto c'e': non segue il trend) · Sistema LY per forma SHORT (8/2 L5: Se Shi morto (死) → ALTO (2/3); altrimenti BASSO (13/18) · casi giusti 15/21 · oggi il tratto non c'e': basso) · Sistema PB per forma LONG (8/2 L5: Se l'anno genera il Trend → SEGUE il trend (7/9); altrimenti NON SEGUE (9/12) · casi giusti 16/21 · oggi il tratto non c'e': non segue il trend) · Colpo del mese tace · Semplificato LONG (regola 4: se mobile = Ying e il mese stesso ramo la partenza -> opposto al trend (40 carte, 70%)) · Sistema DLR per forma SHORT (PWPW: Se R1 (testa dell'Host) in piena stagione (旺) → ALTO (5/6); altrimenti BASSO (10/13) · casi giusti 15/19 · oggi il tratto non c'e': basso)
+
+USDCHF, 2026-12-04
+Trend EMA: LONG
+Il sistema dice: LONG (segue il trend)
+Esito: -3 pip
+Seme 85 · superiore 2 · inferiore 5 · mutante L2
+Bazi: 丙午 亥 壬子
+Livello: LI · fiducia alta · LEGGO IO: Metodo Liu Yao: Liu Yao SHORT (§50k) 60%, lettura della carta SHORT (T4b) 51%, sistema D SHORT 52%, LY per forma SHORT 52% → SHORT, affidabile 63% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma LONG 57% → LONG, affidabile 58% · Metodo Da Liu Ren: Da Liu Ren LONG (primo messaggio sulla 墓 dello stelo) 60%, DLR per forma LONG 51% → LONG, affidabile 60%, peso 0,75 · Conclusione: LONG (margine 0,11, debole) ‖ PB LONG · LY SHORT · attuale SHORT · DLR LONG · lettura della carta SHORT (T4b la sede presa (mobile non decide) una sede · bestie 1) · Spirito tace · stelo tace · Sistema-trend segue (+2, LONG) · Metodo del trend segue (+1, LONG) · Sistema D SHORT (2/5 L2: Se Ying di stagione → SEGUE il trend (6/7); altrimenti NON SEGUE (6/8) · casi giusti 12/15 · oggi il tratto non c'e': non segue il trend) · Sistema LY per forma SHORT (2/5 L2: Se Ying sostenuto dal giorno → ALTO (5/6); altrimenti BASSO (7/9) · casi giusti 12/15 · oggi il tratto non c'e': basso) · Sistema PB per forma LONG (2/5 L2: Se lo stelo del giorno e' controllato dal Trend → NON SEGUE il trend (4/5); altrimenti SEGUE (7/10) · casi giusti 11/15 · oggi il tratto non c'e': segue il trend) · Colpo del mese tace · Semplificato SHORT (regola 56: se mobile yang -> yin e il giorno controlla l'arrivo -> opposto al trend (52 carte, 61.5%)) · Sistema DLR per forma LONG (OCCG: Se R1 (testa dell'Host) prigioniero (囚) → ALTO (5/7); altrimenti BASSO (7/9) · casi giusti 12/16 · oggi il tratto c'e': alto) · via DLR: primo messaggio sulla 墓 dello stelo
+Deciso da: Livello LI · Leggo io, conclusione debole · LEGGO IO: Metodo Liu Yao: Liu Yao SHORT (§50k) 60%, lettura della carta SHORT (T4b) 51%, sistema D SHORT 52%, LY per forma SHORT 52% → SHORT, affidabile 63% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma LONG 57% → LONG, affidabile 58% · Metodo Da Liu Ren: Da Liu Ren LONG (primo messaggio sulla 墓 dello stelo) 60%, DLR per forma LONG 51% → LONG, affidabile 60%, peso 0,75 · Conclusione: LONG (margine 0,11, debole) ‖ PB LONG · LY SHORT · attuale SHORT · DLR LONG · lettura della carta SHORT (T4b la sede presa (mobile non decide) una sede · bestie 1) · Spirito tace · stelo tace · Sistema-trend segue (+2, LONG) · Metodo del trend segue (+1, LONG) · Sistema D SHORT (2/5 L2: Se Ying di stagione → SEGUE il trend (6/7); altrimenti NON SEGUE (6/8) · casi giusti 12/15 · oggi il tratto non c'e': non segue il trend) · Sistema LY per forma SHORT (2/5 L2: Se Ying sostenuto dal giorno → ALTO (5/6); altrimenti BASSO (7/9) · casi giusti 12/15 · oggi il tratto non c'e': basso) · Sistema PB per forma LONG (2/5 L2: Se lo stelo del giorno e' controllato dal Trend → NON SEGUE il trend (4/5); altrimenti SEGUE (7/10) · casi giusti 11/15 · oggi il tratto non c'e': segue il trend) · Colpo del mese tace · Semplificato SHORT (regola 56: se mobile yang -> yin e il giorno controlla l'arrivo -> opposto al trend (52 carte, 61.5%)) · Sistema DLR per forma LONG (OCCG: Se R1 (testa dell'Host) prigioniero (囚) → ALTO (5/7); altrimenti BASSO (7/9) · casi giusti 12/16 · oggi il tratto c'e': alto)
 
 GBPUSD, 2026-12-03
 Trend EMA: SHORT

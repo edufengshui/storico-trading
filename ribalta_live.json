@@ -1,0 +1,16 @@
+{
+ "2026-12-07": {
+  "dato": null,
+  "dati": {
+   "USD": null,
+   "EUR": {
+    "ora_gmt": "13:30",
+    "valuta": "EUR",
+    "titolo": "EUR ECB President-Designate Hernandez de Cos Speaks",
+    "esci_gmt": "12:30",
+    "ora_cinese_gmt": 13
+   }
+  },
+  "trades": []
+ }
+}
