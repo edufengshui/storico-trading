@@ -155,7 +155,7 @@ function aggiorna(reg, data, DIR, feed) {
           voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t).concat([t.signal + ' ' + pl + ' | Lio ' + (t.forza || 'forte')]) };
         bil.verso = !bil.dir ? 'pari' : (bil.dir === t.signal ? 'per Lio' : 'contro Lio'); } } catch (e) {}
     // S79 (25/11/2026): il verdetto (qmdj) lo da' la bilancia; "cascata" = cosa avrebbe detto la vecchia cascata, per contare in avanti.
-    righe.push({ cross: t.cross, lio: t.signal, forza: t.forza || '', trend: tr, seed: t.seed, qmdj: u.dir || null, da: u.da || null, cascata: u.cascata === undefined ? null : u.cascata, motivo: u.motivo || null, flusso: flussoTesto(Q, ch),
+    righe.push({ canale: cpip && cpip.canale && cpip.verso === tr ? cpip.canale : null, cross: t.cross, lio: t.signal, forza: t.forza || '', trend: tr, seed: t.seed, qmdj: u.dir || null, da: u.da || null, cascata: u.cascata === undefined ? null : u.cascata, motivo: u.motivo || null, flusso: flussoTesto(Q, ch),
       verso: !u.dir ? 'muto' : (u.dir === t.signal ? 'accordo' : 'contro'), segueForte: !!u.segueForte, fila: fila, pip: cpip, tratto: trt, sr: sr, bilancia: bil , ore: oreDi(Q, ch, tr), zf: sostegno(Q, ch) });
   }
   // S80 (28/11/2026, Edu: "Vale la pena usare il qimen quando Lio tace, fallo"): il verdetto del qimen (bilancia) scritto PRIMA dell'entrata
@@ -210,12 +210,17 @@ function motivoNo(t, versoQm) {
   return null;
 }
 function segnaliTrades(lio, qm) {
-  const per = {}, dec = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; if (r.decide) dec[r.cross] = r.decide; });
+  const per = {}, dec = {}, can = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; if (r.decide) dec[r.cross] = r.decide; if (r.canale && r.trend === r.lio) can[r.cross] = r.canale; });
+  // S100 (Edu 07/12/2026, "Va bene la prima parte"): Lio non guarda i grafici, glielo dice il canale. Quando il prezzo ha toccato la linea
+  // del trend ed e' ripartito (canale 'supporto') e Lio FORTE entra col trend, il lotto e' pieno anche se il qimen tace o e' contro
+  // (sei anni: 14 su 14 prima del 2024, 9 su 9 dopo). Al tetto Lio resta com'e'.
   // S84: dove decide il qimen (trend molto forte o valuta forte) il trade va nel verso del qimen; se e' quello di Lio resta il trade di Lio.
   return lio.filter(t => !motivoNo(t, per[t.cross]) && !(dec[t.cross] && !dec[t.cross].dir)).map(t => { const fl = t.forza || 'forte', v = per[t.cross] || 'manca', d = dec[t.cross];
     if (d && d.dir !== t.signal) return { cross: t.cross, dir: d.dir, forza: 'qimen', forza_lio: fl, qmdj: 'decide', origine: 'qimen-forza', lio: t.signal, motivo: d.motivo };
     const o = { cross: t.cross, dir: t.signal, forza: fl !== 'forte' ? fl : (v === 'accordo' ? 'forte' : 'forte-lotto-minimo'), forza_lio: fl, qmdj: v };
-    if (d) o.motivo = d.motivo + ' — il qimen conferma Lio'; return o; });
+    if (d) o.motivo = d.motivo + ' — il qimen conferma Lio';
+    if (o.forza === 'forte-lotto-minimo' && can[t.cross] && can[t.cross].stato === 'supporto') { o.forza = 'forte'; o.canale = 'supporto'; o.motivo = (o.motivo ? o.motivo + ' · ' : '') + 'canale: ' + can[t.cross].testo + ' — lotto pieno'; }
+    return o; });
 }
 function segnaliSaltati(lio, qm) { const per = {}, dec = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; if (r.decide) dec[r.cross] = r.decide; });
   return lio.map(t => ({ t, m: motivoNo(t, per[t.cross]) || (dec[t.cross] && !dec[t.cross].dir ? dec[t.cross].motivo + ' — qimen in parita\', non si entra' : null) })).filter(x => x.m).map(x => ({ cross: x.t.cross, dir: x.t.signal, forza_lio: x.t.forza || 'forte', motivo: x.m })); }
