@@ -17,6 +17,9 @@ jobs:
           node-version: '20'
       - run: npm install --no-save lunar-javascript
       - run: node raccolta_notturna.js
+        env:
+          MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
+          MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
       - name: Salva nell'archivio
         run: |
           git config user.name "raccolta-notturna"

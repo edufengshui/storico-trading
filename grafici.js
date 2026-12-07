@@ -33,6 +33,7 @@ function costruisci(DIR, data, reg, qm, segnali, QR) {
     else com.push({ k: 'Lio', t: 'fermo' });
     if (r.motivo || r.qmdj || r.long != null) com.push({ k: 'Qimen', regola: true, t: (r.qmdj ? r.qmdj : 'tace') + (r.motivo ? ' · ' + r.motivo : (r.long != null ? ' · per LONG ' + r.long + ', per SHORT ' + r.short : '')) });
     if (ore.length) com.push({ k: 'Ore segnate', regola: true, t: ore.join(' · ') });
+    try { const PT = require(path.join(DIR, 'posizioni_trader.js')), pt = PT.testo((PT.delGiorno(DIR, data) || {})[c], c); if (pt) com.push({ k: 'Posizioni dei trader', t: pt }); } catch (e) {}
     if (t && t.dato) com.push({ k: 'Dato del giorno', t: t.dato.titolo + ' alle ' + t.dato.ora_gmt + ' GMT' });
     com.push({ k: 'EA', t: t ? t.dir + ' alle ' + (t.ora_gmt < 10 ? '0' : '') + (t.ora_gmt == null ? 1 : t.ora_gmt) + ':00 GMT, ' + (t.forza === 'forte' ? 'lotto pieno' : t.forza === 'forte-lotto-minimo' ? 'lotto minimo' : t.forza) + (t.motivo ? ' · ' + t.motivo : '')
       : sl ? 'non si apre: ' + sl.motivo : 'nessun trade' });

@@ -181,6 +181,8 @@ async function main() {
         return { cross: t.cross, dir: t.dir, lio: t.lio, trend: l.trend || null, segue: l.trend ? l.trend === t.dir : null }; }) };
     fs.writeFileSync(path.join(DIR, 'segnali.json'), JSON.stringify(segnali, null, 1));
     require('child_process').execSync('git add segnali.json', { cwd: DIR, stdio: 'ignore' });
+    // S101 (Edu 07/12/2026): posizioni long e short dei piccoli trader (Myfxbook), solo registrate. Senza i segreti non fa niente.
+    if (!weekend && !process.argv[2]) { try { if (await require(path.join(DIR, 'posizioni_trader.js')).aggiorna(DIR, feed.date)) require('child_process').execSync('git add posizioni_live.json', { cwd: DIR, stdio: 'ignore' }); } catch (e) { console.log('posizioni dei trader non lette: ' + e.message); } }
     // S100 (Edu 07/12/2026): grafici.json per la sezione "Grafico" dell'app (candele, EMA, canale del tratto, commenti del giorno).
     if (!weekend && QR) { try { require(path.join(DIR, 'grafici.js')).costruisci(DIR, feed.date, reg, qmGiorno, segnali, QR);
       require('child_process').execSync('git add grafici.json', { cwd: DIR, stdio: 'ignore' }); } catch (e) { console.log('grafici.json non scritto: ' + e.message); } }
