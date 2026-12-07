@@ -27,7 +27,8 @@ function costruisci(DIR, data, reg, qm, segnali, QR) {
     const com = [];
     com.push({ k: 'Trend EMA', t: tr + (p && p.verso ? ' · tratto ' + p.verso + ' dal ' + p.dal + (p.verso === tr ? ' (d\'accordo)' : ' (IN DISACCORDO)') : '') });
     if (p && p.testo) com.push({ k: 'Pip macinati', t: p.testo + ' · forza ' + p.forza });
-    com.push({ k: 'Canale', t: can ? can.testo : 'il software non trova un canale leggibile su questo tratto' });
+    const toc = !can && p && p.tocco ? p.tocco : null;   // S101: prezzo sulla linea, rimbalzo non confermato
+    com.push({ k: 'Canale', t: can ? can.testo : toc ? toc.testo + (toc.verso !== tr ? ' (linea del tratto ' + toc.verso + ', contro il trend EMA)' : '') : 'il software non trova un canale leggibile su questo tratto' });
     if (lv.signal === 'LONG' || lv.signal === 'SHORT') com.push({ k: 'Lio', t: lv.signal + ' ' + (lv.forza || 'forte') + (lv.signal === tr ? ', col trend' : ', contro il trend') });
     else com.push({ k: 'Lio', t: 'fermo' });
     if (r.motivo || r.qmdj || r.long != null) com.push({ k: 'Qimen', regola: true, t: (r.qmdj ? r.qmdj : 'tace') + (r.motivo ? ' · ' + r.motivo : (r.long != null ? ' · per LONG ' + r.long + ', per SHORT ' + r.short : '')) });
@@ -37,6 +38,7 @@ function costruisci(DIR, data, reg, qm, segnali, QR) {
       : sl ? 'non si apre: ' + sl.motivo : 'nessun trade' });
     out.cross[c] = { trend: tr, candele: G.slice(da).map(g => [g.d, r5(g.o), r5(g.h), r5(g.l), r5(g.c)]), ema: E.slice(da).map(x => x == null ? null : r5(x)),
       canale: can ? { stato: can.stato, pos: can.pos, dal: can.dal, giorni: can.giorni, linea0: can.linea0, linea: can.linea, bordo0: can.bordo0, bordo: can.bordo, verso: p.verso } : null,
+      tocco: toc ? { dal: toc.dal, tocco: toc.tocco, giorni: toc.giorni, linea0: toc.linea0, linea: toc.linea, verso: toc.verso } : null,
       trade: t ? { dir: t.dir, ora_gmt: t.ora_gmt == null ? 1 : t.ora_gmt } : null, commenti: com };
   } catch (e) { console.log('grafico ' + c + ' non fatto: ' + e.message); } }
   fs.writeFileSync(path.join(DIR, 'grafici.json'), JSON.stringify(out));

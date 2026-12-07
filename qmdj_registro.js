@@ -67,6 +67,18 @@ function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
         (stato === 'tetto' ? (dir > 0 ? 'vicino al tetto o appena respinto verso il basso' : 'vicino al fondo o appena respinto verso l\'alto') + ', i pip macinati hanno meno forza'
           : stato === 'supporto' ? (dir > 0 ? 'ha toccato il supporto del trend e ricomincia a salire' : 'ha toccato la resistenza del trend e ricomincia a scendere') + ', i pip macinati ingranano la marcia' : 'a meta\' strada') };
   } catch (e) { return null; } }
+// S101 (07/12/2026, Edu "Fallo"): quando il canale non c'e' perche' il prezzo sta toccando la linea proprio adesso (ultimo punto della
+// linea negli ultimi CAN_FERMO giorni: il rimbalzo non e' ancora confermato), si dice e si disegna la linea. SOLO per l'app (sezione
+// Grafici): non entra in nessuna decisione. Edu: "il prezzo deve accumulare energia per avere la forza per sfondare un supporto o una
+// resistenza nella trend line".
+function lineaTocco(HI, LO, nato, dir, cifre) {
+  try { const n = LO.length; if (!dir || n - nato < CAN_LATO + 2) return null; const lo = dir > 0 ? LO : HI.map(x => -x), h = [];
+    for (let j = nato; j < n; j++) { while (h.length >= 2) { const p = h[h.length - 2], q = h[h.length - 1], x = (lo[q] - lo[p]) * (j - p) - (lo[j] - lo[p]) * (q - p); if (x >= 0) h.pop(); else break; } h.push(j); }
+    let S = null; for (let k = h.length - 1; k >= 1; k--) if (h[k] - h[k - 1] >= CAN_LATO) { S = { a: h[k - 1], b: h[k], m: (lo[h[k]] - lo[h[k - 1]]) / (h[k] - h[k - 1]) }; break; }
+    if (!S || S.m <= 0 || S.b <= n - 1 - 3) return null;
+    const f = x => +(dir > 0 ? x : -x).toFixed(cifre);
+    return { a: S.a, b: S.b, linea0: f(lo[S.a]), linea: f(lo[S.a] + S.m * (n - S.a)), giorni: n - S.a, lungo: S.b - S.a };
+  } catch (e) { return null; } }
 function contatorePip(DIR, cross, data, tr) {
   try {
     if (_orario === undefined) { try { _orario = JSON.parse(fs.readFileSync(path.join(DIR, 'orario_live.json'), 'utf8')); } catch (e) { _orario = null; } }
@@ -85,7 +97,11 @@ function contatorePip(DIR, cross, data, tr) {
     const sale = (up - dn) / u, net = tr === 'LONG' ? sale : -sale;
     const can = canaleTratto(gg.map(d => by[d].hv), gg.map(d => by[d].lv), C, nato, dir, u, /JPY$/.test(cross) ? 3 : 5);
     if (can) { can.dal = gg[can.da]; can.giorni = can.n - can.da; delete can.da; delete can.n; }
-    return { canale: can, su: Math.round(up * pip), giu: Math.round(dn * pip), dal: gg[nato], fino: gg[gg.length - 1], verso: dir > 0 ? 'LONG' : 'SHORT', forza: Math.round(net * 10) / 10, sale: Math.round(sale * 10) / 10,
+    let toc = can ? null : lineaTocco(gg.map(d => by[d].hv), gg.map(d => by[d].lv), nato, dir, /JPY$/.test(cross) ? 3 : 5);
+    if (toc) { const nome = dir > 0 ? 'supporto' : 'resistenza', gm = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+      toc = { dal: gg[toc.a], tocco: gg[toc.b], giorni: toc.giorni, linea0: toc.linea0, linea: toc.linea, verso: dir > 0 ? 'LONG' : 'SHORT',
+        testo: 'il prezzo sta toccando la linea del trend (' + nome + ' ' + toc.linea + ', linea di ' + toc.lungo + ' giorni, ultimo tocco il ' + gm(gg[toc.b]) + '): rimbalzo non ancora confermato, il canale si disegna dopo 3 giorni' }; }
+    return { canale: can, tocco: toc, su: Math.round(up * pip), giu: Math.round(dn * pip), dal: gg[nato], fino: gg[gg.length - 1], verso: dir > 0 ? 'LONG' : 'SHORT', forza: Math.round(net * 10) / 10, sale: Math.round(sale * 10) / 10,
       testo: '+' + Math.round(up * pip) + '/-' + Math.round(dn * pip) + ' dal ' + gg[nato] + ' (tratto ' + (dir > 0 ? 'LONG' : 'SHORT') + ')' };
   } catch (e) { return null; }
 }
