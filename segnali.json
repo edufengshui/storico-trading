@@ -1,94 +1,91 @@
 {
- "data": "2026-12-07",
- "generato": "2026-12-07T08:57:40.979Z",
+ "data": "2026-12-08",
+ "generato": "2026-12-08T00:14:13.143Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "dato_usa": null,
  "dati_giorno": {
   "USD": null,
-  "EUR": {
-   "ora_gmt": "13:30",
-   "valuta": "EUR",
-   "titolo": "EUR ECB President-Designate Hernandez de Cos Speaks",
-   "esci_gmt": "12:30",
-   "ora_cinese_gmt": 13
-  }
+  "EUR": null
  },
  "ribalta_attivo": false,
  "trades": [
   {
-   "cross": "USDJPY",
-   "dir": "LONG",
-   "forza": "forte-lotto-minimo",
-   "forza_lio": "forte",
+   "cross": "USDCHF",
+   "dir": "SHORT",
+   "forza": "media",
+   "forza_lio": "media",
    "qmdj": "muto",
    "seconda": {
-    "livello": 160.619,
-    "pip": 12.8,
+    "livello": 0.85349,
+    "pip": 9.8,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    },
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT"
+   "ora_gmt": 7,
+   "ingresso": "prima ora segnata col verso del trade: 壬辰 07 GMT"
   },
   {
    "cross": "AUDUSD",
-   "dir": "LONG",
-   "forza": "forte",
-   "forza_lio": "forte",
+   "dir": "SHORT",
+   "forza": "media",
+   "forza_lio": "media",
    "qmdj": "accordo",
-   "motivo": "4 trade di Lio contro USD forte: forza media 11.6 oltre 10 (GBPUSD 9.2, USDCHF 7.4, AUDUSD 11.8, NZDUSD 17.9) — il qimen conferma Lio",
    "seconda": {
-    "livello": 0.65783,
-    "pip": 9,
+    "livello": 0.65878,
+    "pip": 8.7,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    },
    "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT"
+   "ingresso": "ora segnata contro il trade (甲午 11 GMT) ma ZF misto (seme non con lo ZF, palazzo timely: caso non detto, da leggere): 01 GMT",
+   "misto": true
   },
   {
-   "cross": "NZDUSD",
-   "dir": "LONG",
-   "forza": "forte",
-   "forza_lio": "forte",
-   "qmdj": "accordo",
-   "motivo": "trend molto forte: forza 17.9 oltre 12 — il qimen conferma Lio",
-   "seconda": {
-    "livello": 0.53708,
-    "pip": 7.3,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   },
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "forza": "qimen",
+   "forza_lio": "fermo",
+   "qmdj": "solo",
+   "origine": "qimen",
    "ora_gmt": 1,
    "ingresso": "nessuna ora segnata: 01 GMT"
   }
  ],
  "saltati": [
   {
-   "cross": "GBPUSD",
-   "dir": "LONG",
-   "forza_lio": "forte",
-   "motivo": "4 trade di Lio contro USD forte: forza media 11.6 oltre 10 (GBPUSD 9.2, USDCHF 7.4, AUDUSD 11.8, NZDUSD 17.9) — qimen in parita', non si entra"
-  },
-  {
-   "cross": "USDCHF",
+   "cross": "USDJPY",
    "dir": "SHORT",
-   "forza_lio": "forte",
-   "motivo": "4 trade di Lio contro USD forte: forza media 11.6 oltre 10 (GBPUSD 9.2, USDCHF 7.4, AUDUSD 11.8, NZDUSD 17.9) — qimen in parita', non si entra"
+   "forza_lio": "media",
+   "motivo": "Lio media col Semplificato e il qimen contro"
   },
   {
    "cross": "EURJPY",
-   "dir": "LONG",
-   "forza_lio": "debole",
-   "motivo": "Lio debole col sistema D contro"
+   "dir": "SHORT",
+   "forza_lio": "forte",
+   "motivo": "ora segnata contro il trade (癸巳 09 GMT) e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre"
   }
  ],
- "qimen_lio_fermo": [],
+ "qimen_lio_fermo": [
+  {
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "trend": "SHORT",
+   "segue": true,
+   "scarto": 4
+  }
+ ],
  "qimen_all_ea": true,
  "ore": [],
- "qimen_decide": []
+ "qimen_decide": [
+  {
+   "cross": "EURJPY",
+   "dir": "SHORT",
+   "lio": "LONG",
+   "trend": "SHORT",
+   "segue": true
+  }
+ ]
 }

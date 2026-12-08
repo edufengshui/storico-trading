@@ -73,5 +73,80 @@
    "prezzo_long": 0.8595,
    "prezzo_short": 0.8328
   }
+ },
+ "2026-12-08": {
+  "letto": "2026-12-08T00:14:13.680Z",
+  "EURUSD": {
+   "long": 76,
+   "short": 24,
+   "pos_long": 24007,
+   "pos_short": 9927,
+   "prezzo_long": 1.1273,
+   "prezzo_short": 1.0842
+  },
+  "GBPUSD": {
+   "long": 78,
+   "short": 22,
+   "pos_long": 11703,
+   "pos_short": 4177,
+   "prezzo_long": 1.327,
+   "prezzo_short": 1.2861
+  },
+  "USDJPY": {
+   "long": 33,
+   "short": 67,
+   "pos_long": 2433,
+   "pos_short": 3097,
+   "prezzo_long": 160.314,
+   "prezzo_short": 157.4426
+  },
+  "USDCAD": {
+   "long": 33,
+   "short": 67,
+   "pos_long": 1524,
+   "pos_short": 3653,
+   "prezzo_long": 1.424,
+   "prezzo_short": 1.4029
+  },
+  "EURJPY": {
+   "long": 61,
+   "short": 39,
+   "pos_long": 1992,
+   "pos_short": 987,
+   "prezzo_long": 178.3941,
+   "prezzo_short": 167.6859
+  },
+  "AUDUSD": {
+   "long": 82,
+   "short": 18,
+   "pos_long": 6509,
+   "pos_short": 1564,
+   "prezzo_long": 0.6819,
+   "prezzo_short": 0.6556
+  },
+  "EURGBP": {
+   "long": 91,
+   "short": 9,
+   "pos_long": 6482,
+   "pos_short": 1505,
+   "prezzo_long": 0.8468,
+   "prezzo_short": 0.836
+  },
+  "NZDUSD": {
+   "long": 93,
+   "short": 7,
+   "pos_long": 4566,
+   "pos_short": 679,
+   "prezzo_long": 0.5631,
+   "prezzo_short": 0.5469
+  },
+  "USDCHF": {
+   "long": 32,
+   "short": 68,
+   "pos_long": 1330,
+   "pos_short": 2909,
+   "prezzo_long": 0.8609,
+   "prezzo_short": 0.8335
+  }
  }
 }
