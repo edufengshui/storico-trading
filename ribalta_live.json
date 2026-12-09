@@ -12,5 +12,54 @@
    }
   },
   "trades": []
+ },
+ "2026-12-09": {
+  "dato": {
+   "ora_gmt": "19:00",
+   "valuta": "USD",
+   "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+   "esci_gmt": "18:00",
+   "ora_cinese_gmt": 19
+  },
+  "dati": {
+   "USD": {
+    "ora_gmt": "19:00",
+    "valuta": "USD",
+    "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+    "esci_gmt": "18:00",
+    "ora_cinese_gmt": 19
+   },
+   "EUR": null
+  },
+  "trades": [
+   {
+    "cross": "GBPUSD",
+    "dir": "LONG",
+    "dato": "USD 19:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "USDCHF",
+    "dir": "SHORT",
+    "dato": "USD 19:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "AUDUSD",
+    "dir": "SHORT",
+    "dato": "USD 19:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "EURUSD",
+    "dir": "LONG",
+    "dato": "USD 19:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
+  ]
  }
 }

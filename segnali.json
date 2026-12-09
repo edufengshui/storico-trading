@@ -1,91 +1,148 @@
 {
- "data": "2026-12-08",
- "generato": "2026-12-08T11:17:54.480Z",
+ "data": "2026-12-09",
+ "generato": "2026-12-09T00:14:13.702Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
- "dato_usa": null,
+ "dato_usa": {
+  "ora_gmt": "19:00",
+  "valuta": "USD",
+  "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+  "esci_gmt": "18:00",
+  "ora_cinese_gmt": 19
+ },
  "dati_giorno": {
-  "USD": null,
+  "USD": {
+   "ora_gmt": "19:00",
+   "valuta": "USD",
+   "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+   "esci_gmt": "18:00",
+   "ora_cinese_gmt": 19
+  },
   "EUR": null
  },
  "ribalta_attivo": false,
  "trades": [
   {
-   "cross": "USDCHF",
-   "dir": "SHORT",
+   "cross": "GBPUSD",
+   "dir": "LONG",
    "forza": "media",
    "forza_lio": "media",
-   "qmdj": "muto",
+   "qmdj": "contro",
    "seconda": {
-    "livello": 0.85349,
-    "pip": 9.8,
+    "livello": 1.30036,
+    "pip": 11.5,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    },
-   "ora_gmt": 7,
-   "ingresso": "prima ora segnata col verso del trade: 壬辰 07 GMT"
+   "ora_gmt": 11,
+   "ingresso": "prima ora segnata col verso del trade: 丙午 11 GMT",
+   "dato": {
+    "ora_gmt": "19:00",
+    "valuta": "USD",
+    "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+    "esci_gmt": "18:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
+  },
+  {
+   "cross": "USDCHF",
+   "dir": "SHORT",
+   "forza": "debole",
+   "forza_lio": "debole",
+   "qmdj": "muto",
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT",
+   "dato": {
+    "ora_gmt": "19:00",
+    "valuta": "USD",
+    "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+    "esci_gmt": "18:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
   },
   {
    "cross": "AUDUSD",
    "dir": "SHORT",
-   "forza": "media",
-   "forza_lio": "media",
+   "forza": "forte",
+   "forza_lio": "forte",
    "qmdj": "accordo",
    "seconda": {
-    "livello": 0.65878,
-    "pip": 8.7,
+    "livello": 0.65847,
+    "pip": 8.1,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    },
    "ora_gmt": 1,
-   "ingresso": "ora segnata contro il trade (甲午 11 GMT) ma ZF misto (seme non con lo ZF, palazzo timely: caso non detto, da leggere): 01 GMT",
-   "misto": true
+   "ingresso": "nessuna ora segnata: 01 GMT",
+   "dato": {
+    "ora_gmt": "19:00",
+    "valuta": "USD",
+    "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+    "esci_gmt": "18:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
   },
   {
    "cross": "EURUSD",
-   "dir": "SHORT",
+   "dir": "LONG",
    "forza": "qimen",
    "forza_lio": "fermo",
    "qmdj": "solo",
    "origine": "qimen",
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT"
+   "ora_gmt": 7,
+   "ingresso": "prima ora segnata col verso del trade: 甲辰 07 GMT",
+   "dato": {
+    "ora_gmt": "19:00",
+    "valuta": "USD",
+    "titolo": "USD Federal Funds Rate + USD FOMC Economic Projections + USD FOMC Statement",
+    "esci_gmt": "18:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
   }
  ],
  "saltati": [
   {
    "cross": "USDJPY",
-   "dir": "SHORT",
-   "forza_lio": "media",
-   "motivo": "Lio media col Semplificato e il qimen contro"
+   "dir": "LONG",
+   "forza_lio": "debole",
+   "motivo": "canale: supporto del trend 159.779, tetto del canale 161.969, prezzo al 49% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza — il qimen e' contro: il trade di Lio non si apre"
   },
   {
    "cross": "EURJPY",
+   "dir": "LONG",
+   "forza_lio": "debole",
+   "motivo": "ora segnata contro il trade (己酉 17 GMT) e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre"
+  },
+  {
+   "cross": "NZDUSD",
    "dir": "SHORT",
-   "forza_lio": "forte",
-   "motivo": "ora segnata contro il trade (癸巳 09 GMT) e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre"
+   "forza_lio": "fermo",
+   "motivo": "ora segnata contro il trade (己酉 17 GMT) e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre"
   }
  ],
  "qimen_lio_fermo": [
   {
    "cross": "EURUSD",
+   "dir": "LONG",
+   "trend": "SHORT",
+   "segue": false,
+   "scarto": 1
+  },
+  {
+   "cross": "NZDUSD",
    "dir": "SHORT",
    "trend": "SHORT",
    "segue": true,
-   "scarto": 4
+   "scarto": 3
   }
  ],
  "qimen_all_ea": true,
  "ore": [],
- "qimen_decide": [
-  {
-   "cross": "EURJPY",
-   "dir": "SHORT",
-   "lio": "LONG",
-   "trend": "SHORT",
-   "segue": true
-  }
- ]
+ "qimen_decide": []
 }
