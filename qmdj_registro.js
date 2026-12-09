@@ -49,7 +49,9 @@ function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
         for (let j = da; j < n; j++) { while (h.length >= 2) { const p = h[h.length - 2], q = h[h.length - 1], x = (v[q] - v[p]) * (j - p) - (v[j] - v[p]) * (q - p); if (sotto ? x >= 0 : x <= 0) h.pop(); else break; } h.push(j); }
         for (let k = h.length - 1; k >= 1; k--) if (h[k] - h[k - 1] >= CAN_LATO && h[k] <= n - 1 - fermo) return { a: h[k - 1], b: h[k], m: (v[h[k]] - v[h[k - 1]]) / (h[k] - h[k - 1]) };
         return null; };
-    const S = lato(lo, true, nato, CAN_FERMO); if (!S || S.m <= 0) return null; const sup = j => lo[S.a] + S.m * (j - S.a);
+    // S100 (Edu 09/12/2026, GBPUSD: "Non sta sbattendo contro il tetto del canale discendente?"): in una cascata senza rimbalzi l'unico
+    // lato lungo arriva fino agli ultimi giorni e la regola dei 3 giorni lo scartava: ora si tiene (fresca) e il prezzo risulta SULLA linea.
+    let S = lato(lo, true, nato, CAN_FERMO), fresca = false; if (!S || S.m <= 0) { S = lato(lo, true, nato, 0); fresca = true; } if (!S || S.m <= 0) return null; const sup = j => lo[S.a] + S.m * (j - S.a);
     // Edu 07/12/2026 (USDJPY: "il prezzo e' appena sbattuto sul tetto e sta tornando indietro"): il tetto e' la linea PER I MASSIMI come la
     // disegna lui, non la parallela (che su USDJPY stava a 162,4 e non vedeva il tocco del 02/12): ultimo lato lungo del guscio sopra i
     // massimi, contati da dove parte la linea di supporto. Senza un lato lungo che sale: la parallela per il massimo piu' lontano.
@@ -57,15 +59,16 @@ function canaleTratto(HI, LO, C, nato, dir, u, cifre) {
     if (T && T.m > 0) tet = j => hi[T.a] + T.m * (j - T.a); else { let w = 0; for (let j = S.a; j < n; j++) w = Math.max(w, hi[j] - sup(j)); tet = j => sup(j) + w; }
     if (tet(n) - sup(n) < u) return null;   // canale piu' stretto di una giornata: non e' un canale
     const pos = (c[n - 1] - sup(n - 1)) / (tet(n - 1) - sup(n - 1));
-    let toccoT = -1, toccoS = -1; for (let j = Math.max(S.b + (S.b > n - 4 ? 0 : 1), n - CAN_GIORNI); j < n; j++) { if (hi[j] >= tet(j) - CAN_AREA * u) toccoT = j; if (lo[j] <= sup(j) + CAN_AREA * u) toccoS = j; }
+    let toccoT = -1, toccoS = -1; for (let j = Math.max(S.b + (fresca || S.b > n - 4 ? 0 : 1), n - CAN_GIORNI); j < n; j++) { if (hi[j] >= tet(j) - CAN_AREA * u) toccoT = j; if (lo[j] <= sup(j) + CAN_AREA * u) toccoS = j; }
     let stato = 'mezzo';
     if (toccoS >= 0 && toccoS >= toccoT && c[n - 1] > c[n - 2] && c[n - 1] > sup(n - 1) - CAN_AREA * u) stato = 'supporto';
     else if (pos >= CAN_ALTO || (toccoT >= 0 && toccoT < n - 1 && c[n - 1] < c[toccoT])) stato = 'tetto';   // vicino al tetto, o toccato e da allora chiude piu' in basso
+    if (stato === 'mezzo' && toccoS >= 0 && toccoS >= toccoT && pos <= 0.25) stato = 'linea';   // sulla linea del trend, non ancora ripartito: non cambia il voto
     const f = x => (dir > 0 ? x : -x).toFixed(cifre), nL = dir > 0 ? 'supporto del trend' : 'resistenza del trend', nB = dir > 0 ? 'tetto del canale' : 'fondo del canale';
     return { stato, pos: Math.round(pos * 100) / 100, linea: +f(sup(n)), bordo: +f(tet(n)), da: S.a, linea0: +f(sup(S.a)), bordo0: +f(tet(S.a)), n: n,
       testo: nL + ' ' + f(sup(n)) + ', ' + nB + ' ' + f(tet(n)) + ', prezzo al ' + Math.round(pos * 100) + '% del canale: ' +
         (stato === 'tetto' ? (dir > 0 ? 'vicino al tetto o appena respinto verso il basso' : 'vicino al fondo o appena respinto verso l\'alto') + ', i pip macinati hanno meno forza'
-          : stato === 'supporto' ? (dir > 0 ? 'ha toccato il supporto del trend e ricomincia a salire' : 'ha toccato la resistenza del trend e ricomincia a scendere') + ', i pip macinati ingranano la marcia' : 'a meta\' strada') };
+          : stato === 'supporto' ? (dir > 0 ? 'ha toccato il supporto del trend e ricomincia a salire' : 'ha toccato la resistenza del trend e ricomincia a scendere') + ', i pip macinati ingranano la marcia' : stato === 'linea' ? 'e\' sulla linea del trend e non e\' ancora ripartito: o riparte col trend o la rompe' : 'a meta\' strada') };
   } catch (e) { return null; } }
 // S101 (07/12/2026, Edu "Fallo"): quando il canale non c'e' perche' il prezzo sta toccando la linea proprio adesso (ultimo punto della
 // linea negli ultimi CAN_FERMO giorni: il rimbalzo non e' ancora confermato), si dice e si disegna la linea. SOLO per l'app (sezione
