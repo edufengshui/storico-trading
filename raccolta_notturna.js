@@ -146,9 +146,13 @@ async function main() {
     // S81 (28/11/2026, Edu: "Voglio mandare il Qimen ALL'EA, e che quindi diventa operativo a tutti gli effetti"): dove Lio e' fermo
     // e il qimen (bilancia) ha un verdetto, il trade va all'EA come gli altri: forza "qimen" (l'EA da' 0,01 a tutto cio' che non e'
     // "forte"), senza seconda entrata. Misura del 27/11: qimen coi fermi di Lio 52,8% · 54,7% (detto a Edu, ha deciso lui).
+    // S102 (Edu 10/12/2026, "Approvo"): col verdetto netto (scarto della bilancia 3 o piu') il trade del qimen da solo prende il lotto
+    // pieno (forza "forte" -> 0,02 nell'EA). AVVISO DATO A EDU: nell'archivio (27/11, giorni di clash) scarto 3+ = 49% · 47%.
+    // Acceso con QIMEN_LOTTO_PIENO=1 (default: acceso; QIMEN_LOTTO_PIENO=0 spegne).
+    const QIMEN_LOTTO_PIENO = process.env.QIMEN_LOTTO_PIENO !== '0';
     const qmFermi = (weekend || !QR || !QR.segnaliFermi) ? [] : QR.segnaliFermi(qmGiorno);
     qmFermi.forEach(f => { if (!trades.some(t => t.cross === f.cross))
-      trades.push({ cross: f.cross, dir: f.dir, forza: 'qimen', forza_lio: 'fermo', qmdj: 'solo', origine: 'qimen' }); });
+      trades.push({ cross: f.cross, dir: f.dir, forza: (QIMEN_LOTTO_PIENO && f.scarto >= 3) ? 'forte' : 'qimen', forza_lio: 'fermo', qmdj: 'solo', origine: 'qimen', scarto: f.scarto }); });
     // S95 (regola dell'EA approvata da Edu il 03/12/2026): ogni trade entra nella prima ora segnata col suo verso (o alle 01:00 GMT);
     // con sole ore contrarie e ZF scoperto non si apre (va in "saltati"). Campo ora_gmt nel trade; l'EA 1.31 entra a quell'ora.
     let saltatiIng = [], tradesEA = trades;

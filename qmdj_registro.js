@@ -270,6 +270,10 @@ function ingressi(trades, qm) { const per = {}, saltati = [];
     t.ora_gmt = 1;
     if (!contro.length) { t.ingresso = 'nessuna ora segnata: 01 GMT'; return true; }
     const z = r.zf || null, oc = contro.map(pil).join(', ');
+    // S102 (Edu 10/12/2026, "Approvo", dopo USDJPY 10/12 saltato e salito +46 pip col trend): se il trade e' del QIMEN e va COL trend
+    // EMA, le ore contrarie con lo ZF scoperto non lo tolgono: entra alle 01 GMT. QIMEN_ORE_LEGGERE=0 spegne.
+    if (z && z.stato === 'scoperto' && /^qimen/.test(t.origine || '') && r.trend && t.dir === r.trend && process.env.QIMEN_ORE_LEGGERE !== '0') {
+      t.ingresso = 'ora segnata contro il trade (' + oc + ') e ZF scoperto, ma il qimen va col trend: 01 GMT'; t.ore_leggere = true; return true; }
     if (z && z.stato === 'scoperto') { saltati.push({ cross: t.cross, dir: t.dir, forza_lio: t.forza_lio || t.forza, motivo: 'ora segnata contro il trade (' + oc + ') e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre' }); return false; }
     t.ingresso = 'ora segnata contro il trade (' + oc + ') ma ZF ' + (z ? z.stato : 'non letto') + (z && z.stato === 'misto' ? ' (seme ' + (z.seme ? 'con' : 'non con') + ' lo ZF, palazzo ' + (z.timely ? 'timely' : 'untimely') + ': caso non detto, da leggere)' : '') + ': 01 GMT';
     if (z && z.stato === 'misto') t.misto = true; return true; });
