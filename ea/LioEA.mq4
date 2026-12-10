@@ -2,7 +2,7 @@
 //| LioEA.mq4 — S70 (17/11/2026), segno di vita S77 (24/11/2026),   |
 //| seconda entrata S79 (27/11/2026), ore della carta S93 (02/12/2026)|
 //| Entra alle 01:00 GMT sui segnali di Lio del giorno, esce alle    |
-//| 21:00 GMT, manda i risultati al Worker. Nessuno stop.            |
+//| 21:00 GMT, manda i risultati al Worker. Stop solo da +50 pip (1.34).|
 //| Lotto: 0,02 sui segnali forti, 0,01 su medi e deboli.            |
 //| SECONDA ENTRATA (Edu 27/11/2026): sui segnali forti e medi, se   |
 //| a un'ora piena fra le 02 e le 07 GMT il prezzo e' andato contro   |
@@ -24,12 +24,18 @@
 //| CrossVolumi; una volta sola manda anche tutto lo storico orario  |
 //| che MT4 ha in memoria, un cross e un anno per volta. Solo dati:  |
 //| non cambia nessun trade.                                         |
+//| STOP CHE SEGUE (1.34, Edu 10/12/2026: "all'inizio lo stop non e' |
+//| importante, lo diventa per assicurare un guadagno quando il trade |
+//| ha preso una chiara direzione. E del tipo trailing"): quando un   |
+//| trade dell'EA e' a +StopDaPip pip (50), lo stop va a              |
+//| StopDistanzaPip pip (30) dal prezzo e poi lo segue, solo a favore.|
+//| Prima dei 50 pip nessuno stop. Alle 21 GMT si esce come sempre.   |
 //| Va messo su UN solo grafico (qualsiasi cross).                   |
 //| Strumenti > Opzioni > Consiglieri esperti: permettere WebRequest |
 //| per l'indirizzo del Worker.                                      |
 //+------------------------------------------------------------------+
 #property copyright "Edu - DLR trading"
-#property version   "1.33"
+#property version   "1.34"
 #property strict
 
 input string UrlWorker             = "https://trading-forex-seed.decumano16.workers.dev";
@@ -54,6 +60,9 @@ input bool   MandaVolumi           = true;    // manda al Worker il volume orari
 input string CrossVolumi           = "EURUSD,GBPUSD,USDJPY,USDCHF,AUDUSD,USDCAD,NZDUSD,EURJPY,EURGBP";
 input int    AnnoInizioVolumi      = 2020;    // primo anno dello storico dei volumi
 input int    RimandaStoricoVolumi  = 0;       // cambiare il numero per rimandare tutto lo storico
+input bool   StopCheSegue          = true;    // stop che segue il prezzo dopo un guadagno (trailing)
+input double StopDaPip             = 50;      // da quanti pip di guadagno parte lo stop
+input double StopDistanzaPip       = 30;      // a quanti pip dal prezzo sta lo stop
 
 string GV_E, GV_R, GV_P;
 string statoEntrata = "in attesa";
@@ -62,6 +71,7 @@ string statoSeconda = "nessuna";
 string statoOre     = "nessuna";   // ingressi dopo l'01:00
 string statoGiro    = "nessuno";   // ribaltamenti sul dato USA
 string statoVolumi  = "in attesa"; // volume orario mandato al Worker
+string statoStop    = "nessuno";   // stop che segue il prezzo (1.34)
 datetime ultimoSegnali = 0, ultimoEsiti = 0, ultimoVivo = 0, ultimoVolumi = 0;
 
 int OnInit()
@@ -82,7 +92,50 @@ void OnDeinit(const int reason)
    Comment("");
   }
 
-void OnTick() { }
+void OnTick() { StopSegue(); }
+
+// 1.34 (Edu 10/12/2026): stop che segue il prezzo. Parte quando il trade e' a +StopDaPip pip,
+// sta a StopDistanzaPip pip dal prezzo e si sposta solo a favore (almeno 1 pip per volta).
+void StopSegue()
+  {
+   if(!StopCheSegue || StopDistanzaPip <= 0) return;
+   int conStop = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+     {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || !E_Nostro()) continue;
+      string sym = OrderSymbol();
+      int cifre = (int)MarketInfo(sym, MODE_DIGITS);
+      double punto = MarketInfo(sym, MODE_POINT);
+      double pip = (cifre == 3 || cifre == 5) ? punto * 10 : punto;
+      if(pip <= 0) continue;
+      double minimo = MarketInfo(sym, MODE_STOPLEVEL) * punto;
+      double sl = OrderStopLoss(), nuovo = 0;
+      if(OrderType() == OP_BUY)
+        {
+         double bid = MarketInfo(sym, MODE_BID);
+         if(sl > 0 && sl >= OrderOpenPrice()) conStop++;
+         if((bid - OrderOpenPrice()) / pip < StopDaPip) continue;
+         nuovo = NormalizeDouble(bid - StopDistanzaPip * pip, cifre);
+         if(bid - nuovo < minimo) continue;
+         if(sl > 0 && nuovo < sl + pip) continue;
+        }
+      else
+        {
+         double ask = MarketInfo(sym, MODE_ASK);
+         if(sl > 0 && sl <= OrderOpenPrice()) conStop++;
+         if((OrderOpenPrice() - ask) / pip < StopDaPip) continue;
+         nuovo = NormalizeDouble(ask + StopDistanzaPip * pip, cifre);
+         if(nuovo - ask < minimo) continue;
+         if(sl > 0 && nuovo > sl - pip) continue;
+        }
+      ResetLastError();
+      if(OrderModify(OrderTicket(), OrderOpenPrice(), nuovo, OrderTakeProfit(), 0, clrNONE))
+         Print("LioEA: stop di ", sym, " spostato a ", DoubleToString(nuovo, cifre));
+      else
+         Print("LioEA: stop di ", sym, " non spostato, errore ", GetLastError());
+     }
+   statoStop = (conStop > 0) ? IntegerToString(conStop) + " trade col guadagno protetto" : "nessuno (parte a +" + DoubleToString(StopDaPip, 0) + " pip)";
+  }
 
 int GiornoNum(datetime t) { return(TimeYear(t) * 10000 + TimeMonth(t) * 100 + TimeDay(t)); }
 string GiornoTxt(datetime t) { return(StringFormat("%04d-%02d-%02d", TimeYear(t), TimeMonth(t), TimeDay(t))); }
@@ -118,6 +171,7 @@ void Mostra()
            "\nIngressi dopo l'01:00: " + statoOre +
            (RibaltaSulDato ? "\nRibaltamento sul dato USA: " + statoGiro : "") +
            (MandaVolumi ? "\nVolumi: " + statoVolumi : "") +
+           (StopCheSegue ? "\nStop che segue: " + statoStop : "") +
            "\nTrade aperti: " + IntegerToString(ContaAperti()) +
            (IsTradeAllowed() ? "" : "\nATTENZIONE: AutoTrading spento"));
   }
@@ -561,6 +615,7 @@ void OnTimer()
    if((int)GlobalVariableGet(GV_E) == oggi && statoEntrata == "in attesa") statoEntrata = "fatto";
 
    Chiudi(true, oggi);                                   // sicurezza: trade rimasti aperti da un giorno prima
+   StopSegue();                                          // 1.34: anche dal timer (OnTick arriva solo dal cross del grafico)
 
    if(minuti >= OraUscitaGMT * 60)
      {
