@@ -1,6 +1,6 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-10 00:14 GMT · feed del 2026-12-10 · trade proposti oggi: 0 · esiti compilati stanotte: 5
+Aggiornato: 2026-12-10 14:52 GMT · feed del 2026-12-10 · trade proposti oggi: 0 · esiti compilati stanotte: 0
 
 ## Statistica dal 2026-09-15
 
