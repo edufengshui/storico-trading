@@ -61,5 +61,54 @@
     "motivo": "ora del dato non segnata"
    }
   ]
+ },
+ "2026-12-10": {
+  "dato": {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
+   "esci_gmt": "12:30",
+   "ora_cinese_gmt": 13
+  },
+  "dati": {
+   "USD": {
+    "ora_gmt": "13:30",
+    "valuta": "USD",
+    "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
+    "esci_gmt": "12:30",
+    "ora_cinese_gmt": 13
+   },
+   "EUR": null
+  },
+  "trades": [
+   {
+    "cross": "EURUSD",
+    "dir": "SHORT",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "GBPUSD",
+    "dir": "SHORT",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato 己未 segnata SHORT (ora che attiva il palazzo che il TY debole genera)"
+   },
+   {
+    "cross": "USDCHF",
+    "dir": "LONG",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "NZDUSD",
+    "dir": "LONG",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
+  ]
  }
 }
