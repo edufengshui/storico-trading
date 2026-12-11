@@ -274,6 +274,16 @@ function ingressi(trades, qm) { const per = {}, saltati = [];
     // EMA, le ore contrarie con lo ZF scoperto non lo tolgono: entra alle 01 GMT. QIMEN_ORE_LEGGERE=0 spegne.
     if (z && z.stato === 'scoperto' && /^qimen/.test(t.origine || '') && r.trend && t.dir === r.trend && process.env.QIMEN_ORE_LEGGERE !== '0') {
       t.ingresso = 'ora segnata contro il trade (' + oc + ') e ZF scoperto, ma il qimen va col trend: 01 GMT'; t.ore_leggere = true; return true; }
+    // S102 (Edu 11/12/2026, GBPUSD 11/12/2026: Lio SHORT forte, qimen LONG 6 a 1, ora Wu Chen segnata LONG, salito): "GBPUSD si doveva aprire
+    // LONG!". Quando il trade di Lio non si apre per l'ora contraria con lo ZF scoperto, il qimen e' contro Lio e l'ora contraria e' una delle
+    // due forme dettate l'11/12 (autoclash del Commander di fronte al giorno; fu yin con lo stelo dell'ora di fronte allo ZF debole), si apre
+    // il trade del QIMEN a quell'ora, lotto minimo. SOLO queste due forme: su tutte le ore contrarie (traduzione larga di Claude) il qimen
+    // contro Lio perde (/tmp/w/gira.js: 40-45% · 34-39%). QIMEN_GIRA_ORA=0 spegne.
+    if (z && z.stato === 'scoperto' && !t.origine && r.qmdj && r.qmdj !== t.dir && process.env.QIMEN_GIRA_ORA !== '0') {
+      const og = contro.find(o => o.dir === r.qmdj && (o.forme || []).some(f => /autoclash del Commander che sta di fronte al giorno|fu yin: lo stelo dell'ora nel palazzo timely/.test(f)));
+      if (og) { saltati.push({ cross: t.cross, dir: t.dir, forza_lio: t.forza_lio || t.forza, motivo: 'ora segnata contro il trade (' + oc + ') e ZF scoperto: il trade di Lio non si apre, entra il qimen ' + r.qmdj + ' alle ' + (og.ora_gmt < 10 ? '0' : '') + og.ora_gmt + ' GMT' });
+        t.lio = t.dir; t.dir = r.qmdj; t.forza_lio = t.forza_lio || t.forza; t.forza = 'qimen'; t.qmdj = 'decide'; t.origine = 'qimen-ora'; t.ora_gmt = og.ora_gmt; delete t.seconda;
+        t.ingresso = 'il qimen e\' contro Lio e l\'ora ' + pil(og) + ' colpisce: entra il qimen a quell\'ora'; return true; } }
     if (z && z.stato === 'scoperto') { saltati.push({ cross: t.cross, dir: t.dir, forza_lio: t.forza_lio || t.forza, motivo: 'ora segnata contro il trade (' + oc + ') e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre' }); return false; }
     t.ingresso = 'ora segnata contro il trade (' + oc + ') ma ZF ' + (z ? z.stato : 'non letto') + (z && z.stato === 'misto' ? ' (seme ' + (z.seme ? 'con' : 'non con') + ' lo ZF, palazzo ' + (z.timely ? 'timely' : 'untimely') + ': caso non detto, da leggere)' : '') + ': 01 GMT';
     if (z && z.stato === 'misto') t.misto = true; return true; });
