@@ -1,23 +1,11 @@
 {
- "data": "2026-12-10",
- "generato": "2026-12-10T14:52:12.792Z",
+ "data": "2026-12-11",
+ "generato": "2026-12-11T00:14:16.439Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
- "dato_usa": {
-  "ora_gmt": "13:30",
-  "valuta": "USD",
-  "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
-  "esci_gmt": "12:30",
-  "ora_cinese_gmt": 13
- },
+ "dato_usa": null,
  "dati_giorno": {
-  "USD": {
-   "ora_gmt": "13:30",
-   "valuta": "USD",
-   "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
-   "esci_gmt": "12:30",
-   "ora_cinese_gmt": 13
-  },
+  "USD": null,
   "EUR": null
  },
  "ribalta_attivo": false,
@@ -25,139 +13,125 @@
   {
    "cross": "EURUSD",
    "dir": "SHORT",
-   "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen",
+   "forza": "forte",
+   "forza_lio": "forte",
+   "qmdj": "accordo",
+   "motivo": "trend molto forte: forza 19.1 oltre 12 — il qimen conferma Lio",
+   "seconda": {
+    "livello": 1.07714,
+    "pip": 10.5,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   },
    "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT",
-   "dato": {
-    "ora_gmt": "13:30",
-    "valuta": "USD",
-    "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
-    "esci_gmt": "12:30",
-    "previsione": "resta",
-    "motivo": "ora del dato non segnata"
-   }
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
    "cross": "GBPUSD",
    "dir": "SHORT",
-   "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen",
+   "forza": "forte",
+   "forza_lio": "forte",
+   "qmdj": "muto",
+   "canale": "supporto",
+   "motivo": "canale: resistenza del trend 1.30325, fondo del canale 1.28674, prezzo al 80% del canale: ha toccato la resistenza del trend e ricomincia a scendere, i pip macinati ingranano la marcia — lotto pieno",
+   "seconda": {
+    "livello": 1.29187,
+    "pip": 12.1,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   },
    "ora_gmt": 1,
-   "ingresso": "prima ora segnata col verso del trade: 癸丑 01 GMT",
-   "dato": {
-    "ora_gmt": "13:30",
-    "valuta": "USD",
-    "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
-    "esci_gmt": "12:30",
-    "previsione": "resta",
-    "motivo": "ora del dato 己未 segnata SHORT (ora che attiva il palazzo che il TY debole genera)"
-   }
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
-   "cross": "USDCHF",
+   "cross": "USDJPY",
    "dir": "LONG",
    "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen",
+   "forza_lio": "media",
+   "qmdj": "decide",
+   "origine": "qimen-forza",
+   "lio": "SHORT",
+   "motivo": "trend molto forte: forza 12.9 oltre 12",
    "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT",
-   "dato": {
-    "ora_gmt": "13:30",
-    "valuta": "USD",
-    "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
-    "esci_gmt": "12:30",
-    "previsione": "resta",
-    "motivo": "ora del dato non segnata"
-   }
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
    "cross": "NZDUSD",
-   "dir": "LONG",
+   "dir": "SHORT",
    "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen",
+   "forza_lio": "forte",
+   "qmdj": "decide",
+   "origine": "qimen-forza",
+   "lio": "LONG",
+   "motivo": "trend molto forte: forza 18 oltre 12",
    "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT",
-   "dato": {
-    "ora_gmt": "13:30",
-    "valuta": "USD",
-    "titolo": "USD Core CPI m/m + USD Core CPI y/y + USD CPI m/m + USD CPI y/y",
-    "esci_gmt": "12:30",
-    "previsione": "resta",
-    "motivo": "ora del dato non segnata"
-   }
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
    "cross": "EURJPY",
    "dir": "SHORT",
-   "forza": "qimen",
+   "forza": "forte",
+   "forza_lio": "forte",
+   "qmdj": "accordo",
+   "motivo": "trend molto forte: forza 14.5 oltre 12 — il qimen conferma Lio",
+   "seconda": {
+    "livello": 174.123,
+    "pip": 18.1,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   },
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT"
+  },
+  {
+   "cross": "AUDUSD",
+   "dir": "SHORT",
+   "forza": "forte",
    "forza_lio": "fermo",
    "qmdj": "solo",
    "origine": "qimen",
-   "ora_gmt": 7,
-   "ingresso": "prima ora segnata col verso del trade: 丙辰 07 GMT"
+   "scarto": 5,
+   "ora_gmt": 1,
+   "ingresso": "ora segnata contro il trade (庚午 11 GMT) ma ZF misto (seme non con lo ZF, palazzo timely: caso non detto, da leggere): 01 GMT",
+   "misto": true
   }
  ],
  "saltati": [
   {
-   "cross": "USDJPY",
+   "cross": "USDCHF",
    "dir": "LONG",
-   "forza_lio": "fermo",
-   "motivo": "ora segnata contro il trade (己未 13 GMT, 庚申 15 GMT) e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre"
+   "forza_lio": "media",
+   "motivo": "canale: supporto del trend 0.84170, tetto del canale 0.86755, prezzo al 97% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza — il qimen e' contro: il trade di Lio non si apre"
   }
  ],
  "qimen_lio_fermo": [
   {
-   "cross": "EURUSD",
+   "cross": "AUDUSD",
    "dir": "SHORT",
    "trend": "SHORT",
    "segue": true,
-   "scarto": 3
-  },
-  {
-   "cross": "GBPUSD",
-   "dir": "SHORT",
-   "trend": "SHORT",
-   "segue": true,
-   "scarto": 1
-  },
-  {
-   "cross": "USDJPY",
-   "dir": "LONG",
-   "trend": "LONG",
-   "segue": true,
-   "scarto": 2
-  },
-  {
-   "cross": "USDCHF",
-   "dir": "LONG",
-   "trend": "LONG",
-   "segue": true,
-   "scarto": 1
-  },
-  {
-   "cross": "NZDUSD",
-   "dir": "LONG",
-   "trend": "SHORT",
-   "segue": false,
-   "scarto": 1
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "SHORT",
-   "trend": "LONG",
-   "segue": false,
-   "scarto": 2
+   "scarto": 5
   }
  ],
  "qimen_all_ea": true,
  "ore": [],
- "qimen_decide": []
+ "qimen_decide": [
+  {
+   "cross": "USDJPY",
+   "dir": "LONG",
+   "lio": "SHORT",
+   "trend": "LONG",
+   "segue": true
+  },
+  {
+   "cross": "NZDUSD",
+   "dir": "SHORT",
+   "lio": "LONG",
+   "trend": "SHORT",
+   "segue": true
+  }
+ ]
 }

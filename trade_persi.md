@@ -1,6 +1,6 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-10 14:52 GMT · feed del 2026-12-10 · trade proposti oggi: 0 · esiti compilati stanotte: 0
+Aggiornato: 2026-12-11 00:14 GMT · feed del 2026-12-11 · trade proposti oggi: 6 (EURUSD SHORT, GBPUSD SHORT, USDJPY SHORT, USDCHF LONG, NZDUSD LONG, EURJPY SHORT) · esiti compilati stanotte: 0
 
 ## Statistica dal 2026-09-15
 
@@ -18,7 +18,7 @@ Aggiornato: 2026-12-10 14:52 GMT · feed del 2026-12-10 · trade proposti oggi: 
 | Mese 2026-11 | 52 | 28 | 22 | 56% | +355 |
 | Mese 2026-12 | 35 | 20 | 14 | 58,8% | +159 |
 
-Trade ancora senza esito: 10. Un trade a 0 pip non conta ne' come vinto ne' come perso.
+Trade ancora senza esito: 16. Un trade a 0 pip non conta ne' come vinto ne' come perso.
 
 Trade perdenti del report:
 
