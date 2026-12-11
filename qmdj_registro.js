@@ -164,7 +164,7 @@ function aggiorna(reg, data, DIR, feed) {
     const tr = /LONG/i.test(t.trend) ? 'LONG' : /SHORT/i.test(t.trend) ? 'SHORT' : null; if (!tr) continue;
     const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), BR[((t.seed - 1) % 12 + 12) % 12]); if (!ch) continue;
     const fila = filaTrend(DIR, t.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
-    const cpip = contatorePip(DIR, t.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; ch.pipCanale = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.stato : null; ch.pipCanaleTesto = cpip && cpip.canale ? cpip.canale.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, t.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
+    const cpip = contatorePip(DIR, t.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; ch.pipCanale = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.stato : null; ch.pipCanalePos = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.pos : null; ch.pipCanaleTesto = cpip && cpip.canale ? cpip.canale.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, t.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
     const u = Q.unito(ch, tr) || {};
     // S78 (Edu 25/11/2026): la BILANCIA scritta prima dell'entrata. Indicazioni del QMDJ (pesi a 1) + Lio (1 punto, 2 se forte).
     // Non decide niente: serve a contare in avanti.
@@ -188,7 +188,7 @@ function aggiorna(reg, data, DIR, feed) {
       const tr = r.direction === 'up' ? 'LONG' : r.direction === 'down' ? 'SHORT' : null; if (!tr) continue;
       const ch = Q.oraria(Date.UTC(p[0], p[1] - 1, p[2]), r.branch); if (!ch) continue;
       const fila = filaTrend(DIR, r.cross, data, tr); ch.filaTrend = fila;   // S83: griglia di partenza del trend
-      const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; ch.pipCanale = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.stato : null; ch.pipCanaleTesto = cpip && cpip.canale ? cpip.canale.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, r.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
+      const cpip = contatorePip(DIR, r.cross, data, tr); ch.pipZF = cpip ? cpip.forza : null; ch.pipTesto = cpip ? cpip.testo : null; ch.pipCanale = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.stato : null; ch.pipCanalePos = cpip && cpip.canale && cpip.verso === tr ? cpip.canale.pos : null; ch.pipCanaleTesto = cpip && cpip.canale ? cpip.canale.testo : null; const trt = tratto(cpip, tr); ch.trattoTesto = trt ? trt.testo : null; const sr = livelliSR(DIR, r.cross, data, tr, ch);   // S83: contatore dei pip (forza dello ZF)
       const b = Q.bilancia ? Q.bilancia(ch, tr) : null; if (!b) continue;
       fermi.push({ cross: r.cross, trend: tr, seed: r.seed == null ? null : r.seed, qmdj: b.dir || null, long: b.long, short: b.short, scarto: Math.abs(b.long - b.short),
         segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, sr: sr, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) , ore: oreDi(Q, ch, tr), zf: sostegno(Q, ch) });
