@@ -42,6 +42,28 @@ Trade del report coi dati calcolati come nel backtest: EURUSD SHORT LI, GBPUSD S
 
 ---
 
+# Confronto fra il feed del Worker e il calcolo del backtest — 2026-12-11
+
+Ogni casella: Worker / backtest (barre orarie, chiusure delle 21:00 UTC lun-ven).
+
+| cross | seme | trend | consolidato | durata | esito di ieri (pip) | differenze |
+|---|---|---|---|---|---|---|
+| EURUSD | 107 / 107 | down / down | true / true | 23 / 23 | -127.3 / -127.3 | uguale |
+| GBPUSD | 129 / 129 | down / down | true / true | 23 / 1 | -137.8 / -137.8 | durata |
+| USDJPY | 161 / 161 | up / up | true / true | 13 / 13 | 56.1 / 56.1 | uguale |
+| USDCHF | 86 / 86 | up / up | true / true | 10 / 10 | 119.4 / 119.4 | uguale |
+| AUDUSD | 64 / 64 | down / down | true / true | 26 / 26 | -96.2 / -96.2 | uguale |
+| USDCAD | 144 / 144 | up / up | false / false | 2 / 2 | 109.5 / 109.5 | uguale |
+| NZDUSD | 53 / 53 | down / down | true / true | 23 / 1 | -82.8 / -82.8 | durata |
+| EURJPY | 173 / 173 | down / down | true / true | 1 / 1 | -144.5 / -144.5 | uguale |
+| EURGBP | 83 / 83 | down / down | false / false | 2 / 3 | -9.5 / -9.5 | durata |
+
+Trade del report col feed del Worker: EURUSD SHORT LI, GBPUSD SHORT LI, USDJPY SHORT LI, USDCHF LONG LI, NZDUSD LONG LI, EURJPY SHORT LI
+
+Trade del report coi dati calcolati come nel backtest: EURUSD SHORT LI, GBPUSD SHORT LI, USDJPY SHORT LI, USDCHF LONG LI, NZDUSD LONG LI, EURJPY SHORT LI
+
+---
+
 # Confronto fra il feed del Worker e il calcolo del backtest — 2026-12-10
 
 Ogni casella: Worker / backtest (barre orarie, chiusure delle 21:00 UTC lun-ven).

@@ -8115,6 +8115,16 @@
      "seme": false,
      "timely": true,
      "stato": "misto"
+    },
+    "ea": {
+     "verso": "SHORT",
+     "lotti": 0.02,
+     "entrata": "01:00",
+     "prezzoEntrata": 0.65017,
+     "uscita": "10:19",
+     "prezzoUscita": 0.65321,
+     "pip": -30.4,
+     "profitto": -5.61
     }
    }
   ]
