@@ -50,5 +50,46 @@
    "titolo": "CPI y/y"
   }
  ],
- "_letto": "2026-12-12T15:06:20.985Z"
+ "_letto": "2026-12-13T13:53:45.692Z",
+ "2026-12-15": [
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "Core PPI m/m"
+  },
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "PPI m/m"
+  }
+ ],
+ "2026-12-16": [
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "Core Retail Sales m/m"
+  },
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "Retail Sales m/m"
+  }
+ ],
+ "2026-12-17": [
+  {
+   "ora_gmt": "13:15",
+   "valuta": "EUR",
+   "titolo": "Main Refinancing Rate"
+  },
+  {
+   "ora_gmt": "13:15",
+   "valuta": "EUR",
+   "titolo": "Monetary Policy Statement"
+  },
+  {
+   "ora_gmt": "13:45",
+   "valuta": "EUR",
+   "titolo": "ECB Press Conference"
+  }
+ ]
 }
