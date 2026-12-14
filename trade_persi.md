@@ -1,6 +1,6 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-14 00:14 GMT · feed del 2026-12-14 · trade proposti oggi: 6 (GBPUSD SHORT, AUDUSD LONG, NZDUSD LONG, EURJPY LONG, EURUSD LONG, USDJPY LONG) · esiti compilati stanotte: 6
+Aggiornato: 2026-12-14 14:55 GMT · feed del 2026-12-14 · trade proposti oggi: 6 (GBPUSD SHORT, AUDUSD LONG, NZDUSD LONG, EURJPY LONG, EURUSD LONG, USDJPY LONG) · esiti compilati stanotte: 0
 
 ## Statistica dal 2026-09-15
 
