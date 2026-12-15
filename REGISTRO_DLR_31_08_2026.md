@@ -1865,3 +1865,12 @@ IDEA DI CLAUDE (NON di Edu, da validare): UN RAMO PRESENTE IN TUTTE E DUE LE SQU
 Torna: USDCHF 24/11, AUDUSD e EURJPY 30/11, USDJPY 03/12, USDCHF 09/12, AUDUSD 09/12 (sei). Non torna: EURJPY 01/12, USDJPY 07/12,
 USDJPY 08/12 (tre). ATTENZIONE: rovescerebbe i tre trade di oggi USDJPY, NZDUSD, EURJPY (Hai, You | You, Wei: You in comune, resta Wei
 che controlla Hai -> vince la casa -> NON segue). Gli esiti di stasera lo provano.
+
+EDU (15/12, sul Chou di USDCHF 09/12, mese Zi): "Chou e' vuoto ma timely perche' in stagione, forse va visto cosi'".
+-> PRECISA la frase sopra: non "i vuoti non sono vuoti", ma UN VUOTO IN STAGIONE NON E' VUOTO. "Forse": in prova.
+TRADUZIONE DI CLAUDE (stretta, da confermare): "in stagione" = i tre rami della stagione stessa (inverno: Hai, Zi, Chou). Con questa:
+tornano di nuovo USDCHF 25/11 (Si vuoto, fuori stagione), AUDUSD e EURJPY 30/11 (Yin vuoto), USDCHF 01/12 (Mao vuoto), e torna anche
+GBPUSD 09/12 (Zi vuoto ma in stagione: campione, genera Mao della casa). Oggi 15/12 i vuoti Zi e Chou sono in stagione: pieni; le sette
+letture dei trade di oggi non cambiano. SE invece contasse come "in stagione" anche il Legno aiutato dall'acqua (Yin, Mao), le carte del
+30/11 e del 01/12 non tornerebbero: CHIESTO A EDU.
+L'idea del "ramo in comune" (mia) non serve piu' per il 30/11; resta da validare, gli esiti di stasera la provano.
