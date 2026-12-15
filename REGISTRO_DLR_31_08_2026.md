@@ -1928,3 +1928,11 @@ Casa B-W -> segue: 6 su 11; 53% su 148 · 54% su 142. Da sola non basta: manca u
 COPPIA GEMELLA: USDCHF 15/10 e GBPUSD 14/12, stesso giorno Ren Xu, stesse letture (Si, Hai | Chen, Xu), stessi messaggi (Si, Hai, Si): la
 prima (mese Xu, Terra forte) non segue 48, la seconda (mese Zi, Acqua forte) segue 68. IPOTESI MIA: decide la stagione. CONTRO: USDCAD 25/11
 era nel mese Hai, Acqua forte, e l'ospite ha perso. CHIESTO A EDU.
+
+EDU (15/12): "Le carte total clash come GBPUSD 14/12 le saltiamo" -> REGOLA: Fan Yin = carta saltata (insieme alle squadre identiche).
+METODO AGGIORNATO: dlr_lavoro/metodo_s105.js (salti; Brother-Wealth di Edu; campioni e flusso; messaggi 2 e 3 sul campione del vincitore).
+ESTENSIONI DI CLAUDE: i messaggi si applicano DOPO Brother-Wealth (chiude NZDUSD 09/11 e USDJPY 20/10); un Brother vuoto non controlla.
+CONTO: dal vivo 68% su 88; Lio confermato 68% su 50, contraddetto 32% su 38. Sei anni 50% · 51%; Lio confermato 71 · 69%, contraddetto
+71 · 69%. I Fan Yin saltati: Lio li' vinceva 6 su 12 dal vivo.
+PORTATA A EDU: USDCAD 10/11/2026 (Zi, Wei V | Wei V, Yin; LONG, +70 segue, il metodo dice non segue). Provato e caduto: ramo del giorno sopra
+lo stelo = la casa passa all'ospite (dlr_lavoro/casa_passa_ospite.js: 6 su 12; 99 su 196 · 70 su 140).
