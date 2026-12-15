@@ -1759,3 +1759,14 @@ per questo che prosciuga il Legno del Ti con forza piena.
 Questa lettura NON cambia la regola dello Hu Gua cablata in S41 (il concorrente del Ti), che
 guarda entrambi i nucleari e li assegna ai due lati secondo la posizione della mutante. Da
 misurare a parte.
+
+
+## DOTTRINA RICEVUTA — LA STAGIONE NEL CONFRONTO FRA LE LETTURE (Edu, 15/12/2026, non cablata)
+
+"quando l'acqua e' forte la stagione aiuta il Legno e indebolisce il metallo ma per il momento non diamo
+ancora un punteggio alto a questa circostanza." Quindi: la stagione entra con PESO BASSO e non sceglie il campione da sola.
+
+Carta AUDUSD 14/12/2026 (seme 65, ora Chen; letture You/Ren, Wei/You, Shen/Xu, Wu/Shen; messaggi Wu, Chen, Yin; -69 pip).
+LETTURA DI CLAUDE, DA VALIDARE: campioni -> Wu batte You, host (LONG, sbagliato); flusso -> Wu genera Wei (e si combina con Wei),
+Wei genera You: guest (SHORT, giusto). DOMANDA A EDU: il ponte toglie il controllo, cioe' il flusso viene prima dei campioni?
+STESSA CARTA lo stesso giorno: NZDUSD seme 53 -39 pip, USDJPY seme 161 +37 pip (la stessa lettura li' sbaglia).
