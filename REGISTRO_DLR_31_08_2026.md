@@ -1796,3 +1796,7 @@ cambiare se questo sistema fosse giusto al 100%". LETTURE DI CLAUDE (esiti da co
   netta: Wu controlla Shen, Chou e' vuoto, la squadra ospite e' divisa (Shen controlla Mao).
 - Senza trade: USDCAD 144 (Chen, Wei | Yin, Si) e EURGBP 83 (carta di EURUSD): ospite vince anche li'.
 AVVISO: in tutte e nove le carte di oggi la mia lettura fa vincere l'ospite. O il giorno e' cosi', o la mia lettura pende verso il flusso.
+
+EDU (15/12, carta GBPUSD 15/12/2026, seme 128, 4a lettura Chou vuoto): "Non lo so vedremo, pero' si puo' sempre dire che l'ora Wei del
+Seme clasha Chou fuori dal vuoto". -> il ramo dell'ora del seme che clasha un ramo vuoto lo toglie dal vuoto. NON e' una regola ferma
+("vedremo"): controllare con l'esito di GBPUSD del 15/12 (lettura SHORT, trade lanciato LONG dal qimen).
