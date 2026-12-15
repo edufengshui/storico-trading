@@ -1919,3 +1919,12 @@ EDU (15/12): "Sono favorevole a cablare subito, non prima di aver visto altre ca
 carte, poi si cabla il metodo in prova come conferma di Lio (contrario -> trade saltato).
 PORTATA: USDCAD 25/11 (3o messaggio Chen vuoto, controlla Hai; l'ora del seme You si combina con Chen: lo toglie dal vuoto? ipotesi mia).
 Messaggio 2 o 3 vuoto che controlla il campione, dal 29/09 sopra 10 pip: agisce 3 carte su 7, non decide.
+
+EDU (15/12, carta USDCAD 25/11/2026): "Va detto che Hai controlla 1L Wu che e' il Wealth. S Brother controlla Wealth nel proprio campo non
+puo' vincere." -> Brother (elemento dello stelo del giorno) che controlla il Wealth nella STESSA squadra: quella squadra non vince.
+USDCAD 25/11 TORNA (ospite Wu, Hai perde). L'ipotesi You-Chen che toglie dal vuoto non serve.
+CONTROLLO (dlr_lavoro/brother_controlla_wealth.js): ospite B-W -> non segue: dal vivo 3 su 7; sei anni 44% su 86 · 52% su 79.
+Casa B-W -> segue: 6 su 11; 53% su 148 · 54% su 142. Da sola non basta: manca una condizione.
+COPPIA GEMELLA: USDCHF 15/10 e GBPUSD 14/12, stesso giorno Ren Xu, stesse letture (Si, Hai | Chen, Xu), stessi messaggi (Si, Hai, Si): la
+prima (mese Xu, Terra forte) non segue 48, la seconda (mese Zi, Acqua forte) segue 68. IPOTESI MIA: decide la stagione. CONTRO: USDCAD 25/11
+era nel mese Hai, Acqua forte, e l'ospite ha perso. CHIESTO A EDU.
