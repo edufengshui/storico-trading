@@ -1936,3 +1936,8 @@ CONTO: dal vivo 68% su 88; Lio confermato 68% su 50, contraddetto 32% su 38. Sei
 71 · 69%. I Fan Yin saltati: Lio li' vinceva 6 su 12 dal vivo.
 PORTATA A EDU: USDCAD 10/11/2026 (Zi, Wei V | Wei V, Yin; LONG, +70 segue, il metodo dice non segue). Provato e caduto: ramo del giorno sopra
 lo stelo = la casa passa all'ospite (dlr_lavoro/casa_passa_ospite.js: 6 su 12; 99 su 196 · 70 su 140).
+
+EDU (15/12): "Tornano se i messaggi si leggono dopo, cioe' se un messaggio puo' abbattere il campione di chi ha vinto. Se succede cosi' come
+muove la statistica?" MISURA (dlr_lavoro/ordine_messaggi.js), messaggi PRIMA -> DOPO Brother-Wealth: dal vivo 60/88 -> 60/88 (4 carte girate:
+NZDUSD 09/11 e USDJPY 20/10 si aggiustano, USDCAD 02/10 e EURJPY 30/10 si guastano); prima 2024 50,0 -> 49,7% (31 giuste su 67 girate); dal 2024
+51,0 -> 50,7% (23 su 50). ESTENSIONE MIA, MISURA PEGGIO: SPENTA (MSGDOPO=1 la riaccende). NZDUSD 09/11 e USDJPY 20/10 tornano APERTE.

@@ -7,7 +7,8 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  // un Brother vuoto non controlla (estensione di Claude)
  const bw=i=>{const b=S[z.g[0]],l=[z.L[i],z.L[i+1]];return l.some(x=>E[n(x)]===b&&!x.includes('(V)'))&&l.some(x=>E[n(x)]===C[b])};z.bo=bw(0);z.bc=bw(2);
  z.senzaBW=z.fan||z.id?'salta':z.r23;// ordine: B-W sceglie chi vince, poi un messaggio 2 o 3 non vuoto che controlla il campione del vincitore lo abbatte (estensione di Claude)
- z.base=z.bo&&!z.bc?'non':z.bc&&!z.bo?'segue':z.r;const w=z.base==='segue'?z.cg:z.base==='non'?z.ch:null;z.abb=!!w&&[1,2].some(i=>!z.M[i].includes('(V)')&&C[E[n(z.M[i])]]===E[w]);z.esito=z.fan||z.id?'salta':z.abb?(z.base==='segue'?'non':'segue'):z.base;return z;}
+ z.base=z.bo&&!z.bc?'non':z.bc&&!z.bo?'segue':z.r;const w=z.base==='segue'?z.cg:z.base==='non'?z.ch:null;z.abb=!!w&&[1,2].some(i=>!z.M[i].includes('(V)')&&C[E[n(z.M[i])]]===E[w]);// MSGDOPO=1: i messaggi abbattono anche chi vince per Brother-Wealth (estensione di Claude, SPENTA: misura peggio)
+ z.esito=z.fan||z.id?'salta':z.abb&&(z.bo===z.bc||process.env.MSGDOPO)?(z.base==='segue'?'non':'segue'):z.base;return z;}
 module.exports={metodo};
 if(require.main===module){const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}
  const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return +s.slice(0,Math.abs(p)<1?2:3)},ok=x=>/^(LONG|SHORT)$/.test(x)?x:null,V=[],A=[];

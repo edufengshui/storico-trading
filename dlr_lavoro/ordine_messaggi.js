@@ -1,0 +1,9 @@
+process.env.MSGDOPO='1';
+// I messaggi prima o dopo Brother-Wealth: PRIMA = quando c'e' B-W decide B-W e i messaggi non toccano; DOPO = un messaggio puo' abbattere anche chi ha vinto per B-W.
+const {metodo}=require('./metodo_s105.js'),fs=require('fs');const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}
+const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return +s.slice(0,Math.abs(p)<1?2:3)},T=[];
+const add=(z,x)=>{if(!z||z.esito==='salta'||z.esito==='pari')return;const bw=z.bo!==z.bc;T.push({...x,z,bw,dopo:z.esito,prima:bw?z.base:z.esito,nessuno:z.base})};
+for(const d in R){if(d>='2026-12-15')continue;for(const x of R[d]){const b=H[x.cross].filter(t=>t.t.startsWith(d)&&+t.t.slice(11,13)<=21);if(!b.length)continue;const mv=(b.at(-1).c-b[0].o)*(x.cross.includes('JPY')?100:1e4);if(Math.abs(mv)<10)continue;add(metodo(d,x.seed),{p:'VIVO',d,cr:x.cross,m:Math.abs(mv),v:(mv>0)===(x.trend==='LONG')?'segue':'non'});}}
+for(const x of D){const op=o[x.cross+'|'+x.date];if(!op||!x.real||Math.abs(x.move)<10)continue;add(metodo(x.date,f3(op)),{p:x.date<'2024'?'prima 2024':'dal 2024',d:x.date,cr:x.cross,m:Math.abs(x.move),v:x.real===x.trend?'segue':'non'});}
+const q=(a,k)=>`${a.filter(t=>t[k]===t.v).length}/${a.length} ${(100*a.filter(t=>t[k]===t.v).length/a.length).toFixed(1)}% ${a.reduce((s,t)=>s+(t[k]===t.v?t.m:-t.m),0).toFixed(0)} pip`;
+for(const p of ['VIVO','prima 2024','dal 2024']){const a=T.filter(t=>t.p===p),g=a.filter(t=>t.prima!==t.dopo);console.log(p,'| PRIMA',q(a,'prima'),'| DOPO',q(a,'dopo'),'| carte girate, giuste DOPO',q(g,'dopo'));if(p==='VIVO')for(const t of g)console.log('  ',t.d,t.cr,t.z.L.join(' '),'msg',t.z.M.join(' '),'ora dice',t.dopo,'vero',t.v,t.m.toFixed(0));}
