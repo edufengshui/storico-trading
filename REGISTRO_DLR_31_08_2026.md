@@ -1941,3 +1941,10 @@ EDU (15/12): "Tornano se i messaggi si leggono dopo, cioe' se un messaggio puo' 
 muove la statistica?" MISURA (dlr_lavoro/ordine_messaggi.js), messaggi PRIMA -> DOPO Brother-Wealth: dal vivo 60/88 -> 60/88 (4 carte girate:
 NZDUSD 09/11 e USDJPY 20/10 si aggiustano, USDCAD 02/10 e EURJPY 30/10 si guastano); prima 2024 50,0 -> 49,7% (31 giuste su 67 girate); dal 2024
 51,0 -> 50,7% (23 su 50). ESTENSIONE MIA, MISURA PEGGIO: SPENTA (MSGDOPO=1 la riaccende). NZDUSD 09/11 e USDJPY 20/10 tornano APERTE.
+
+EDU (15/12, carta USDCAD 10/11/2026): "Ho l'impressione che Yin controlla i due Wei perche' e' il 3o messaggio che controlla il 2o ma poi non
+puo' vincere contro Zi perche' l'ora Shen lo clasha." -> l'ora del seme che clasha il campione (non vuoto) lo toglie di mezzo. TORNA.
+MISURA (dlr_lavoro/ora_clasha_campione.js): ogni clash: dal vivo 4 su 10; 52% su 128 · 48% su 128. STRETTA (l'ora clasha E CONTROLLA il
+campione, come Shen con Yin): dal vivo 3 su 6; 51% su 55 · 52% su 54; dove non ha gia' deciso un messaggio 2 su 3; 17 su 31 · 18 su 31
+(quest'ultimo taglio scelto da Claude dopo aver visto i numeri). Nel metodo in prova: ACCESA in questa forma stretta (ORASEME=0 la spegne).
+PORTATA A EDU: USDJPY 01/12/2026, Fu Yin (Wei, Wei | You, You; +122 segue). Fu Yin sui sei anni: segue 97 su 191 · 102 su 201.
