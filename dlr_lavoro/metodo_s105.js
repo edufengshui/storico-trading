@@ -9,6 +9,10 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  z.senzaBW=z.fan||z.fu||z.id?'salta':z.r23;// ordine: B-W sceglie chi vince, poi un messaggio 2 o 3 non vuoto che controlla il campione del vincitore lo abbatte (estensione di Claude)
  z.base=z.bo&&!z.bc?'non':z.bc&&!z.bo?'segue':z.r;const w=z.base==='segue'?z.cg:z.base==='non'?z.ch:null;z.abb=!!w&&[1,2].some(i=>!z.M[i].includes('(V)')&&C[E[n(z.M[i])]]===E[w]);// MSGDOPO=1: i messaggi abbattono anche chi vince per Brother-Wealth (estensione di Claude, SPENTA: misura peggio)
  z.esito=z.fan||z.fu||z.id?'salta':z.abb&&(z.bo===z.bc||process.env.MSGDOPO)?(z.base==='segue'?'non':'segue'):z.base;
+ // Edu (NZDUSD 09/11, "DS: da Chen a Chou si va indietro"): l'ospite in ritirata (1a->2a stesso elemento, un passo indietro) non vince.
+ // Salvo quando un messaggio ha abbattuto il campione della casa (EURJPY 09/12; condizione di Claude). RITIRATADLR=0 la spegne.
+ const TE=['Chou','Chen','Wei','Xu'],AV={Hai:'Zi',Yin:'Mao',Si:'Wu',Shen:'You'},passo=(a,b)=>{a=n(a);b=n(b);if(AV[a]===b)return 1;if(AV[b]===a)return -1;const i=TE.indexOf(a),j=TE.indexOf(b);if(i<0||j<0||i===j)return 0;const d=(j-i+4)%4;return d===1?1:d===3?-1:0};
+ z.rit=passo(z.L[0],z.L[1])<0&&passo(z.L[2],z.L[3])>=0;if(z.rit&&z.esito!=='salta'&&!(z.base==='non'&&z.abb)&&process.env.RITIRATADLR!=='0')z.esito='non';
  // Edu (USDCAD 10/11): l'ora del seme che clasha e controlla il campione vincente lo toglie di mezzo (dove il verdetto non viene gia' da un messaggio). ORASEME=0 la spegne
  const cw=z.esito==='segue'?z.cg:z.esito==='non'?z.ch:null;z.ora=!!cw&&!(z.abb&&z.esito!==z.base)&&(z.esito==='segue'?z.L.slice(0,2):z.L.slice(2)).includes(cw)&&(P.indexOf(cw)-P.indexOf(z.hb)+12)%12===6&&C[E[z.hb]]===E[cw];if(z.ora&&process.env.ORASEME!=='0')z.esito=z.esito==='segue'?'non':'segue';
  return z;}

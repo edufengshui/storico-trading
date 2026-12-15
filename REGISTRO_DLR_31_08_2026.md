@@ -1958,3 +1958,12 @@ EDU (15/12, sulle carte Fu Yin): "Salta" -> REGOLA: si saltano squadre identiche
 PORTATA A EDU: NZDUSD 09/11/2026 (Chen, Chou | Shen, Si; SHORT, +73 non segue): Si Brothers controlla Shen Wealth nella casa, ma la casa vince.
 IPOTESI DI CLAUDE: Si e Shen sono combinati, il legame impedisce il controllo (come EURJPY 09/12) e la regola non scatta; la Terra genera Shen.
 dlr_lavoro/bw_legato.js: Brothers e Wealth legati, la squadra perde 11 su 17 · 5 su 12: non decide.
+
+EDU (15/12, carta NZDUSD 09/11/2026): "DS: da Chen a Chou si va indietro." -> l'ospite con due letture dello stesso elemento in RITIRATA
+(1a->2a un passo indietro: Terra Chou->Chen->Wei->Xu->Chou; Zi->Hai, Mao->Yin, Wu->Si, You->Shen) non vince: non segue. TORNA.
+MISURA (dlr_lavoro/ritirata.js): ospite in ritirata, casa no: segue 53 su 123 · 49 su 118 (43 · 42%; tutte le carte 49%): PRIMA TRACCIA CHE
+REGGE SUI DUE PERIODI, ma piccola (241 carte) e dal vivo contraria (segue 7 su 12). Ospite avanti 46 · 50%; casa in ritirata 41 · 49%.
+Nel metodo: ACCESA, salvo quando un messaggio ha abbattuto il campione della casa (EURJPY 09/12, stessa Chen->Chou, +83 segue: condizione di
+Claude). Metodo: sei anni 50,8 · 52,5%; dal vivo 61 su 87. Lio confermato 71 · 71%, contraddetto 70 · 67%; dal vivo 71% su 48, 31% su 39.
+TRADE DEL 15/12 COL METODO AGGIORNATO, scritti alle 16:30 GMT, prima dell'esito: EURUSD SHORT, USDJPY LONG, NZDUSD SHORT, EURJPY SHORT, USDCHF
+LONG, AUDUSD LONG (Zi->Hai ritirata), GBPUSD LONG (3o messaggio Si abbatte Shen). Contro il trade lanciato solo USDCHF (lanciato SHORT).

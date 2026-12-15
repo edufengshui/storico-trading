@@ -1,0 +1,21 @@
+process.env.RITIRATADLR='0';
+// Edu 15/12/2026 (NZDUSD 09/11): "DS: da Chen a Chou si va indietro" -> due letture dello stesso elemento nella stessa squadra: 1a->2a (o 3a->4a) avanti o in ritirata.
+// Terra: Chou->Chen->Wei->Xu->Chou avanti di un passo, il contrario indietro; due passi (clash) non contano. Altri: Hai->Zi, Yin->Mao, Si->Wu, Shen->You avanti.
+const {metodo}=require('./metodo_s105.js'),fs=require('fs');const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}
+const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return +s.slice(0,Math.abs(p)<1?2:3)},TE=['Chou','Chen','Wei','Xu'],AV={Hai:'Zi',Yin:'Mao',Si:'Wu',Shen:'You'},n=x=>x.replace('(V)','');
+const passo=(a,b)=>{a=n(a);b=n(b);if(AV[a]===b)return 1;if(AV[b]===a)return -1;const i=TE.indexOf(a),j=TE.indexOf(b);if(i<0||j<0||i===j)return 0;const d=(j-i+4)%4;return d===1?1:d===3?-1:0};
+const T=[];const add=(z,p,seg,e)=>{if(!z||z.fan||z.fu||z.id)return;const a=passo(z.L[0],z.L[1]),b=passo(z.L[2],z.L[3]);if(a||b)T.push({p,a,b,seg,e,z})};
+for(const d in R){if(d>='2026-12-15')continue;for(const x of R[d]){const b=H[x.cross].filter(t=>t.t.startsWith(d)&&+t.t.slice(11,13)<=21);if(!b.length)continue;const mv=(b.at(-1).c-b[0].o)*(x.cross.includes('JPY')?100:1e4);if(Math.abs(mv)<10)continue;add(metodo(d,x.seed),'VIVO',(mv>0)===(x.trend==='LONG'),d+' '+x.cross+' '+Math.abs(mv).toFixed(0));}}
+for(const x of D){const op=o[x.cross+'|'+x.date];if(!op||!x.real||Math.abs(x.move)<10)continue;add(metodo(x.date,f3(op)),x.date<'2024'?'prima 2024':'dal 2024',x.real===x.trend,'');}
+for(const p of ['VIVO','prima 2024','dal 2024']){const q=(m,f)=>{const a=T.filter(t=>t.p===p&&f(t));return m+' segue '+a.filter(t=>t.seg).length+'/'+a.length+(a.length?' '+(100*a.filter(t=>t.seg).length/a.length).toFixed(0)+'%':'')};
+console.log(p,'|',q('OSPITE ritirata',t=>t.a<0&&!t.b),'|',q('OSPITE avanti',t=>t.a>0&&!t.b),'|',q('CASA ritirata',t=>t.b<0&&!t.a),'|',q('CASA avanti',t=>t.b>0&&!t.a),'|',q('osp. ritirata Terra',t=>t.a<0&&!t.b&&TE.includes(n(t.z.L[0]))),'|',q('Chen->Chou',t=>!t.b&&n(t.z.L[0])==='Chen'&&n(t.z.L[1])==='Chou'));}
+for(const t of T.filter(t=>t.p==='VIVO'))console.log(' ',t.e,t.z.g,t.z.mb,t.z.hb,'|',t.z.L.slice(0,2).join(' '),'|',t.z.L.slice(2).join(' '),'| msg',t.z.M.join(' '),'| ospite',['ritirata','-','avanti'][t.a+1],'casa',['ritirata','-','avanti'][t.b+1],'| metodo',t.z.esito,'| vero',t.seg?'segue':'non');
+// EFFETTO NEL METODO E SU LIO
+{const L=[];const ok=x=>/^(LONG|SHORT)$/.test(x)?x:null;
+const ad=(z,p,trend,real,lio,m)=>{if(!z||z.fan||z.fu||z.id)return;const a=passo(z.L[0],z.L[1]),b=passo(z.L[2],z.L[3]);const rit=a<0&&b>=0;const colpo=z.base==='non'&&z.abb;// un messaggio ha abbattuto la casa
+ L.push({p,v:real===trend?'segue':'non',m,lio,real,trend,rit,M:z.esito,A:rit?'non':z.esito,B:rit&&!colpo?'non':z.esito});};
+for(const d in R){if(d>='2026-12-15')continue;for(const x of R[d]){const b=H[x.cross].filter(t=>t.t.startsWith(d)&&+t.t.slice(11,13)<=21);if(!b.length)continue;const mv=(b.at(-1).c-b[0].o)*(x.cross.includes('JPY')?100:1e4);if(Math.abs(mv)<10)continue;ad(metodo(d,x.seed),'VIVO',x.trend,mv>0?'LONG':'SHORT',ok(x.signal),Math.abs(mv));}}
+for(const x of D){const op=o[x.cross+'|'+x.date];if(!op||!x.real||Math.abs(x.move)<10)continue;ad(metodo(x.date,f3(op)),x.date<'2024'?'prima 2024':'dal 2024',x.trend,x.real,ok(x.liDir),Math.abs(x.move));}
+const pc=(a,f)=>a.length?a.filter(f).length+'/'+a.length+' '+(100*a.filter(f).length/a.length).toFixed(1)+'%':'-';console.log('--- nel metodo');
+for(const p of ['VIVO','prima 2024','dal 2024']){const a=L.filter(t=>t.p===p),s=k=>pc(a.filter(t=>t[k]!=='pari'),t=>t[k]===t.v);const r=a.filter(t=>t.rit&&t.lio),dir=t=>t.trend==='LONG'?'SHORT':'LONG';
+ console.log(p,'| metodo',s('M'),'| ritirata decide sempre',s('A'),'| ritirata, salvo messaggio che abbatte la casa',s('B'),'| solo ritirate, oggi',pc(a.filter(t=>t.rit&&t.M!=='pari'),t=>t.M===t.v),'-> ',pc(a.filter(t=>t.rit),t=>t.B===t.v),'| Lio sulle ritirate: contro trend',pc(r.filter(t=>t.lio===dir(t)),t=>t.lio===t.real),'col trend',pc(r.filter(t=>t.lio===t.trend),t=>t.lio===t.real));}}
