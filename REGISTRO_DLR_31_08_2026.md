@@ -1800,3 +1800,21 @@ AVVISO: in tutte e nove le carte di oggi la mia lettura fa vincere l'ospite. O i
 EDU (15/12, carta GBPUSD 15/12/2026, seme 128, 4a lettura Chou vuoto): "Non lo so vedremo, pero' si puo' sempre dire che l'ora Wei del
 Seme clasha Chou fuori dal vuoto". -> il ramo dell'ora del seme che clasha un ramo vuoto lo toglie dal vuoto. NON e' una regola ferma
 ("vedremo"): controllare con l'esito di GBPUSD del 15/12 (lettura SHORT, trade lanciato LONG dal qimen).
+
+### 15/12/2026 — 35 CARTE RECENTI LETTE DA CLAUDE CON LA STRADA IN PROVA (24/11-14/12, movimenti da 25 pip; dlr_lavoro/carte_recenti.js)
+Edu: "andiamo avanti con altre carte di trading gia' avvenuti. Fai tu l'interpretazione e se qualcosa non quadra chiedi."
+REGOLE USATE (a-b di Edu, c-d mie estensioni): a) campione: chi controlla; se uno genera l'altro, chi riceve; b) flusso: dove finisce il
+Qi vince (casa -> ospite: segue); se campioni e flusso discordano vale il flusso (AUDUSD 14/12); c) un vuoto non fa il campione, salvo
+clash dall'ora del seme (Edu su GBPUSD 15/12); d) flusso ospite -> casa: non segue (simmetria MIA).
+TORNANO 17: USDCHF 24/11, 25/11, 26/11, 01/12, 03/12, 08/12; USDCAD 26/11; EURUSD 30/11, 14/12; GBPUSD 30/11; AUDUSD 30/11, 14/12;
+EURJPY 30/11, 01/12; USDJPY 09/12, 14/12; NZDUSD 14/12.
+PARI, NON DECIDONO 9: GBPUSD 03/12, USDJPY 03/12, AUDUSD 04/12, USDJPY 07/12, USDJPY 08/12; le tre dell'11/12 (giorno Ji Wei, casa e
+ospite identici); GBPUSD 09/12 (torna solo se Zi, ramo del mese, non conta come vuoto).
+NON TORNANO 9:
+- EURJPY 09/12 (Chen, Chou V | Yin, Hai; LONG, +83 segue), EURJPY 08/12 (Yin, Hai | Chou V, Xu; SHORT, +32 non segue), EURJPY 07/12
+  (Yin, Zi V | Chou V, Hai; SHORT, +39 non segue): la squadra con Yin legato a Hai (combinazione) perde sempre. CHIESTO A EDU.
+- USDCHF 09/12 (You, Hai | Wei, You; LONG, -27 non segue): STESSA STRUTTURA delle carte di oggi di USDJPY, NZDUSD, EURJPY; quel giorno
+  il ramo del giorno Si clashava Hai, oggi Hai e' il giorno.
+- USDCAD 25/11 (Wu, Hai | Shen, Chou; LONG, -57 non segue). AUDUSD 09/12 (Si, Mao | Mao, Chou V; SHORT, +27 non segue).
+- USDJPY 01/12 (Wei, Wei | You, You, Fu Yin; LONG, +122 segue). GBPUSD 14/12 (Si, Hai | Chen, Xu, Fan Yin; SHORT, -68 segue).
+- EURJPY 14/12 (Shen, Si | Wei, Chen; SHORT, -26 segue): Si e Shen si combinano.
