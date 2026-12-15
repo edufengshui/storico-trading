@@ -1846,3 +1846,22 @@ LETTURA DI CLAUDE, DA VALIDARE: i primi due messaggi sono le due letture dell'os
 Hai (campione dell'ospite) ed e' vuoto: il percorso dell'ospite finisce controllato e nel vuoto -> non segue.
 METODO PROPOSTO A EDU: ogni carta letta prima con le sole quattro letture, poi coi messaggi; segnare carta per carta se i messaggi
 confermano, smentiscono o spiegano quello che le letture non chiudono. Conto finora: USDCHF 24/11 spiegano (Edu), USDCHF 09/12 spiegano.
+
+EDU (15/12, carta USDCHF 09/12/2026, messaggi You, Hai, Chou): "A quanto pare i vuoti non sono vuoti nel DLR e quindi Hai viene
+controllato dal 3m, clasha Wei che genera ancora di piu' lo You che gli sta vicino".
+-> il 3o messaggio Chou (non vuoto) controlla Hai, campione dell'ospite; Chou clasha Wei (3a lettura, casa), che cosi' genera ancora di
+piu' You (4a lettura, casa): vince la casa. "A quanto pare": ipotesi, non regola ferma.
+CONTROLLO DI CLAUDE sulle 35 carte, contando i vuoti come pieni (solo quattro letture): GBPUSD 09/12 passa a TORNA (Zi campione genera
+Mao della casa). Passano a NON TORNA quattro carte che tornavano grazie al vuoto: USDCHF 25/11 (Si V), AUDUSD e EURJPY 30/11 (Yin V),
+USDCHF 01/12 (Mao V). I tre trade di oggi che cambierebbero (USDCHF, AUDUSD, GBPUSD) restano uguali anche coi vuoti pieni.
+PORTATA A EDU: USDCHF 01/12.
+
+LETTURE DI CLAUDE DOPO "i vuoti non sono vuoti" (15/12):
+- USDCHF 01/12 (Xu, Chou | Zi, Mao; messaggi Mao, Wu, You; LONG, +57 segue): coi messaggi si chiude. Mao non colpisce la Terra: il suo
+  Qi va in Wu (2o messaggio), che nutre la Terra dell'ospite e controlla You, il ramo del giorno (la casa). Vince l'ospite. NON portata.
+- EURJPY 30/11 (Yin, Hai | Si, Yin; messaggi Yin, Hai, Shen; SHORT, -73 segue; AUDUSD stessa carta -32): coi vuoti pieni NON torna, e
+  nemmeno coi messaggi letti come il 24/11. PORTATA A EDU.
+IDEA DI CLAUDE (NON di Edu, da validare): UN RAMO PRESENTE IN TUTTE E DUE LE SQUADRE NON CONTA PER NESSUNA; si scontrano i due rimasti.
+Torna: USDCHF 24/11, AUDUSD e EURJPY 30/11, USDJPY 03/12, USDCHF 09/12, AUDUSD 09/12 (sei). Non torna: EURJPY 01/12, USDJPY 07/12,
+USDJPY 08/12 (tre). ATTENZIONE: rovescerebbe i tre trade di oggi USDJPY, NZDUSD, EURJPY (Hai, You | You, Wei: You in comune, resta Wei
+che controlla Hai -> vince la casa -> NON segue). Gli esiti di stasera lo provano.
