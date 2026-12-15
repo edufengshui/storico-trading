@@ -1782,3 +1782,17 @@ EDU (15/12): "Interessante proposta, seguiamo questa strada e vediamo dove ci po
 Carta USDCHF 03/12/2026 (seme 84, ora Hai, giorno Xin Hai, mese Hai; letture Chou/Xin, Chen/Chou, Yin/Hai VUOTO, Si/Yin; messaggi Si, Shen,
 Hai; trend LONG, +40 pip). LETTURA DI CLAUDE, DA VALIDARE: Yin -> Si -> Terra dell'ospite; Yin vuoto; Si clashato da Hai (giorno, mese,
 ora): vince l'ospite = segue = LONG, giusto. Con "ospite = seconda valuta" sarebbe stato SHORT, sbagliato.
+
+### 15/12/2026 — I TRADE DI OGGI LETTI CON LA STRADA IN PROVA (ospite = trend), giorno Gui Hai, mese Zi, vuoti Zi-Chou
+Edu su USDCHF 03/12: "Interpretazione corretta, per le ore vediamo dopo". Poi: "vedimi tutti i trade di oggi. Dimmi quali dovrebbero
+cambiare se questo sistema fosse giusto al 100%". LETTURE DI CLAUDE (esiti da controllare la sera):
+- EURUSD seme 107 (Si, You | Mao, Wei), lanciato SHORT col trend: ospite vince (lettura di Edu) -> RESTA.
+- USDJPY 161 LONG, NZDUSD 53 SHORT, EURJPY 173 SHORT (stessa carta: Hai, You | You, Wei), tutti col trend: Wei -> You -> Hai, il Qi
+  della casa finisce nella testa dell'ospite -> RESTANO.
+- USDCHF seme 86 (Yin, Mao | Zi vuoto, Chou vuoto), lanciato SHORT contro il trend LONG: casa tutta vuota, Zi nutre il Legno
+  dell'ospite -> ospite vince -> sarebbe LONG. CAMBIA.
+- AUDUSD seme 64 (Zi vuoto, Hai | Xu, You), lanciato LONG contro il trend SHORT: Xu -> You -> Acqua dell'ospite -> sarebbe SHORT. CAMBIA.
+- GBPUSD seme 128 (Shen, Mao | Wu, Chou vuoto), lanciato LONG contro il trend SHORT: Wu -> Chou -> Shen -> sarebbe SHORT. CAMBIA, meno
+  netta: Wu controlla Shen, Chou e' vuoto, la squadra ospite e' divisa (Shen controlla Mao).
+- Senza trade: USDCAD 144 (Chen, Wei | Yin, Si) e EURGBP 83 (carta di EURUSD): ospite vince anche li'.
+AVVISO: in tutte e nove le carte di oggi la mia lettura fa vincere l'ospite. O il giorno e' cosi', o la mia lettura pende verso il flusso.
