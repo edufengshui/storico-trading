@@ -1818,3 +1818,15 @@ NON TORNANO 9:
 - USDCAD 25/11 (Wu, Hai | Shen, Chou; LONG, -57 non segue). AUDUSD 09/12 (Si, Mao | Mao, Chou V; SHORT, +27 non segue).
 - USDJPY 01/12 (Wei, Wei | You, You, Fu Yin; LONG, +122 segue). GBPUSD 14/12 (Si, Hai | Chen, Xu, Fan Yin; SHORT, -68 segue).
 - EURJPY 14/12 (Shen, Si | Wei, Chen; SHORT, -26 segue): Si e Shen si combinano.
+
+EDU (15/12, su EURJPY 09/12/2026): "Probabilmente si deve interpretare la combinazione fra 3a e 4a come un legame che impedisce" ->
+se 3a e 4a lettura si combinano, la casa e' legata e non colpisce l'ospite. "Probabilmente": lettura in prova, non regola ferma.
+CONTROLLO SULLE 35 CARTE (casa con 3a e 4a combinate: quattro carte), LETTURE DI CLAUDE:
+- EURJPY 09/12 (Yin-Hai): Yin legato non colpisce la Terra -> segue. TORNA.
+- GBPUSD 03/12 (Chen-You; ospite Mao, Shen; SHORT, -49 segue): era pari, con la casa legata vince l'ospite. TORNA.
+- GBPUSD 09/12 (Xu-Mao; ospite Zi vuoto, Si; SHORT, +40 non segue): la casa non colpisce, RICEVE: Si genera Xu, e i tre messaggi
+  Si-Xu-Mao portano il Qi dall'ospite alla casa. Il legame impedisce di colpire, non di ricevere. NON CONTRADDICE (lettura mia).
+- USDCHF 24/11 (Si-Shen; ospite Yin, Si; LONG, -60 non segue): casa legata ma vince (Shen controlla Yin). IPOTESI MIA: Hai (mese e ora
+  del seme) clasha Si e scioglie il legame. CHIESTO A EDU.
+APERTE: EURJPY 08/12 (il legame Yin-Hai e' fra 1a e 2a, nell'ospite: Edu ha parlato solo di 3a e 4a) e EURJPY 07/12 (Hai della casa
+con Yin dell'ospite).
