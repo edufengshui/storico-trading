@@ -1914,3 +1914,8 @@ EDU (15/12): "C'e' un modo di combinare i due in Lio?" MISURA (dlr_lavoro/combin
 Dal vivo (29/09-14/12): Lio tutto 51% su 144; nuovo d'accordo 71% su 51 (+14 pip a carta); contrario 33% su 43 (-17,5); tace 48% su 50.
 Sei anni (prima 2024 · dal 2024): d'accordo 71 · 69%; contrario 71 · 69%: NESSUNA DIFFERENZA. Col DLR vecchio: d'accordo 58 · 60%, contrario
 60 · 57%. PROPOSTA A EDU: forma da contare in avanti = conferma (contrario -> trade saltato); NON CABLATA, in attesa del suo si' a registrarla.
+
+EDU (15/12): "Sono favorevole a cablare subito, non prima di aver visto altre carte pero'. Continua a presentare." -> si va avanti con le
+carte, poi si cabla il metodo in prova come conferma di Lio (contrario -> trade saltato).
+PORTATA: USDCAD 25/11 (3o messaggio Chen vuoto, controlla Hai; l'ora del seme You si combina con Chen: lo toglie dal vuoto? ipotesi mia).
+Messaggio 2 o 3 vuoto che controlla il campione, dal 29/09 sopra 10 pip: agisce 3 carte su 7, non decide.
