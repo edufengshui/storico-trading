@@ -1895,3 +1895,9 @@ CONTRO IL LEGAME 3a-4a: USDCAD 03/11 (Wei, Chen | Yin, Hai; +27 non segue) ha la
 CONTROLLO (dlr_lavoro/messaggio_controlla_campione.js; traduzione MIA; messaggi 2 e 3; carte che decidono, da 25 pip):
 24/11-14/12 giuste 15 -> 19 su 26 (carte su cui la traccia e' nata); 29/09-20/11, mai lette: 15 -> 19 su 28.
 Sei anni, sopra 10 pip (prima 2024 · dal 2024): sole letture 49% · 51%; coi messaggi 2 e 3 49% · 51%. NON SEPARA: non cablare.
+
+EDU (15/12): "Venerdi' e' stato un disastro, cosa sarebbe successo se tutte le carte fossero state lette con questo metodo?"
+11/12/2026, giorno Ji Wei: stelo e ramo stanno nello stesso palazzo, casa e ospite hanno le stesse letture su TUTTI i cross: il metodo non
+decide, nessun trade. I sei cross a registro sono andati tutti contro il trend (EURUSD +23, GBPUSD +15, USDJPY -25, USDCHF -25, NZDUSD +35,
+EURJPY +9). IPOTESI MIA "a pari la casa tiene, non segue" (dlr_lavoro/squadre_uguali.js, giorni Jia Yin, Ding Wei, Ji Wei, Geng Shen,
+Gui Chou): non segue 64,6% su 198 carte · 48,0% su 196; i soli Ji Wei 46,8% su 79. NON REGGE sui due periodi: non cablare.
