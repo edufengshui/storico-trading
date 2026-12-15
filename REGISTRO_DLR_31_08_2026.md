@@ -1877,3 +1877,21 @@ L'idea del "ramo in comune" (mia) non serve piu' per il 30/11; resta da validare
 
 EDU (15/12): "In stagione vuol dire solo Hai, Zi e Chou? Si'" -> CONFERMATO: un vuoto e' pieno solo se e' uno dei tre rami della
 stagione in corso (inverno: Hai, Zi, Chou). Il Legno aiutato dall'acqua (Yin, Mao) se e' vuoto resta vuoto.
+
+### 15/12/2026 (S105) — LE SETTE CARTE DA CHIUDERE: LETTURE DI CLAUDE, DA VALIDARE (niente cablato)
+TRACCIA COMUNE: un messaggio che CONTROLLA il campione vincente lo abbatte (stessa mossa di Edu su USDCHF 09/12: "Hai viene controllato dal 3m").
+- EURJPY 08/12: campione ospite Yin, il 2o messaggio Shen lo controlla -> vince la casa, non segue. TORNA.
+- EURJPY 07/12: campione ospite Yin, il 2o messaggio You lo controlla -> non segue. TORNA.
+- AUDUSD 09/12: campione ospite Si, il 2o messaggio Hai lo controlla (e lo clasha) -> non segue. TORNA.
+- Conferma anche EURJPY 09/12: campione casa Yin, controllato da Shen (2o messaggio) -> segue, senza bisogno del legame Yin-Hai.
+ALTRE:
+- USDJPY 01/12 (Wei, Wei | You, You): vincerebbe You (riceve da Wei), ma il 3o messaggio Chou e' la sua tomba e You non e' in stagione
+  (mese Hai) -> segue. Torna con la dottrina della tomba; ipotesi di Claude.
+- EURJPY 14/12 (Shen, Si | Wei, Chen): Si e' legato a Shen, la Terra della casa genera Shen -> segue. MA il 3o messaggio Hai controlla Si:
+  con la traccia sola, campione Si, non tornerebbe. Torna solo col legame.
+RESTANO APERTE: USDCAD 25/11 (Chen, 3o messaggio, controllerebbe Hai ma e' vuoto fuori stagione) e GBPUSD 14/12 (PORTATA A EDU).
+CONTRO LA TRACCIA: GBPUSD 30/11 (Shen controlla Mao, e il cross segue), NZDUSD 16/10, EURGBP 20/10, USDCAD 03/11, EURJPY 27/10.
+CONTRO IL LEGAME 3a-4a: USDCAD 03/11 (Wei, Chen | Yin, Hai; +27 non segue) ha la stessa struttura di EURJPY 09/12 e fa il contrario.
+CONTROLLO (dlr_lavoro/messaggio_controlla_campione.js; traduzione MIA; messaggi 2 e 3; carte che decidono, da 25 pip):
+24/11-14/12 giuste 15 -> 19 su 26 (carte su cui la traccia e' nata); 29/09-20/11, mai lette: 15 -> 19 su 28.
+Sei anni, sopra 10 pip (prima 2024 · dal 2024): sole letture 49% · 51%; coi messaggi 2 e 3 49% · 51%. NON SEPARA: non cablare.
