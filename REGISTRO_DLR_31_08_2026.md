@@ -1953,3 +1953,8 @@ EDU (15/12, carta USDJPY 01/12/2026): "E' una carta fu yin, di solito segue e ba
 Fu Yin segue il trend EMA 199 su 392 (51%; tutte le carte 49%), da 50 pip 67 su 132; 2023-24 circa 60%, 2020 39%, 2026 40%.
 Dal vivo dal 29/09: 4 su 4 (EURUSD 29/09, 30/09 sotto 10 pip, 01/10; USDJPY 01/12). Stesso giorno Ji You 4 su 4. NON CONFERMATO sui sei
 anni: non messa nel metodo, CHIESTO A EDU se saltarle.
+
+EDU (15/12, sulle carte Fu Yin): "Salta" -> REGOLA: si saltano squadre identiche, Fan Yin e Fu Yin. Conto dal vivo: 70% su 86; sei anni 50 · 51%.
+PORTATA A EDU: NZDUSD 09/11/2026 (Chen, Chou | Shen, Si; SHORT, +73 non segue): Si Brothers controlla Shen Wealth nella casa, ma la casa vince.
+IPOTESI DI CLAUDE: Si e Shen sono combinati, il legame impedisce il controllo (come EURJPY 09/12) e la regola non scatta; la Terra genera Shen.
+dlr_lavoro/bw_legato.js: Brothers e Wealth legati, la squadra perde 11 su 17 · 5 su 12: non decide.

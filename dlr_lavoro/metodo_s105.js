@@ -1,14 +1,14 @@
 // Metodo DLR in prova, stato al 15/12/2026. Ospite = trend, casa = chi resiste.
-// Salta: squadre identiche, Fan Yin (Edu 15/12: "Le carte total clash le saltiamo"). Poi Brother-Wealth nella stessa squadra (Edu), campioni e flusso, messaggi 2-3 che controllano il campione.
+// Salta: squadre identiche, Fu Yin (Edu 15/12: "Salta"), Fan Yin (Edu 15/12: "Le carte total clash le saltiamo"). Poi Brother-Wealth nella stessa squadra (Edu), campioni e flusso, messaggi 2-3 che controllano il campione.
 const {leggi}=require('./messaggio_controlla_campione.js'),fs=require('fs');
 const P='Zi Chou Yin Mao Chen Si Wu Wei Shen You Xu Hai'.split(' '),E={Zi:'A',Hai:'A',Yin:'L',Mao:'L',Si:'F',Wu:'F',Shen:'M',You:'M',Chen:'T',Xu:'T',Chou:'T',Wei:'T'},C={L:'T',T:'A',A:'F',F:'M',M:'L'},S={甲:'L',乙:'L',丙:'F',丁:'F',戊:'T',己:'T',庚:'M',辛:'M',壬:'A',癸:'A'};
 const n=x=>x.replace('(V)','');
 function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slice(1),sc=(P.indexOf(n(z.L[2]))-P.indexOf(g)+12)%12;z.fan=sc===6;z.fu=sc===0;z.id=z.L[0]===z.L[2]&&z.L[1]===z.L[3];
  // un Brother vuoto non controlla (estensione di Claude)
  const bw=i=>{const b=S[z.g[0]],l=[z.L[i],z.L[i+1]];return l.some(x=>E[n(x)]===b&&!x.includes('(V)'))&&l.some(x=>E[n(x)]===C[b])};z.bo=bw(0);z.bc=bw(2);
- z.senzaBW=z.fan||z.id?'salta':z.r23;// ordine: B-W sceglie chi vince, poi un messaggio 2 o 3 non vuoto che controlla il campione del vincitore lo abbatte (estensione di Claude)
+ z.senzaBW=z.fan||z.fu||z.id?'salta':z.r23;// ordine: B-W sceglie chi vince, poi un messaggio 2 o 3 non vuoto che controlla il campione del vincitore lo abbatte (estensione di Claude)
  z.base=z.bo&&!z.bc?'non':z.bc&&!z.bo?'segue':z.r;const w=z.base==='segue'?z.cg:z.base==='non'?z.ch:null;z.abb=!!w&&[1,2].some(i=>!z.M[i].includes('(V)')&&C[E[n(z.M[i])]]===E[w]);// MSGDOPO=1: i messaggi abbattono anche chi vince per Brother-Wealth (estensione di Claude, SPENTA: misura peggio)
- z.esito=z.fan||z.id?'salta':z.abb&&(z.bo===z.bc||process.env.MSGDOPO)?(z.base==='segue'?'non':'segue'):z.base;
+ z.esito=z.fan||z.fu||z.id?'salta':z.abb&&(z.bo===z.bc||process.env.MSGDOPO)?(z.base==='segue'?'non':'segue'):z.base;
  // Edu (USDCAD 10/11): l'ora del seme che clasha e controlla il campione vincente lo toglie di mezzo (dove il verdetto non viene gia' da un messaggio). ORASEME=0 la spegne
  const cw=z.esito==='segue'?z.cg:z.esito==='non'?z.ch:null;z.ora=!!cw&&!(z.abb&&z.esito!==z.base)&&(z.esito==='segue'?z.L.slice(0,2):z.L.slice(2)).includes(cw)&&(P.indexOf(cw)-P.indexOf(z.hb)+12)%12===6&&C[E[z.hb]]===E[cw];if(z.ora&&process.env.ORASEME!=='0')z.esito=z.esito==='segue'?'non':'segue';
  return z;}
