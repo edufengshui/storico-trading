@@ -1770,3 +1770,9 @@ Carta AUDUSD 14/12/2026 (seme 65, ora Chen; letture You/Ren, Wei/You, Shen/Xu, W
 LETTURA DI CLAUDE, DA VALIDARE: campioni -> Wu batte You, host (LONG, sbagliato); flusso -> Wu genera Wei (e si combina con Wei),
 Wei genera You: guest (SHORT, giusto). DOMANDA A EDU: il ponte toglie il controllo, cioe' il flusso viene prima dei campioni?
 STESSA CARTA lo stesso giorno: NZDUSD seme 53 -39 pip, USDJPY seme 161 +37 pip (la stessa lettura li' sbaglia).
+
+DOMANDA DI EDU (15/12): "il trend fra i due era diverso?" SI': AUDUSD e NZDUSD SHORT, USDJPY LONG, e tutti e tre hanno seguito il trend.
+IPOTESI (da validare con Edu): guest vince = SEGUE IL TREND, non "cross giu'". Torna anche EURUSD 14/12. Ma il 14/12 quasi tutti i cross
+hanno seguito il trend: il giorno non basta a provarla. CAMBIEREBBE il punto fermo 1 (prima valuta host, seconda guest).
+CONTROLLO (dlr_lavoro/stessa_carta_trend.js): stesso giorno, stessa carta, trend opposti: stessa risposta rispetto al trend 65,9% su 167 ·
+66,4% su 128; con carte diverse ci si aspetta 66,3% · 66,6%. Non decide ne' a favore ne' contro.
