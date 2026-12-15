@@ -1776,3 +1776,9 @@ IPOTESI (da validare con Edu): guest vince = SEGUE IL TREND, non "cross giu'". T
 hanno seguito il trend: il giorno non basta a provarla. CAMBIEREBBE il punto fermo 1 (prima valuta host, seconda guest).
 CONTROLLO (dlr_lavoro/stessa_carta_trend.js): stesso giorno, stessa carta, trend opposti: stessa risposta rispetto al trend 65,9% su 167 ·
 66,4% su 128; con carte diverse ci si aspetta 66,3% · 66,6%. Non decide ne' a favore ne' contro.
+
+EDU (15/12): "Interessante proposta, seguiamo questa strada e vediamo dove ci porta" -> STRADA IN PROVA: guest (stelo del giorno, letture
+1a e 2a) = IL TREND; host (ramo del giorno, 3a e 4a) = chi resiste al trend. Guest vince = segue il trend. NON e' ancora un punto fermo.
+Carta USDCHF 03/12/2026 (seme 84, ora Hai, giorno Xin Hai, mese Hai; letture Chou/Xin, Chen/Chou, Yin/Hai VUOTO, Si/Yin; messaggi Si, Shen,
+Hai; trend LONG, +40 pip). LETTURA DI CLAUDE, DA VALIDARE: Yin -> Si -> Terra dell'ospite; Yin vuoto; Si clashato da Hai (giorno, mese,
+ora): vince l'ospite = segue = LONG, giusto. Con "ospite = seconda valuta" sarebbe stato SHORT, sbagliato.
