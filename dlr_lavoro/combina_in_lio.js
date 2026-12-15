@@ -1,0 +1,12 @@
+// Come combinare il metodo DLR in prova (letture + messaggi 2 e 3) col DLR vecchio e con Lio. Solo misura.
+const {leggi}=require('./messaggio_controlla_campione.js'),fs=require('fs');
+const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}
+const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return +s.slice(0,Math.abs(p)<1?2:3)},ok=x=>/^(LONG|SHORT)$/.test(x)?x:null;
+const nuovo=(d,s,t)=>{const z=leggi(d,s);if(!z||z.r23==='pari'||(z.L[0]===z.L[2]&&z.L[1]===z.L[3]))return null;return z.r23==='segue'?t:t==='LONG'?'SHORT':'LONG'};
+const A=[],V=[];
+for(const x of D){const op=o[x.cross+'|'+x.date];if(!op||!x.real||Math.abs(x.move)<10)continue;A.push({d:x.date,r:x.real,m:Math.abs(x.move),lio:ok(x.liDir),f:x.liForza,vec:ok(x.DLR),nu:nuovo(x.date,f3(op),x.trend)});}
+for(const d in R){if(d>='2026-12-15')continue;for(const x of R[d]){const b=H[x.cross]?.filter(t=>t.t.startsWith(d)&&+t.t.slice(11,13)<=21)||(H.crosses||{})[x.cross]||[];if(!b.length)continue;const mv=(b.at(-1).c-b[0].o)*(x.cross.includes('JPY')?100:1e4);if(Math.abs(mv)<10)continue;const m=String(x.voci||x.decisore).match(/‖.*?DLR (LONG|SHORT)/);V.push({d,r:mv>0?'LONG':'SHORT',m:Math.abs(mv),lio:ok(x.signal),f:x.forza,vec:m?m[1]:null,nu:nuovo(d,x.seed,x.trend)});}}
+const p=(T,k,f)=>{const a=T.filter(t=>t[k]&&f(t));if(!a.length)return '-';const w=a.filter(t=>t[k]===t.r).length,q=a.reduce((s,t)=>s+(t[k]===t.r?t.m:-t.m),0);return `${(100*w/a.length).toFixed(0)}% su ${a.length} (${(q/a.length).toFixed(1)} pip a carta)`};
+const righe=[['DLR vecchio, il nuovo e d accordo','vec',t=>t.nu===t.vec],['DLR vecchio, il nuovo e contrario','vec',t=>t.nu&&t.nu!==t.vec],['DLR vecchio, il nuovo tace','vec',t=>!t.nu],['nuovo dove il vecchio tace','nu',t=>!t.vec],
+['Lio, tutto','lio',t=>1],['Lio, il nuovo e d accordo','lio',t=>t.nu===t.lio],['Lio, il nuovo e contrario','lio',t=>t.nu&&t.nu!==t.lio],['Lio, il nuovo tace o salta','lio',t=>!t.nu],['Lio forte, d accordo','lio',t=>t.f==='forte'&&t.nu===t.lio],['Lio forte, contrario','lio',t=>t.f==='forte'&&t.nu&&t.nu!==t.lio],['Lio debole, d accordo','lio',t=>t.f==='debole'&&t.nu===t.lio],['Lio debole, contrario','lio',t=>t.f==='debole'&&t.nu&&t.nu!==t.lio]];
+for(const [n,k,f] of righe)console.log(n.padEnd(36),'| prima 2024',p(A,k,t=>t.d<'2024'&&f(t)),'| dal 2024',p(A,k,t=>t.d>='2024'&&f(t)),'| VIVO',p(V,k,f));

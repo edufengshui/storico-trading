@@ -1909,3 +1909,8 @@ EDU: "questo nuovo metodo funziona meglio del DLR da solo dentro Lio?" CONFRONTO
   Nuovo su tutte le sue carte: 65 su 94 (69%); solo quelle mai lette prima (fino al 20/11) 38 su 55 (69%).
 - sei anni fino al 16/10/2026, 2.982 carte: vecchio 59%, nuovo 50% (2026: 56% contro 48%). Il 59% del vecchio e' gonfiato (vie nate li').
 CONCLUSIONE: non dimostrato, NON CABLARE; contare in avanti. Differenza dal vivo tutta nei messaggi.
+
+EDU (15/12): "C'e' un modo di combinare i due in Lio?" MISURA (dlr_lavoro/combina_in_lio.js): il metodo in prova come CONFERMA del verso di Lio.
+Dal vivo (29/09-14/12): Lio tutto 51% su 144; nuovo d'accordo 71% su 51 (+14 pip a carta); contrario 33% su 43 (-17,5); tace 48% su 50.
+Sei anni (prima 2024 · dal 2024): d'accordo 71 · 69%; contrario 71 · 69%: NESSUNA DIFFERENZA. Col DLR vecchio: d'accordo 58 · 60%, contrario
+60 · 57%. PROPOSTA A EDU: forma da contare in avanti = conferma (contrario -> trade saltato); NON CABLATA, in attesa del suo si' a registrarla.
