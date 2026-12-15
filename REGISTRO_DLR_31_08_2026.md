@@ -1948,3 +1948,8 @@ MISURA (dlr_lavoro/ora_clasha_campione.js): ogni clash: dal vivo 4 su 10; 52% su
 campione, come Shen con Yin): dal vivo 3 su 6; 51% su 55 · 52% su 54; dove non ha gia' deciso un messaggio 2 su 3; 17 su 31 · 18 su 31
 (quest'ultimo taglio scelto da Claude dopo aver visto i numeri). Nel metodo in prova: ACCESA in questa forma stretta (ORASEME=0 la spegne).
 PORTATA A EDU: USDJPY 01/12/2026, Fu Yin (Wei, Wei | You, You; +122 segue). Fu Yin sui sei anni: segue 97 su 191 · 102 su 201.
+
+EDU (15/12, carta USDJPY 01/12/2026): "E' una carta fu yin, di solito segue e basta. Puoi controllare?" CONTROLLO (dlr_lavoro/fu_yin_segue.js):
+Fu Yin segue il trend EMA 199 su 392 (51%; tutte le carte 49%), da 50 pip 67 su 132; 2023-24 circa 60%, 2020 39%, 2026 40%.
+Dal vivo dal 29/09: 4 su 4 (EURUSD 29/09, 30/09 sotto 10 pip, 01/10; USDJPY 01/12). Stesso giorno Ji You 4 su 4. NON CONFERMATO sui sei
+anni: non messa nel metodo, CHIESTO A EDU se saltarle.
