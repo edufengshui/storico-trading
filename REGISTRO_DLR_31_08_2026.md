@@ -1830,3 +1830,11 @@ CONTROLLO SULLE 35 CARTE (casa con 3a e 4a combinate: quattro carte), LETTURE DI
   del seme) clasha Si e scioglie il legame. CHIESTO A EDU.
 APERTE: EURJPY 08/12 (il legame Yin-Hai e' fra 1a e 2a, nell'ospite: Edu ha parlato solo di 3a e 4a) e EURJPY 07/12 (Hai della casa
 con Yin dell'ospite).
+
+EDU (15/12, carta USDCHF 24/11/2026, seme 84; letture Yin, Si V | Si V, Shen; messaggi Shen, Hai, Yin; LONG, -60 non segue):
+"Volevo tenere fuori i Tre Messaggi e fare l'interpretazione senza di loro. Se lo faccio ci sarebbe la spiegazione: il 2o e il 3o
+messaggio si combinano e quindi non agiscono. Rimane il 1o Shen che fa vincere lo Host".
+-> 1) IN QUESTA FASE LE CARTE SI LEGGONO SENZA I TRE MESSAGGI (solo le quattro letture); 2) lettura sua su questa carta: Hai e Yin
+(2o e 3o messaggio) combinati non agiscono, resta Shen (1o messaggio, 4a lettura, della casa): vince la casa.
+NON GENERALIZZARE: sulle due EURJPY dell'08/12 e 09/12 (messaggi Hai, Shen, Si: Shen e Si combinati, resta Hai) la stessa mossa
+darebbe il verso sbagliato. La mia ipotesi "il clash di Hai su Si scioglie il legame fra Si e Shen" NON e' stata confermata da Edu.
