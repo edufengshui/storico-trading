@@ -1,0 +1,24 @@
+global.window=global; const lj=require('lunar-javascript'); global.Solar=lj.Solar; global.Lunar=lj.Lunar;
+global.XKDGSolarTime=require('/home/claude/trading/solar-time.js'); global.XKDGJieQiGMT=require('/home/claude/trading/jieqi-gmt.js');
+const A=require('/home/claude/trading/daliuren.js'), fs=require('fs'), BR='子丑寅卯辰巳午未申酉戌亥';
+const H=JSON.parse(fs.readFileSync('/home/claude/storico-trading/full1h.json')).crosses, D=JSON.parse(fs.readFileSync('/tmp/dump.json'));
+const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return s.slice(0,Math.abs(Number(p))<1?2:3);};
+const idx={}; for(const c in H) for(const b of H[c]) ((idx[c+'|'+b.t.slice(0,10)])||(idx[c+'|'+b.t.slice(0,10)]={}))[+b.t.slice(11,13)]=b;
+const EL={子:'水',丑:'土',寅:'木',卯:'木',辰:'土',巳:'火',午:'火',未:'土',申:'金',酉:'金',戌:'土',亥:'水'},GEN={木:'火',火:'土',土:'金',金:'水',水:'木'},CTL={木:'土',土:'水',水:'火',火:'金',金:'木'};
+const TOMBA={木:'未',火:'戌',金:'丑',水:'辰',土:'辰'};
+const R=[];let chk=null;
+for(const x of D){ const B=idx[x.cross+'|'+x.date]; if(!B||!B[0]||!x.real||Math.abs(x.move)<10) continue; const seed=parseInt(f3(B[0].o),10); if(!seed) continue; const p=x.date.split('-').map(Number);
+  let c; try{ c=A.buildChartFromForexSeed(Date.UTC(p[0],p[1]-1,p[2]),0,BR[((seed-1)%12+12)%12]); }catch(e){ continue; } if(!c||!c.fourLessons) continue;
+  const L=c.fourLessons.map(l=>l.top.branch); const g=L[0],g2=L[1],h=L[2],h2=L[3];
+  const eg=EL[g],eh=EL[h]; let rel= eg===eh?'pari':GEN[eh]===eg?'host genera guest':GEN[eg]===eh?'guest genera host':CTL[eg]===eh?'guest controlla host':'host controlla guest';
+  const T=[[g,"G"],[g2,"G"],[h,"H"],[h2,"H"]]; const els=T.map(t=>EL[t[0]]); const sinks=T.filter(t=>els.includes(Object.keys(GEN).find(k=>GEN[k]===EL[t[0]]))&&!els.includes(GEN[EL[t[0]]])); const ts=[...new Set(sinks.map(s=>s[1]))]; const fin=ts.length===1?ts[0]:null; const ctlOwn=fin&&sinks.every(s=>T.some(t=>t[1]===s[1]&&CTL[EL[t[0]]]===EL[s[0]])); R.push({d:x.date,short:x.real==="SHORT",fin,ctlOwn,usd:/USD/.test(x.cross)});
+  if(x.date==='2026-10-16'&&!chk)chk=[x.cross,c.dayStem+c.dayBranch,L.join(' ')]; }
+console.log('carte',R.length,'esempio',chk);
+const st=a=>a.length?`${String(a.length).padStart(4)} carte, vince il guest (cross giu) ${(100*a.filter(t=>t.short).length/a.length).toFixed(1)}%`:'   -';
+const row=(n,f)=>console.log(n.padEnd(52),st(R.filter(t=>f(t)&&t.d<'2024')),' · ',st(R.filter(t=>f(t)&&t.d>='2024')));
+row('tutte',t=>true);
+row('il Qi finisce nella squadra del guest',t=>t.fin==='G');
+row('il Qi finisce nella squadra dello host',t=>t.fin==='H');
+row('  guest, e il compagno controlla chi riceve',t=>t.fin==='G'&&t.ctlOwn);
+row('  host, e il compagno controlla chi riceve',t=>t.fin==='H'&&t.ctlOwn);
+row('nessuna fine chiara',t=>!t.fin);
