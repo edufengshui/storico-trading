@@ -1838,3 +1838,11 @@ messaggio si combinano e quindi non agiscono. Rimane il 1o Shen che fa vincere l
 (2o e 3o messaggio) combinati non agiscono, resta Shen (1o messaggio, 4a lettura, della casa): vince la casa.
 NON GENERALIZZARE: sulle due EURJPY dell'08/12 e 09/12 (messaggi Hai, Shen, Si: Shen e Si combinati, resta Hai) la stessa mossa
 darebbe il verso sbagliato. La mia ipotesi "il clash di Hai su Si scioglie il legame fra Si e Shen" NON e' stata confermata da Edu.
+
+EDU (15/12, carta USDCHF 09/12/2026, seme 85; letture You, Hai | Wei, You; messaggi You, Hai, Chou vuoto; LONG, -27 non segue):
+"Non so se i tre messaggi vanno letti o no, questo lo dobbiamo decidere insieme. Quello che posso dirti e' che con questa carta spiegano".
+-> CORREGGE la nota sopra: i tre messaggi NON sono esclusi, e' DA DECIDERE INSIEME. Edu non ha detto COME spiegano.
+LETTURA DI CLAUDE, DA VALIDARE: i primi due messaggi sono le due letture dell'ospite (You -> Hai); il terzo, Chou, e' Terra che controlla
+Hai (campione dell'ospite) ed e' vuoto: il percorso dell'ospite finisce controllato e nel vuoto -> non segue.
+METODO PROPOSTO A EDU: ogni carta letta prima con le sole quattro letture, poi coi messaggi; segnare carta per carta se i messaggi
+confermano, smentiscono o spiegano quello che le letture non chiudono. Conto finora: USDCHF 24/11 spiegano (Edu), USDCHF 09/12 spiegano.
