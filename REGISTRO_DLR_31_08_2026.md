@@ -1874,3 +1874,6 @@ GBPUSD 09/12 (Zi vuoto ma in stagione: campione, genera Mao della casa). Oggi 15
 letture dei trade di oggi non cambiano. SE invece contasse come "in stagione" anche il Legno aiutato dall'acqua (Yin, Mao), le carte del
 30/11 e del 01/12 non tornerebbero: CHIESTO A EDU.
 L'idea del "ramo in comune" (mia) non serve piu' per il 30/11; resta da validare, gli esiti di stasera la provano.
+
+EDU (15/12): "In stagione vuol dire solo Hai, Zi e Chou? Si'" -> CONFERMATO: un vuoto e' pieno solo se e' uno dei tre rami della
+stagione in corso (inverno: Hai, Zi, Chou). Il Legno aiutato dall'acqua (Yin, Mao) se e' vuoto resta vuoto.
