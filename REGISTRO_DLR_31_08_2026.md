@@ -1901,3 +1901,11 @@ EDU (15/12): "Venerdi' e' stato un disastro, cosa sarebbe successo se tutte le c
 decide, nessun trade. I sei cross a registro sono andati tutti contro il trend (EURUSD +23, GBPUSD +15, USDJPY -25, USDCHF -25, NZDUSD +35,
 EURJPY +9). IPOTESI MIA "a pari la casa tiene, non segue" (dlr_lavoro/squadre_uguali.js, giorni Jia Yin, Ding Wei, Ji Wei, Geng Shen,
 Gui Chou): non segue 64,6% su 198 carte · 48,0% su 196; i soli Ji Wei 46,8% su 79. NON REGGE sui due periodi: non cablare.
+
+EDU (15/12): "Quando sono identici saltiamo." -> REGOLA: casa e ospite con le stesse due letture = carta saltata.
+EDU: "questo nuovo metodo funziona meglio del DLR da solo dentro Lio?" CONFRONTO SULLE STESSE CARTE, sopra 10 pip, identiche saltate
+(dlr_lavoro/nuovo_contro_vecchio.js e nuovo_contro_vecchio_anni.js; traduzione di Claude):
+- dal vivo 29/09-14/12, 60 carte dove parlano tutti e due: vecchio 50% (-207 pip), nuovo coi messaggi 2 e 3 70% (+954), sole letture 48%.
+  Nuovo su tutte le sue carte: 65 su 94 (69%); solo quelle mai lette prima (fino al 20/11) 38 su 55 (69%).
+- sei anni fino al 16/10/2026, 2.982 carte: vecchio 59%, nuovo 50% (2026: 56% contro 48%). Il 59% del vecchio e' gonfiato (vie nate li').
+CONCLUSIONE: non dimostrato, NON CABLARE; contare in avanti. Differenza dal vivo tutta nei messaggi.
