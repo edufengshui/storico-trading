@@ -2100,3 +2100,9 @@ CABLATO nel metodo in prova MSGDIR=1 (solo come la carta: i tre messaggi sono Sh
 vivo 1 su 2, sei anni 19 su 35 · 18 su 33; tutte le direzioni all'indietro 2 su 4 · 32 su 56 · 31 su 57; in avanti (Claude) 0 su 1 · 29 su 61 · 24 su 49. Metodo: vivo 73,1 -> 74,2%,
 sei anni 50,7 -> 50,6% · 53,7 = 53,7%. Estensioni di Claude spente (MSGDIR=2 ogni direzione; 3 anche in avanti = segue).
 CARTA CONTRO, DA PORTARE: USDJPY 03/12/2026, stessi messaggi Xu, You, Shen (You, Shen | Xu, You), il cross ha seguito (+27).
+EDU (16/12, USDJPY 04/12/2026): "Tieni presente che Ding Wei e' il pilastro che viene dopo Wu Shen se si va in senso antiorario, ed e' l'ora del rovescio" -> i tre messaggi coi loro steli
+(decennio Jia Chen) sono Geng Xu, Ji You, Wu Shen; il pilastro successivo all'indietro e' Ding Wei, che il 04/12 (giorno Ren) e' l'ora 13-15 GMT, quella del dato: -48 pip contro il trend.
+DEDUZIONE DI CLAUDE, CHIESTA A EDU: USDJPY 03/12 ha gli stessi messaggi (stesso decennio, stessi steli) ma il giorno e' Xin e l'ora Wei e' Yi Wei: il pilastro Ding Wei NON e' un'ora del
+giorno, non c'e' ora del rovescio, e il cross segue (+27; nell'ora Yi Wei +41 col trend). Calcolo: dlr_lavoro/ora_del_rovescio.js. NON cablato (MSGDIR=1 resta com'e').
+CONTO: messaggi consecutivi all'indietro con l'ora del pilastro presente fra le 01 e le 21 GMT: dal vivo 1 carta (04/12); sei anni giornata non segue 8 su 11 · 7 su 14, l'ora va contro
+il trend 4 su 11 · 5 su 14. Senza l'ora: non segue 1 su 4 dal vivo, 51 su 85 · 42 su 74. Poche carte: non decide.
