@@ -2078,3 +2078,6 @@ rimbalzi da 25+ pip contro il trend: Gui Hai 30% (80 giornate, 25 date), altri g
 rimbalzi. NON CONFERMATO. In piu' su NZDUSD 16/10 il trend LONG era nato da un giorno: non strutturato.
 NZDUSD 16/10, ETA' DEL TREND (Edu: "il trend LONG era nato da un solo giorno? Che significa"): chiusura del 15/10 sopra la EMA 12 per meno di un pip, dopo settimane SHORT. Se
 l'ospite e' ancora il trend vecchio (SHORT), la carta "non segue" da' LONG e torna. IPOTESI DI CLAUDE, CHIESTA A EDU. Misura: dlr_lavoro/trend_nuovo.js.
+EDU (16/12, NZDUSD 16/10/2026, col grafico giornaliero di MT4): "A me sembra sempre short in rapporto a 12 giorni prima" -> il trend era ancora SHORT, la carta (non segue) da' LONG: TORNA.
+MISURA (dlr_lavoro/trend_12_giorni.js): trend = chiusura di ieri contro 12 giornate prima, al posto della EMA 12. Metodo su tutte: vivo 73 -> 63%, sei anni 51 = 51% · 54 -> 52%. Dove i due
+trend sono opposti, torna con la EMA 10 su 11 dal vivo, 83 su 167 · 118 su 215. La EMA RESTA. Anche USDCHF e USDCAD 26/11, lette da Edu col trend SHORT, a 12 giorni erano LONG.

@@ -1,0 +1,14 @@
+// Edu 16/12/2026 (NZDUSD 16/10, guardando il grafico giornaliero): "A me sembra sempre short in rapporto a 12 giorni prima"
+// Trend di oggi (prezzo sopra o sotto la EMA 12) contro trend a 12 giorni (chiusura di ieri contro chiusura di 12 giornate prima). Dove sono opposti, quale fa tornare di piu' il metodo DLR, Lio e il mercato?
+const {metodo}=require('./metodo_s105.js'),fs=require('fs'),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),D=JSON.parse(fs.readFileSync('/tmp/dump.json')),R=require('../registro_live.json'),E={},o={};
+for(const c in H){const G={};for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;if(+b.t.slice(11,13)<=21)(G[b.t.slice(0,10)]??=[]).push(b)}
+ const C=[];let e=null,ep=null;const p=c.includes('JPY')?100:1e4;for(const d of Object.keys(G).sort()){const w=new Date(d+'T00:00Z').getUTCDay();if(w===0||w===6||G[d].length<18)continue;if(C.length>12)E[c+'|'+d]={v12:C.at(-1)>C.at(-13)?'LONG':'SHORT',d12:(C.at(-1)-C.at(-13))*p,sc:Math.abs(C.at(-1)-e)*p,pend:e>ep?'LONG':'SHORT'};const cl=G[d].at(-1).c;C.push(cl);ep=e;e=e===null?cl:e+(cl-e)*2/13}}
+const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return +s.slice(0,Math.abs(p)<1?2:3)},V=[],A=[];
+const met=(a,d,c,q,t,su,m)=>{const e=E[c+'|'+d],z=metodo(d,q);if(e&&z)a.push({d,c,e,t,es:z.esito,su,m,z})};
+for(const d in R){if(d>='2026-12-16')continue;for(const x of R[d]){const b=H[x.cross].filter(t=>t.t.startsWith(d)&&+t.t.slice(11,13)<=21);if(!b.length)continue;const mv=(b.at(-1).c-b[0].o)*(x.cross.includes('JPY')?100:1e4);if(Math.abs(mv)>=10)met(V,d,x.cross,x.seed,x.trend,mv>0,mv)}}
+for(const x of D){const p=o[x.cross+'|'+x.date];if(p&&x.real&&Math.abs(x.move)>=10)met(A,x.date,x.cross,f3(p),x.trend,x.real==='LONG',x.move)}
+const gi=(a,v)=>{const q=a.filter(t=>/segue|non/.test(t.es)),k=q.filter(t=>((t.es==='segue')===(v(t)==='LONG'))===t.su).length;return k+' su '+q.length+' ('+(100*k/(q.length||1)).toFixed(0)+'%)'},fo=(a,v)=>{const k=a.filter(t=>(v(t)==='LONG')===t.su).length;return k+' su '+a.length+' ('+(100*k/(a.length||1)).toFixed(0)+'%)'};
+console.log('NZDUSD 16/10',JSON.stringify(E['NZDUSD|2026-10-16']));
+for(const [n,T] of [['vivo',V],['prima 2024',A.filter(t=>t.d<'2024')],['dal 2024',A.filter(t=>t.d>='2024')]]){const op=T.filter(t=>t.e.v12!==t.t),pe=T.filter(t=>t.e.pend!==t.t);
+ console.log(n,'| tutte: metodo con EMA',gi(T,t=>t.t),'con 12 giorni',gi(T,t=>t.e.v12),'| OPPOSTI: con EMA',gi(op,t=>t.t),'con 12 giorni',gi(op,t=>t.e.v12),'| opposti ed EMA superata per meno di 10 pip, con 12 giorni',gi(op.filter(t=>t.e.sc<10),t=>t.e.v12),'| mercato segue, opposti: EMA',fo(op,t=>t.t),'12 giorni',fo(op,t=>t.e.v12));
+ if(n==='vivo')for(const t of op.filter(t=>/segue|non/.test(t.es)))console.log('   ',t.d,t.c,'EMA',t.t,'12g',t.e.v12,t.e.d12.toFixed(0),'scarto EMA',t.e.sc.toFixed(0),'dice',t.es,'mosso',t.m.toFixed(0),((t.es==='segue')===(t.e.v12==='LONG'))===t.su?'GIUSTA coi 12 giorni':'giusta con EMA')}
