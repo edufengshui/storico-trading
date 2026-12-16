@@ -30,12 +30,14 @@
 //| trade dell'EA e' a +StopDaPip pip (50), lo stop va a              |
 //| StopDistanzaPip pip (30) dal prezzo e poi lo segue, solo a favore.|
 //| Prima dei 50 pip nessuno stop. Alle 21 GMT si esce come sempre.   |
+//| 1.35 (Edu 16/12/2026): lo stop segue anche i trade aperti a mano   |
+//| (numero magico 0); alle 21 GMT quelli a mano NON si chiudono.     |
 //| Va messo su UN solo grafico (qualsiasi cross).                   |
 //| Strumenti > Opzioni > Consiglieri esperti: permettere WebRequest |
 //| per l'indirizzo del Worker.                                      |
 //+------------------------------------------------------------------+
 #property copyright "Edu - DLR trading"
-#property version   "1.34"
+#property version   "1.35"
 #property strict
 
 input string UrlWorker             = "https://trading-forex-seed.decumano16.workers.dev";
@@ -61,6 +63,7 @@ input string CrossVolumi           = "EURUSD,GBPUSD,USDJPY,USDCHF,AUDUSD,USDCAD,
 input int    AnnoInizioVolumi      = 2020;    // primo anno dello storico dei volumi
 input int    RimandaStoricoVolumi  = 0;       // cambiare il numero per rimandare tutto lo storico
 input bool   StopCheSegue          = true;    // stop che segue il prezzo dopo un guadagno (trailing)
+input bool   StopAncheAMano        = true;    // lo stop segue anche i trade aperti a mano (magic 0)
 input double StopDaPip             = 50;      // da quanti pip di guadagno parte lo stop
 input double StopDistanzaPip       = 30;      // a quanti pip dal prezzo sta lo stop
 
@@ -81,7 +84,7 @@ int OnInit()
    GV_R = p + "risultati";
    GV_P = p;
    EventSetTimer(20);
-   Print("LioEA avviato. Entrata ", OraEntrataGMT, ":00 GMT, uscita ", OraUscitaGMT, ":00 GMT.");
+   Print("LioEA 1.35 avviato. Entrata ", OraEntrataGMT, ":00 GMT, uscita ", OraUscitaGMT, ":00 GMT.");
    Mostra();
    return(INIT_SUCCEEDED);
   }
@@ -99,10 +102,12 @@ void OnTick() { StopSegue(); }
 void StopSegue()
   {
    if(!StopCheSegue || StopDistanzaPip <= 0) return;
+   if(!IsTradeAllowed()) return;                         // AutoTrading spento (portatile): niente tentativi a vuoto
    int conStop = 0;
    for(int i = OrdersTotal() - 1; i >= 0; i--)
      {
-      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || !E_Nostro()) continue;
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+      if(!E_Nostro() && !(StopAncheAMano && E_AMano())) continue;
       string sym = OrderSymbol();
       int cifre = (int)MarketInfo(sym, MODE_DIGITS);
       double punto = MarketInfo(sym, MODE_POINT);
@@ -149,6 +154,8 @@ int ScartoServer()
   }
 
 bool E_Nostro() { return(OrderMagicNumber() == Magic && (OrderType() == OP_BUY || OrderType() == OP_SELL)); }
+// 1.35: trade aperti a mano da Edu (senza numero magico)
+bool E_AMano() { return(OrderMagicNumber() == 0 && (OrderType() == OP_BUY || OrderType() == OP_SELL)); }
 // S93: i trade di Lio (prima e seconda entrata) separati da quelli delle ore (commento "Ore ...")
 bool E_Lio() { return(E_Nostro() && StringFind(OrderComment(), "Ore") != 0); }
 string Etichetta() { string c = OrderComment(); int sp = StringFind(c, " "); return(sp > 0 ? StringSubstr(c, 0, sp) : (StringLen(c) > 0 ? c : "Lio")); }
@@ -164,7 +171,7 @@ int ContaAperti()
 void Mostra()
   {
    datetime g = TimeGMT();
-   Comment("LioEA  |  GMT " + GiornoTxt(g) + " " + OraTxt(g) +
+   Comment("LioEA 1.35  |  GMT " + GiornoTxt(g) + " " + OraTxt(g) +
            "\nEntrata " + IntegerToString(OraEntrataGMT) + ":00 GMT: " + statoEntrata +
            "\nUscita " + IntegerToString(OraUscitaGMT) + ":00 GMT: " + statoUscita +
            (SecondaEntrata ? "\nSeconda entrata (02-" + IntegerToString(OraFineSecondaGMT) + " GMT): " + statoSeconda : "") +
