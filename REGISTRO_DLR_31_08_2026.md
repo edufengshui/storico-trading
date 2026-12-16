@@ -1992,3 +1992,6 @@ Rimisurato (qmdj_lavoro/trailing_chiusure.js, trade di Lio, chiusure orarie, usc
 51386 · 36531; 50/30 47562 · 34257 (-7% · -6%); 30/20 43084 · 30964 (-16% · -15%). E' il caso peggiore. Nel caso
 migliore (uscita esatta al livello dello stop): 50/30 51528 · 36917 e 30/30 51237 · 36413, cioe' neutro. Il vero sta in mezzo: mancano massimi e minimi.
 L'EA segue solo i SUOI trade (Magic): quelli aperti a mano restano senza stop.
+16/12/2026, 10:33 ora di Edu: LioEA 1.35 compilato (0 errori) e messo sul VPS. Stop che segue provato dal vivo: GBPUSD sell aperto a mano a 1,28238,
+stop portato a 1,27961. Prima sincronizzazione con chiave sbagliata (403), corretta alla seconda. Stop solo da +50 pip, segue a 30, anche trade a mano
+(StopAncheAMano). Volumi spenti (MandaVolumi=false) finche' il Worker su Cloudflare non ha la porta /volumi.
