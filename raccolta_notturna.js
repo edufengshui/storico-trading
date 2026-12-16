@@ -164,13 +164,13 @@ async function main() {
     if (!weekend) { try { const DU = require(path.join(DIR, 'dati_usa.js')), cal = process.argv[2] ? DU.leggi(DIR) : await DU.aggiorna(DIR);
       // S100 (Edu 05/12/2026): anche i dati EUR. dato_usa resta il primo dato USA; dati_giorno = primo USA e primo EUR; ogni trade
       // prende il primo dato fra le valute del suo cross.
-      datoOggi = DU.delGiorno(cal, feed.date, ['USD']); datiGiorno = { USD: datoOggi, EUR: DU.delGiorno(cal, feed.date, ['EUR']) };
-      if ((datoOggi || datiGiorno.EUR) && QR && QR.pivotDato) { QR.pivotDato(tradesEA, qmGiorno, c => DU.perCross ? DU.perCross(cal, feed.date, c) : (c.indexOf('USD') >= 0 ? datoOggi : null));
+      datoOggi = DU.delGiorno(cal, feed.date, ['USD']); datiGiorno = { USD: datoOggi, EUR: DU.delGiorno(cal, feed.date, ['EUR']), GBP: DU.delGiorno(cal, feed.date, ['GBP']) };
+      if ((datoOggi || datiGiorno.EUR || datiGiorno.GBP) && QR && QR.pivotDato) { QR.pivotDato(tradesEA, qmGiorno, c => DU.perCross ? DU.perCross(cal, feed.date, c) : (c.indexOf('USD') >= 0 ? datoOggi : null));
         const fl = path.join(DIR, 'ribalta_live.json'); let rl = {}; try { rl = JSON.parse(fs.readFileSync(fl, 'utf8')); } catch (e) {}
         if (!rl[feed.date]) { rl[feed.date] = { dato: datoOggi, dati: datiGiorno, trades: tradesEA.filter(t => t.dato).map(t => ({ cross: t.cross, dir: t.dir, dato: t.dato.valuta + ' ' + t.dato.ora_gmt, previsione: t.dato.previsione, motivo: t.dato.motivo })) };
           fs.writeFileSync(fl, JSON.stringify(rl, null, 1)); } }
       ['calendario_dati.json', 'ribalta_live.json'].forEach(f => { if (fs.existsSync(path.join(DIR, f))) { try { require('child_process').execSync('git add ' + f, { cwd: DIR, stdio: 'ignore' }); } catch (e) {} } });
-    } catch (e) { console.log('dati USA/EUR non calcolati: ' + e.message); } }
+    } catch (e) { console.log('dati USD/EUR/GBP non calcolati: ' + e.message); } }
     const segnali = { data: feed.date, generato: new Date().toISOString(), entrata_gmt: '01:00', uscita_gmt: '21:00',
       dato_usa: datoOggi, dati_giorno: datiGiorno, ribalta_attivo: process.env.RIBALTA_EA === '1',
       trades: weekend ? [] : tradesEA, saltati: ((weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno)).concat(saltatiIng),
