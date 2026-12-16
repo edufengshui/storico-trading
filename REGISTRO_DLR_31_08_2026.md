@@ -2056,3 +2056,11 @@ PORTATA: EURJPY 14/12/2026 (Shen, Si | Wei, Chen; SHORT, -26 segue; favore doppi
 usare il favore.
 CONTROLLO dell'ipotesi su EURJPY 14/12: chi riceve il favore doppio ed e' in ritirata vince 3 su 4 · 24 su 55 · 24 su 46; non in ritirata 18 su 28 · 223 su 445 · 209 su 397.
 La ritirata non spiega: ipotesi debole, detto a Edu.
+EDU (16/12, EURJPY 14/12/2026): "DB torna indietro da Wei a Chen. L2 Shen che contiene Geng tiene in scacco Yi in Chen su L4. Quando si vede la combinazione nascosta bisogna anche vedere
+chi ha il controllo. Qui ce l'ha Geng. Comunque i tre messaggi sanciscono la vittoria di Si, 1o messaggio" -> TORNA (segue).
+CABLATO nel metodo in prova CATENA=3: messaggi in catena 3o->2o->1o che finisce sul campione, avversario in ritirata: il messaggio che lo controllerebbe non lo abbatte. Senza la condizione
+della ritirata (CATENA=1) vivo 73 -> 72%, sei anni 51 -> 50% · 53 -> 54%: guasta NZDUSD 04/11.
+CONTROLLO NELLA COMBINAZIONE FRA STELI (Jia su Ji, Geng su Yi, Bing su Xin, Ren su Ding, Wu su Gui), vince chi controlla: vivo 9 su 31, sei anni 214 su 433 · 176 su 354. NON cablato.
+Torna su USDCAD 26/11 (Jia casa), USDCAD 03/11 (Ren casa), GBPUSD 03/12 e EURJPY 14/12 (Geng ospite). NON torna su EURJPY e NZDUSD 15/12: Ren dell'ospite controlla Ding della casa,
+ma vince la casa. CHIESTO A EDU.
+COPPIA DA CONFRONTO: NZDUSD 04/11/2026, stesso stelo Ren, ospite Shen-Si, messaggi Si-Yin-Hai, casa Mao-Zi: non segue (+30). Pagina pubblicata.

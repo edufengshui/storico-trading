@@ -6,8 +6,14 @@ const n=x=>x.replace('(V)','');
 function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slice(1),sc=(P.indexOf(n(z.L[2]))-P.indexOf(g)+12)%12;z.fan=sc===6;z.fu=sc===0;z.id=z.L[0]===z.L[2]&&z.L[1]===z.L[3];
  // un Brother vuoto non controlla (estensione di Claude)
  const bw=i=>{const b=S[z.g[0]],l=[z.L[i],z.L[i+1]];return l.some(x=>E[n(x)]===b&&!x.includes('(V)'))&&l.some(x=>E[n(x)]===C[b])};z.bo=bw(0);z.bc=bw(2);
+ // Edu (EURJPY 14/12, detto il 16/12: "i tre messaggi sanciscono la vittoria di Si, 1o messaggio"): Hai genera Yin e Yin genera Si. Se i messaggi sono una catena 3o->2o->1o che finisce sul
+ // campione, il messaggio che lo controllerebbe lo nutre e non lo abbatte. CATENA=0 la spegne.
+ // CATENA=3 (come la carta, ACCESA): solo se la squadra avversaria e' in ritirata ("DB torna indietro da Wei a Chen"). NZDUSD 04/11 ha lo stesso ospite e gli stessi messaggi ma la casa non
+ // va indietro (Mao, Zi) e vince la casa. CATENA=1: senza guardare la ritirata (Claude, spenta).
+ const R5=['Chou','Chen','Wei','Xu'],A5={Zi:'Hai',Mao:'Yin',Wu:'Si',You:'Shen'},ind=(a,b)=>{a=n(a);b=n(b);return A5[a]===b||(R5.includes(a)&&R5.includes(b)&&(R5.indexOf(b)-R5.indexOf(a)+4)%4===3)},indietro=w=>w===z.cg?ind(z.L[2],z.L[3]):ind(z.L[0],z.L[1]);
+ const g5={L:'F',F:'T',T:'M',M:'A',A:'L'},m5=z.M.map(x=>E[n(x)]),cat=w=>process.env.CATENA!=='0'&&((process.env.CATENA||'3')!=='3'||indietro(w))&&g5[m5[2]]===m5[1]&&g5[m5[1]]===m5[0]&&(process.env.CATENA==='2'?m5[0]===E[w]||g5[m5[0]]===E[w]:m5[0]===E[w]);
  z.senzaBW=z.fan||z.fu||z.id?'salta':z.r23;// ordine: B-W sceglie chi vince, poi un messaggio 2 o 3 non vuoto che controlla il campione del vincitore lo abbatte (estensione di Claude)
- z.base=z.bo&&!z.bc?'non':z.bc&&!z.bo?'segue':z.r;const w=z.base==='segue'?z.cg:z.base==='non'?z.ch:null;z.abb=!!w&&[1,2].some(i=>!z.M[i].includes('(V)')&&C[E[n(z.M[i])]]===E[w]);// MSGDOPO=1: i messaggi abbattono anche chi vince per Brother-Wealth (estensione di Claude, SPENTA: misura peggio)
+ z.base=z.bo&&!z.bc?'non':z.bc&&!z.bo?'segue':z.r;const w=z.base==='segue'?z.cg:z.base==='non'?z.ch:null;z.abb=!!w&&[1,2].some(i=>!z.M[i].includes('(V)')&&C[E[n(z.M[i])]]===E[w]&&!cat(w));// MSGDOPO=1: i messaggi abbattono anche chi vince per Brother-Wealth (estensione di Claude, SPENTA: misura peggio)
  z.esito=z.fan||z.fu||z.id?'salta':z.abb&&(z.bo===z.bc||process.env.MSGDOPO)?(z.base==='segue'?'non':'segue'):z.base;
  // Edu (NZDUSD 09/11, "DS: da Chen a Chou si va indietro"): l'ospite in ritirata (1a->2a stesso elemento, un passo indietro) non vince.
  // Salvo quando un messaggio ha abbattuto il campione della casa (EURJPY 09/12; condizione di Claude). RITIRATADLR=0 la spegne.
