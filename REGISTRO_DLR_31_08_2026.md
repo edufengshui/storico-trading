@@ -2064,3 +2064,5 @@ CONTROLLO NELLA COMBINAZIONE FRA STELI (Jia su Ji, Geng su Yi, Bing su Xin, Ren 
 Torna su USDCAD 26/11 (Jia casa), USDCAD 03/11 (Ren casa), GBPUSD 03/12 e EURJPY 14/12 (Geng ospite). NON torna su EURJPY e NZDUSD 15/12: Ren dell'ospite controlla Ding della casa,
 ma vince la casa. CHIESTO A EDU.
 COPPIA DA CONFRONTO: NZDUSD 04/11/2026, stesso stelo Ren, ospite Shen-Si, messaggi Si-Yin-Hai, casa Mao-Zi: non segue (+30). Pagina pubblicata.
+IPOTESI DI CLAUDE su EURJPY e NZDUSD 15/12: anche li' i messaggi sono in catena, Mao -> Si -> Wei, e finiscono su Wei, 1o messaggio e 4a lettura della casa: sancirebbero la casa.
+Misura "vince la squadra del 1o messaggio quando la catena e' 3o->2o->1o": vivo 15 su 31, sei anni 133 su 272 · 127 su 225. NON cablata, CHIESTO A EDU.
