@@ -2076,3 +2076,5 @@ EDU (16/12, su NZDUSD 16/10): "E' possibile che questo sia un caso speciale, il 
 contro in trend strutturato. Verifica se e' vero." CONTROLLO (dlr_lavoro/giorno_gui_hai.js; strutturato = stesso verso EMA da 10+ giorni, definizione di Claude; 9 cross, 2020-2026):
 rimbalzi da 25+ pip contro il trend: Gui Hai 30% (80 giornate, 25 date), altri giorni 27% (4.108). Prima del 2024 44% contro 29%, dal 2024 17% contro 25%. Posto 42 su 60 per pochi
 rimbalzi. NON CONFERMATO. In piu' su NZDUSD 16/10 il trend LONG era nato da un giorno: non strutturato.
+NZDUSD 16/10, ETA' DEL TREND (Edu: "il trend LONG era nato da un solo giorno? Che significa"): chiusura del 15/10 sopra la EMA 12 per meno di un pip, dopo settimane SHORT. Se
+l'ospite e' ancora il trend vecchio (SHORT), la carta "non segue" da' LONG e torna. IPOTESI DI CLAUDE, CHIESTA A EDU. Misura: dlr_lavoro/trend_nuovo.js.
