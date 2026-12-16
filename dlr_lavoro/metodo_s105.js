@@ -38,6 +38,11 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  {const g4={L:'F',F:'T',T:'M',M:'A',A:'L'},A4=z.L.map(n),GC=process.env.GENCAMP||'2';z.gc=null;for(const i of [0,2]){const j=A4.slice(i,i+2),alt=A4.slice(2-i,4-i);if(!j.includes(z.gm)||alt.includes(z.gm))continue;const c=j.find(b=>b!==z.gm);if(!c||C[E[c]]!==E[z.gm])continue;
   const fl=alt.some(b=>g4[E[c]]===E[b]&&g4[E[b]]===E[z.gm]);const av=i?z.cg:z.ch,e=E[z.gm],v=E[av];const vince=fl||C[e]===v||g4[v]===e;if((GC==='2'&&fl)||(GC==='1'&&vince))z.gc=i?'non':'segue';}
  if(GC!=='0'&&z.gc&&z.esito!=='salta')z.esito=z.gc;}
+ // Edu (EURJPY 15/12, detto il 16/12: "Wei e' generato da Si che e' generato da Mao, quindi i Tre Messaggi risolvono il problema"): quando c'e' una combinazione nascosta fra steli (chi
+ // trama e chi controlla) e i messaggi sono una catena 3o->2o->1o, vince la squadra che ha il 1o messaggio fra le sue letture. SANCITO=2 (come le carte 14/12 e 15/12, ACCESA): solo con la
+ // combinazione fra steli; 1: ogni catena (estensione di Claude, spenta); 0 spegne.
+ {const SN=process.env.SANCITO||'2',b1=n(z.M[0]),o1=z.L.slice(0,2).map(n).includes(b1),c1=z.L.slice(2).map(n).includes(b1);z.san=g5[m5[2]]===m5[1]&&g5[m5[1]]===m5[0]&&o1!==c1?(o1?'segue':'non'):null;
+  if(z.san&&z.esito!=='salta'&&SN!=='0'){const k=Object.keys(require('./combinazione_incrociata.js').incroci(z).ctrl).length;if(SN==='1'||k)z.esito=z.san;}}
  return z;}
 module.exports={metodo};
 if(require.main===module){const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}

@@ -2066,3 +2066,9 @@ ma vince la casa. CHIESTO A EDU.
 COPPIA DA CONFRONTO: NZDUSD 04/11/2026, stesso stelo Ren, ospite Shen-Si, messaggi Si-Yin-Hai, casa Mao-Zi: non segue (+30). Pagina pubblicata.
 IPOTESI DI CLAUDE su EURJPY e NZDUSD 15/12: anche li' i messaggi sono in catena, Mao -> Si -> Wei, e finiscono su Wei, 1o messaggio e 4a lettura della casa: sancirebbero la casa.
 Misura "vince la squadra del 1o messaggio quando la catena e' 3o->2o->1o": vivo 15 su 31, sei anni 133 su 272 · 127 su 225. NON cablata, CHIESTO A EDU.
+EDU (16/12, EURJPY 15/12/2026): "Hai ragione sul fatto che L2 dp Ren in Hai combina con Ding in L4 tp in Wei ma guarda la sequenza nei messaggi. Wei e' generato da Si che e' generato da Mao,
+quindi i Tre Messaggi risolvono il problema" -> TORNA (non segue), anche NZDUSD 15/12.
+CABLATO SANCITO=2: combinazione nascosta fra steli e messaggi in catena 3o->2o->1o: vince la squadra che ha il 1o messaggio. Giusto 6 su 12 dal vivo (prima 5 su 12), 28 su 61 · 30 su 51
+sui sei anni (prima 27 su 60 · 25 su 49). Metodo: vivo 74 -> 73%, sei anni 51 = · 53 -> 54%. Ogni catena senza combinazione (SANCITO=1): vivo 67%, spenta.
+PORTATA: NZDUSD 16/10/2026 (Xu, Wei | Shen, Si; messaggi Si, Yin, Hai; LONG, +34 segue, il metodo dice non segue). IPOTESI DI CLAUDE: energia del mese (Xu Terra) contro NZDUSD 09/11 (mese Hai,
+stessa casa, stessi messaggi, non segue). CONTRO: USDCAD 03/11.
