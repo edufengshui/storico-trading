@@ -2072,3 +2072,7 @@ CABLATO SANCITO=2: combinazione nascosta fra steli e messaggi in catena 3o->2o->
 sui sei anni (prima 27 su 60 · 25 su 49). Metodo: vivo 74 -> 73%, sei anni 51 = · 53 -> 54%. Ogni catena senza combinazione (SANCITO=1): vivo 67%, spenta.
 PORTATA: NZDUSD 16/10/2026 (Xu, Wei | Shen, Si; messaggi Si, Yin, Hai; LONG, +34 segue, il metodo dice non segue). IPOTESI DI CLAUDE: energia del mese (Xu Terra) contro NZDUSD 09/11 (mese Hai,
 stessa casa, stessi messaggi, non segue). CONTRO: USDCAD 03/11.
+EDU (16/12, su NZDUSD 16/10): "E' possibile che questo sia un caso speciale, il giorno Gui Hai e' l'ultimo dei 60 quindi non mi aspetto che in questo giorno vi siano rimbalzi significativi
+contro in trend strutturato. Verifica se e' vero." CONTROLLO (dlr_lavoro/giorno_gui_hai.js; strutturato = stesso verso EMA da 10+ giorni, definizione di Claude; 9 cross, 2020-2026):
+rimbalzi da 25+ pip contro il trend: Gui Hai 30% (80 giornate, 25 date), altri giorni 27% (4.108). Prima del 2024 44% contro 29%, dal 2024 17% contro 25%. Posto 42 su 60 per pochi
+rimbalzi. NON CONFERMATO. In piu' su NZDUSD 16/10 il trend LONG era nato da un giorno: non strutturato.
