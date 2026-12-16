@@ -2081,3 +2081,6 @@ l'ospite e' ancora il trend vecchio (SHORT), la carta "non segue" da' LONG e tor
 EDU (16/12, NZDUSD 16/10/2026, col grafico giornaliero di MT4): "A me sembra sempre short in rapporto a 12 giorni prima" -> il trend era ancora SHORT, la carta (non segue) da' LONG: TORNA.
 MISURA (dlr_lavoro/trend_12_giorni.js): trend = chiusura di ieri contro 12 giornate prima, al posto della EMA 12. Metodo su tutte: vivo 73 -> 63%, sei anni 51 = 51% · 54 -> 52%. Dove i due
 trend sono opposti, torna con la EMA 10 su 11 dal vivo, 83 su 167 · 118 su 215. La EMA RESTA. Anche USDCHF e USDCAD 26/11, lette da Edu col trend SHORT, a 12 giorni erano LONG.
+CHIARIMENTO SUL TREND (Edu 16/12, mostra la sua media su MT4: periodo 12, slittamento 1, metodo SEMPLICE): il software usa la EMA 12 ESPONENTIALE e il verso e' la PENDENZA della media
+(worker_index.js, emaRule), non "prezzo sopra/sotto" come avevo detto. La media semplice a 12 sale solo se la chiusura supera quella di 12 giorni prima: e' il "confronto a 12 giorni" di
+trend_12_giorni.js. Gli script di oggi giorno_gui_hai.js e trend_nuovo.js usano prezzo sopra/sotto la EMA (variante mia): da rifare con la pendenza.
