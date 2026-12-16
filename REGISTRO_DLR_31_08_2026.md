@@ -1985,3 +1985,9 @@ regola non scatta. Mezzo trigono sui sei anni: la squadra vince 9 su 13 · 6 su 
 LETTURE DEL 16/12 scritte alle 08:06 GMT senza aver visto i prezzi dopo mezzanotte: EURUSD LONG (non segue), USDJPY LONG, EURJPY SHORT, GBPUSD SHORT,
 AUDUSD SHORT, NZDUSD SHORT, USDCHF pari. Contro i trade lanciati: EURUSD (lanciato SHORT) e GBPUSD (lanciato LONG).
 NOTA: /tmp/storia/orario_live.json va unito leggendo full1h.json dentro la chiave "crosses", altrimenti restano solo i mesi recenti.
+
+S106, STOP CHE SEGUE (Edu 16/12: "Era rimasto indietro il progetto del trailing stop... Sarebbe stato utile averlo adesso"): LioEA 1.34 e' scritto ma
+NON compilato. NON aspetta piu' il ribaltamento: MandaVolumi messo a false, cosi' si installa da solo, senza toccare il Worker.
+Rimisurato (qmdj_lavoro/trailing_chiusure.js, trade di Lio, chiusure orarie, uscita alla chiusura dell'ora): pip prima 2024 · dal 2024, senza stop
+51386 · 36531; 50/30 47562 · 34257 (-7% · -6%); 30/20 43084 · 30964 (-16% · -15%). Corregge S102, che diceva "pip uguali".
+L'EA segue solo i SUOI trade (Magic): quelli aperti a mano restano senza stop.
