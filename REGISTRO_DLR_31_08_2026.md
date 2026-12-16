@@ -2121,3 +2121,7 @@ sul ramo dell'ora, ore da 20 pip in due ore, fra le 01 e le 21 GMT. Tutte le ore
 49% (449) | 46% (272). Nessun generale, preso DA SOLO, si stacca nei due periodi (fra 45% e 53%). Ramo dell'ora vuoto: col trend 32% (25) | 49% | 44%. E' la mia misura del generale da
 solo, senza messaggi, squadre e sequenza: non dice che lo spirito non conta. Empty Sky dal vivo, ore da 30 pip: USDCAD 10/11 Ji Wei +32 e EURJPY 02/12 Gui Wei +54 col trend; USDJPY 02/12
 Gui Wei -43 e EURJPY 03/12 Bing Shen -36 contro. Il 04/12 su Ding Wei (USDJPY, -48) stava Polaris.
+PORTATA: USDCAD 22/10/2026 (giorno Ji Si, seme 140; Chen, Chou | Yin, Hai vuota; messaggi Bing Yin, Hai vuoto, Ren Shen; SHORT, -35 segue; il metodo dice non segue per CATENA e SANCITO).
+IPOTESI DI CLAUDE, CHIESTA A EDU: la catena 3o->2o->1o non vale se un messaggio e' vuoto (Hai): Shen allora clasha e controlla Yin, campione della casa. In piu': casa legata (Yin-Hai) e
+mezza vuota; ospite col generale del mese (Chen) in 1a; l'ora piu' forte col trend e' Ren Shen (15-17 GMT), il pilastro del 3o messaggio. MSGPIENI=1 (SPENTA): torna questa e USDCAD 23/11;
+metodo vivo 69 -> 71 su 93, sei anni 749 -> 745 su 1.481 · 660 -> 658 su 1.229.

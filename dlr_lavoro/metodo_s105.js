@@ -11,7 +11,7 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  // CATENA=3 (come la carta, ACCESA): solo se la squadra avversaria e' in ritirata ("DB torna indietro da Wei a Chen"). NZDUSD 04/11 ha lo stesso ospite e gli stessi messaggi ma la casa non
  // va indietro (Mao, Zi) e vince la casa. CATENA=1: senza guardare la ritirata (Claude, spenta).
  const R5=['Chou','Chen','Wei','Xu'],A5={Zi:'Hai',Mao:'Yin',Wu:'Si',You:'Shen'},ind=(a,b)=>{a=n(a);b=n(b);return A5[a]===b||(R5.includes(a)&&R5.includes(b)&&(R5.indexOf(b)-R5.indexOf(a)+4)%4===3)},indietro=w=>w===z.cg?ind(z.L[2],z.L[3]):ind(z.L[0],z.L[1]);
- const g5={L:'F',F:'T',T:'M',M:'A',A:'L'},m5=z.M.map(x=>E[n(x)]),cat=w=>process.env.CATENA!=='0'&&((process.env.CATENA||'3')!=='3'||indietro(w))&&g5[m5[2]]===m5[1]&&g5[m5[1]]===m5[0]&&(process.env.CATENA==='2'?m5[0]===E[w]||g5[m5[0]]===E[w]:m5[0]===E[w]);
+ const g5={L:'F',F:'T',T:'M',M:'A',A:'L'},m5=z.M.map(x=>E[n(x)]),/* MSGPIENI=1 (ipotesi di Claude su USDCAD 22/10, SPENTA, chiesta a Edu): la catena dei messaggi non vale se uno dei tre e' vuoto */pieni=process.env.MSGPIENI!=='1'||!z.M.some(x=>x.includes('(V)')),cat=w=>process.env.CATENA!=='0'&&pieni&&((process.env.CATENA||'3')!=='3'||indietro(w))&&g5[m5[2]]===m5[1]&&g5[m5[1]]===m5[0]&&(process.env.CATENA==='2'?m5[0]===E[w]||g5[m5[0]]===E[w]:m5[0]===E[w]);
  z.senzaBW=z.fan||z.fu||z.id?'salta':z.r23;// ordine: B-W sceglie chi vince, poi un messaggio 2 o 3 non vuoto che controlla il campione del vincitore lo abbatte (estensione di Claude)
  z.base=z.bo&&!z.bc?'non':z.bc&&!z.bo?'segue':z.r;const w=z.base==='segue'?z.cg:z.base==='non'?z.ch:null;z.abb=!!w&&[1,2].some(i=>!z.M[i].includes('(V)')&&C[E[n(z.M[i])]]===E[w]&&!cat(w));// MSGDOPO=1: i messaggi abbattono anche chi vince per Brother-Wealth (estensione di Claude, SPENTA: misura peggio)
  z.esito=z.fan||z.fu||z.id?'salta':z.abb&&(z.bo===z.bc||process.env.MSGDOPO)?(z.base==='segue'?'non':'segue'):z.base;
@@ -41,7 +41,7 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  // Edu (EURJPY 15/12, detto il 16/12: "Wei e' generato da Si che e' generato da Mao, quindi i Tre Messaggi risolvono il problema"): quando c'e' una combinazione nascosta fra steli (chi
  // trama e chi controlla) e i messaggi sono una catena 3o->2o->1o, vince la squadra che ha il 1o messaggio fra le sue letture. SANCITO=2 (come le carte 14/12 e 15/12, ACCESA): solo con la
  // combinazione fra steli; 1: ogni catena (estensione di Claude, spenta); 0 spegne.
- {const SN=process.env.SANCITO||'2',b1=n(z.M[0]),o1=z.L.slice(0,2).map(n).includes(b1),c1=z.L.slice(2).map(n).includes(b1);z.san=g5[m5[2]]===m5[1]&&g5[m5[1]]===m5[0]&&o1!==c1?(o1?'segue':'non'):null;
+ {const SN=process.env.SANCITO||'2',b1=n(z.M[0]),o1=z.L.slice(0,2).map(n).includes(b1),c1=z.L.slice(2).map(n).includes(b1);z.san=pieni&&g5[m5[2]]===m5[1]&&g5[m5[1]]===m5[0]&&o1!==c1?(o1?'segue':'non'):null;
   if(z.san&&z.esito!=='salta'&&SN!=='0'){const k=Object.keys(require('./combinazione_incrociata.js').incroci(z).ctrl).length;if(SN==='1'||k)z.esito=z.san;}}
  // Edu (USDJPY 04/12, giorno del dato USA, detto il 16/12: "I tre messaggi hanno un trigono direzionale del metallo antiorario (torna indietro), il trade non poteva seguire"): i tre
  // messaggi sono i tre rami di una direzione (Shen-You-Xu) presi all'indietro (Xu, You, Shen) -> non segue. MSGDIR=1 (come la carta, ACCESA): solo il Metallo; 2: ogni direzione
