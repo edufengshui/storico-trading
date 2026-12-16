@@ -2106,3 +2106,6 @@ DEDUZIONE DI CLAUDE, CHIESTA A EDU: USDJPY 03/12 ha gli stessi messaggi (stesso 
 giorno, non c'e' ora del rovescio, e il cross segue (+27; nell'ora Yi Wei +41 col trend). Calcolo: dlr_lavoro/ora_del_rovescio.js. NON cablato (MSGDIR=1 resta com'e').
 CONTO: messaggi consecutivi all'indietro con l'ora del pilastro presente fra le 01 e le 21 GMT: dal vivo 1 carta (04/12); sei anni giornata non segue 8 su 11 · 7 su 14, l'ora va contro
 il trend 4 su 11 · 5 su 14. Senza l'ora: non segue 1 su 4 dal vivo, 51 su 85 · 42 su 74. Poche carte: non decide.
+EDU (16/12, risposta alla deduzione su USDJPY 03/12 e 04/12): "Se c'e' un'ora quel giorno che segue proprio quella sequenza e' una indicazione importante" -> l'ora che continua la
+sequenza dei tre messaggi (pilastro successivo, con lo stelo) e' un FATTORE importante, non una regola da sola. Da riportare in ogni lettura DLR (ora_del_rovescio.js). Non ha detto che
+il 03/12 ha seguito per l'assenza dell'ora: USDJPY 03/12 resta aperta.
