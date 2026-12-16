@@ -2054,3 +2054,5 @@ MISURA (combinazione_incrociata.js, righe FAVORE): doppio giusto vivo 21 su 32, 
 32 su 70 · 21 su 52. Metodo quando il favore conferma 16 su 22 · 148 su 300 · 167 su 299, contraddice 11 su 18 · 138 su 289 · 132 su 234. Non separa da solo: NON cablato.
 PORTATA: EURJPY 14/12/2026 (Shen, Si | Wei, Chen; SHORT, -26 segue; favore doppio alla casa, Hai-Wei e Shen-Chen). IPOTESI DI CLAUDE: la casa in ritirata (Wei -> Chen) non puo'
 usare il favore.
+CONTROLLO dell'ipotesi su EURJPY 14/12: chi riceve il favore doppio ed e' in ritirata vince 3 su 4 · 24 su 55 · 24 su 46; non in ritirata 18 su 28 · 223 su 445 · 209 su 397.
+La ritirata non spiega: ipotesi debole, detto a Edu.
