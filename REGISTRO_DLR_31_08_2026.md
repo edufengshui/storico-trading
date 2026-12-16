@@ -2090,3 +2090,13 @@ Metodo DLR in prova: sotto 1 pip 88% su 8 | 45% su 55 | 62% su 68 (tutte 73% | 5
 Qimen: sotto 1 pip 75% su 8 | 51% | 51% (tutte 58% | 51% | 50%). Eta' del verso 1, 2, 3 giorni: niente di diverso (DLR eta' 1: 75% su 8 | 45% | 55%).
 NESSUNA SOGLIA SEPARA: la proposta di Claude "media quasi piatta = la carta non si conta" NON regge come regola generale. NZDUSD 16/10 (pendenza 0,03 pip, eta' 1) resta un caso a se'.
 Verso ricalcolato dalle barre orarie uguale al registro: 143 su 148 dal vivo, 4142 su 4335 in archivio.
+S107, TREND NON DEFINITO, DECISIONE DI EDU (16/12): "Con EMA non definita non si trada. Non abbiamo i pip macinati"; "Mezzo pip e' poco, non c'e' un trend ancora"; "Va bene sotto i due pip".
+CABLATO NEL SOFTWARE (raccolta_notturna.js, EMA_PIATTA_PIP=2): EMA 12 del feed mossa di meno di 2 pip in un giorno -> il cross non va all'EA (ne' Lio ne' qimen), va in "saltati". Costo detto
+a Edu: dal vivo 18 trade di Lio su 197, -7 pip; sei anni 565 su 4.801, +8.500 pip (trend_non_definito.js). Il 16/12 avrebbe fermato EURJPY (EMA mossa di 1 pip).
+PORTATA (chiesta da Edu: "una carta DLR di un giorno in cui escono i dati"): USDJPY 04/12/2026, dato USA sul lavoro alle 13:30 GMT (seme 160; Xu, You | Hai, Xu; messaggi Xu, You, Shen; LONG;
+prima del dato +9 col trend, ora Ding Wei -48 contro, dopo +13; giornata -22 non segue; il metodo diceva segue). Artefatto 409a6476-a47a-4853-bf53-12d389b5cfbd.
+EDU (16/12, USDJPY 04/12/2026): "I tre messaggi hanno un trigono direzionale del metallo antiorario (torna indietro), il trade non poteva seguire" -> TORNA (non segue).
+CABLATO nel metodo in prova MSGDIR=1 (solo come la carta: i tre messaggi sono Shen-You-Xu presi all'indietro -> non segue). Conto "non segue" (messaggi_direzione.js): Metallo all'indietro
+vivo 1 su 2, sei anni 19 su 35 · 18 su 33; tutte le direzioni all'indietro 2 su 4 · 32 su 56 · 31 su 57; in avanti (Claude) 0 su 1 · 29 su 61 · 24 su 49. Metodo: vivo 73,1 -> 74,2%,
+sei anni 50,7 -> 50,6% · 53,7 = 53,7%. Estensioni di Claude spente (MSGDIR=2 ogni direzione; 3 anche in avanti = segue).
+CARTA CONTRO, DA PORTARE: USDJPY 03/12/2026, stessi messaggi Xu, You, Shen (You, Shen | Xu, You), il cross ha seguito (+27).

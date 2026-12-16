@@ -43,6 +43,12 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  // combinazione fra steli; 1: ogni catena (estensione di Claude, spenta); 0 spegne.
  {const SN=process.env.SANCITO||'2',b1=n(z.M[0]),o1=z.L.slice(0,2).map(n).includes(b1),c1=z.L.slice(2).map(n).includes(b1);z.san=g5[m5[2]]===m5[1]&&g5[m5[1]]===m5[0]&&o1!==c1?(o1?'segue':'non'):null;
   if(z.san&&z.esito!=='salta'&&SN!=='0'){const k=Object.keys(require('./combinazione_incrociata.js').incroci(z).ctrl).length;if(SN==='1'||k)z.esito=z.san;}}
+ // Edu (USDJPY 04/12, giorno del dato USA, detto il 16/12: "I tre messaggi hanno un trigono direzionale del metallo antiorario (torna indietro), il trade non poteva seguire"): i tre
+ // messaggi sono i tre rami di una direzione (Shen-You-Xu) presi all'indietro (Xu, You, Shen) -> non segue. MSGDIR=1 (come la carta, ACCESA): solo il Metallo; 2: ogni direzione
+ // all'indietro (estensione di Claude); 3: come 2 e in piu' in avanti = segue (estensione di Claude); 0 spegne.
+ {const MD=process.env.MSGDIR||'1',DR=[['Yin','Mao','Chen','L'],['Si','Wu','Wei','F'],['Shen','You','Xu','M'],['Hai','Zi','Chou','A']],mm=z.M.map(n),dr=DR.find(t=>mm.every(x=>t.slice(0,3).includes(x))&&new Set(mm).size===3);
+  z.md=null;if(dr){const i=mm.map(x=>dr.indexOf(x));z.md=(i[0]===2&&i[1]===1&&i[2]===0?'indietro':i[0]===0&&i[1]===1&&i[2]===2?'avanti':'misto')+' '+dr[3];}
+  if(z.md&&z.esito!=='salta'&&MD!=='0'){if(z.md==='indietro M'||(MD!=='1'&&z.md.startsWith('indietro')))z.esito='non';else if(MD==='3'&&z.md.startsWith('avanti'))z.esito='segue';}}
  return z;}
 module.exports={metodo};
 if(require.main===module){const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}
