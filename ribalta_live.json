@@ -173,5 +173,61 @@
     "motivo": "ora del dato non segnata"
    }
   ]
+ },
+ "2026-12-16": {
+  "dato": {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "USD Core Retail Sales m/m + USD Retail Sales m/m",
+   "esci_gmt": "12:30",
+   "ora_cinese_gmt": 13
+  },
+  "dati": {
+   "USD": {
+    "ora_gmt": "13:30",
+    "valuta": "USD",
+    "titolo": "USD Core Retail Sales m/m + USD Retail Sales m/m",
+    "esci_gmt": "12:30",
+    "ora_cinese_gmt": 13
+   },
+   "EUR": null
+  },
+  "trades": [
+   {
+    "cross": "EURUSD",
+    "dir": "SHORT",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "USDJPY",
+    "dir": "LONG",
+    "dato": "USD 13:30",
+    "previsione": "ribalta",
+    "motivo": "ora del dato 辛未 segnata SHORT (ora che genera chi e' intero)"
+   },
+   {
+    "cross": "GBPUSD",
+    "dir": "LONG",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "AUDUSD",
+    "dir": "SHORT",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "NZDUSD",
+    "dir": "SHORT",
+    "dato": "USD 13:30",
+    "previsione": "ribalta",
+    "motivo": "ora del dato 辛未 segnata LONG (ora che genera chi e' intero)"
+   }
+  ]
  }
 }
