@@ -2109,3 +2109,10 @@ il trend 4 su 11 · 5 su 14. Senza l'ora: non segue 1 su 4 dal vivo, 51 su 85 ·
 EDU (16/12, risposta alla deduzione su USDJPY 03/12 e 04/12): "Se c'e' un'ora quel giorno che segue proprio quella sequenza e' una indicazione importante" -> l'ora che continua la
 sequenza dei tre messaggi (pilastro successivo, con lo stelo) e' un FATTORE importante, non una regola da sola. Da riportare in ogni lettura DLR (ora_del_rovescio.js). Non ha detto che
 il 03/12 ha seguito per l'assenza dell'ora: USDJPY 03/12 resta aperta.
+PORTATA PRIMA DELL'ESITO: USDCHF 16/12/2026 (giorno Jia Zi, seme 86; Mao, Chen | Chou, Yin; messaggi Wu Chen, Ji Si, Geng Wu IN AVANTI, che oggi sono le ore 07-09, 09-11, 11-13 GMT; il
+pilastro dopo, Xin Wei, e' l'ora 13-15 GMT, quella del dato USA delle 13:30). Artefatto e0553d37-271b-4d99-a583-998d81daa86a. Fino alle 12 GMT +29 col trend LONG. Metodo: pari.
+EDU (16/12, USDCHF 16/12/2026, prima del dato): "Vediamo cosa succede. Solo DS ha una vera combinazione direzionale (legno): Yin (Jia), Mao, Chen. Il DB non ce l'ha. D'altronde Xin Wei sta
+con Empty Sky che di solito induce d'illusione quindi non so decidere se con una sequenza in avanti di tre messaggi il trend prosegue con maggiore forza oppure l'entrata di Empty Sky
+nell'ora Wei portera' ad un rintraccio" -> DA RIPRENDERE CON L'ESITO (ora 13-15 GMT e giornata). Imparato: la sede dello stelo del giorno (Yin per Jia) conta nel trigono direzionale
+dell'ospite; il generale sopra il ramo dell'ora (qui Empty Sky su Wei) si legge quando arriva l'ora.
+CONTO, messaggi consecutivi IN AVANTI con l'ora del pilastro successivo presente (ora_in_avanti.js): vedi uscita dello script.
