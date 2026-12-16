@@ -2029,3 +2029,10 @@ trigono contro trigono, coi tre messaggi nel trigono di chi riceve O di chi cont
 (Lio confermato 73% su 51, contraddetto 26% su 38); sei anni 52 · 53% (72 contro 69 · 72 contro 67).
 PORTATA: USDCAD 26/11/2026 (Wei, Zi | You, Yin; messaggi Zi, Si, Xu; SHORT, +32 non segue; trade di Lio SHORT 0,02 perso 39 pip). IPOTESI DI CLAUDE: Yin generale del
 mese non si fa controllare da You, e' il campione; flusso You -> Zi -> Yin. generale_campione.js: vivo 2 su 2, sei anni 35 su 81 · 39 su 88. NON cablata.
+EDU (16/12, carta USDCAD 26/11/2026): "La lettura di Claude e' giusta. C'e' ancora un altro livello di interpretazione: la combinazione incrociata. Questa combinazione
+esiste fra Di Pan di una lettura con il Tien Pan della corrispondente nel campo opposto: 1a con 3a; 3a con 1a; 2a con 4a e 4a con 2a. Nella carta sopra l'abbiamo
+solamente fra Ji contenuto dentro Wei in 2a Di Pan e Jia dentro Yin in 4a."
+CABLATO nel metodo in prova GENCAMP=2 (generale del mese controllato dal compagno, flusso che torna a lui -> vince la sua squadra): vivo 73% su 89, sei anni 51 · 53%.
+COMBINAZIONE INCROCIATA (combinazione_incrociata.js; tabella delle sedi dettata da Edu, scelta di Claude: con gli steli principali il risultato su questa carta e' lo
+stesso): presente o assente non separa (segue 48-51%). Per posizione, segue: 1a 7/10 · 67/135 · 56/106; 2a 2/8 · 41/86 · 31/69; 3a 0/2 · 28/64 · 26/66; 4a 3/5 · 52/107 · 35/80.
+Ce l'hanno nella 2a EURJPY e NZDUSD 15/12 e USDCAD 03/11, sbagliate dal metodo. NON cablata, chiesto a Edu che effetto ha.

@@ -27,6 +27,11 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  const to=tri(0),tc=tri(2),ms=TR.find(t=>z.M.every(m=>t.slice(0,3).includes(n(m)))&&new Set(z.M.map(n)).size===3);z.to=to&&to[3];z.tc=tc&&tc[3];z.tm=ms&&ms[3];
  const GG={L:'F',F:'T',T:'M',M:'A',A:'L'};z.tv=to&&tc&&to!==tc?(C[to[3]]===tc[3]||GG[tc[3]]===to[3]?'segue':'non'):null;
  const TG=process.env.TRIGONI||'2';if(z.esito!=='salta'&&z.tv&&TG!=='0'&&(TG==='1'||(ms&&ms===(z.tv==='segue'?to:tc))))z.esito=z.tv;
+ // Edu (USDCAD 26/11, 16/12: "La lettura di Claude e' giusta"): il generale del mese non si fa controllare dal compagno, e' lui il campione; il compagno genera un
+ // ramo dell'altra squadra che genera il generale, e il Qi torna nella squadra del generale. GENCAMP=2 (come la carta, ACCESA): solo col flusso che torna; 1: anche senza (Claude, spenta); 0 spegne.
+ {const g4={L:'F',F:'T',T:'M',M:'A',A:'L'},A4=z.L.map(n),GC=process.env.GENCAMP||'2';z.gc=null;for(const i of [0,2]){const j=A4.slice(i,i+2),alt=A4.slice(2-i,4-i);if(!j.includes(z.gm)||alt.includes(z.gm))continue;const c=j.find(b=>b!==z.gm);if(!c||C[E[c]]!==E[z.gm])continue;
+  const fl=alt.some(b=>g4[E[c]]===E[b]&&g4[E[b]]===E[z.gm]);const av=i?z.cg:z.ch,e=E[z.gm],v=E[av];const vince=fl||C[e]===v||g4[v]===e;if((GC==='2'&&fl)||(GC==='1'&&vince))z.gc=i?'non':'segue';}
+ if(GC!=='0'&&z.gc&&z.esito!=='salta')z.esito=z.gc;}
  return z;}
 module.exports={metodo};
 if(require.main===module){const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}
