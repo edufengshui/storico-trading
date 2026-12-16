@@ -1967,3 +1967,21 @@ Nel metodo: ACCESA, salvo quando un messaggio ha abbattuto il campione della cas
 Claude). Metodo: sei anni 50,8 · 52,5%; dal vivo 61 su 87. Lio confermato 71 · 71%, contraddetto 70 · 67%; dal vivo 71% su 48, 31% su 39.
 TRADE DEL 15/12 COL METODO AGGIORNATO, scritti alle 16:30 GMT, prima dell'esito: EURUSD SHORT, USDJPY LONG, NZDUSD SHORT, EURJPY SHORT, USDCHF
 LONG, AUDUSD LONG (Zi->Hai ritirata), GBPUSD LONG (3o messaggio Si abbatte Shen). Contro il trade lanciato solo USDCHF (lanciato SHORT).
+
+## S106 — 16/12/2026
+ESITI DEL 15/12 (fino alle 21 GMT, sopra 10 pip): metodo 1 giusta su 5. EURUSD SHORT sbagliata (+19), NZDUSD SHORT sbagliata (+17), EURJPY SHORT
+sbagliata (+33), AUDUSD LONG sbagliata (-17), USDCHF LONG giusta (+11). USDJPY (+2) e GBPUSD (-3) sotto 10 pip. NZDUSD e EURJPY sono la stessa carta.
+Letture di S104 (tutte "segue"): AUDUSD SHORT giusta: la ritirata Zi->Hai l'ha rovesciata in peggio. Ramo in comune (mia): giusta su NZDUSD e EURJPY, ma
+sulle altre carte non separa (49% su 327 · 51% su 237). TRADE EA: 7 persi su 7, -13,34 EUR.
+CONFLITTO SUL DOLLARO: nessuno dei quattro ha vinto (EURUSD e NZDUSD saliti, AUDUSD sceso, GBPUSD fermo).
+TOMBA NEL 3o MESSAGGIO (ipotesi di Claude, dlr_lavoro/tomba_messaggio3.js): il 2o messaggio sepolto dal 3o non colpisce: 1 su 4 dal vivo, 8 su 14 · 4 su
+10. NON SEPARA: chiusa.
+GEMELLE (dlr_lavoro/gemelle_e_trigono.js): stesso giorno, stessa carta, stesso trend, sopra 10 pip: sui sei anni 247 coppie, 147 con lo stesso esito, 100
+con esito opposto. La carta DLR da sola non puo' spiegarle tutte e due. Fra le aperte: GBPUSD 30/11 (gemella USDCAD +23), EURJPY 27/10 (USDCAD +35),
+EURJPY 05/10 (AUDUSD +18): il metodo prende la gemella e sbaglia l'altra. TOLTE DALLE CARTE APERTE.
+PORTATA A EDU: NZDUSD 28/10/2026 (Zi, Shen | Wei, Mao; messaggi Wei, Mao, Hai; LONG, -51 non segue), artefatto bcea4659-3158-4f6b-b3e4-66a13a70605b.
+Campioni e flusso dicono giusto; la regola Brothers-Wealth di Edu rovescia. IPOTESI DI CLAUDE: Mao e Wei nel trigono intero del Legno sono uniti, la
+regola non scatta. Mezzo trigono sui sei anni: la squadra vince 9 su 13 · 6 su 16; dal vivo 1 su 3.
+LETTURE DEL 16/12 scritte alle 08:06 GMT senza aver visto i prezzi dopo mezzanotte: EURUSD LONG (non segue), USDJPY LONG, EURJPY SHORT, GBPUSD SHORT,
+AUDUSD SHORT, NZDUSD SHORT, USDCHF pari. Contro i trade lanciati: EURUSD (lanciato SHORT) e GBPUSD (lanciato LONG).
+NOTA: /tmp/storia/orario_live.json va unito leggendo full1h.json dentro la chiave "crosses", altrimenti restano solo i mesi recenti.
