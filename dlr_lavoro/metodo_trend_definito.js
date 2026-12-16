@@ -1,0 +1,12 @@
+const {metodo}=require('./metodo_s105.js'),fs=require('fs'),D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={},E={};
+for(const c in H){const G={},pf=c.includes('JPY')?100:1e4;for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;if(+b.t.slice(11,13)<=21)(G[b.t.slice(0,10)]??=[]).push(b)}const cl=[];
+ for(const d of Object.keys(G).sort()){const w=new Date(d+'T00:00Z').getUTCDay();if(w===0||w===6||G[d].length<18)continue;if(cl.length>=13){let e=0;for(let j=0;j<12;j++)e+=cl[j];e/=12;const s=[e];for(let i=12;i<cl.length;i++){e=cl[i]*2/13+e*11/13;s.push(e)}const n=s.length;E[c+'|'+d]=Math.abs(s[n-1]-s[n-2])*pf}cl.push(G[d].at(-1).c)}}
+const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return +s.slice(0,Math.abs(p)<1?2:3)},V=[],A=[];
+for(const d in R){if(d>='2026-12-16')continue;for(const x of R[d]){const b=H[x.cross].filter(t=>t.t.startsWith(d)&&+t.t.slice(11,13)<=21);if(!b.length)continue;const mv=(b.at(-1).c-b[0].o)*(x.cross.includes('JPY')?100:1e4);if(Math.abs(mv)<10)continue;const z=metodo(d,x.seed);if(z)V.push({...z,d,cr:x.cross,mv,p:E[x.cross+'|'+d],vero:(mv>0)===(x.trend==='LONG')?'segue':'non'});}}
+for(const x of D){const op=o[x.cross+'|'+x.date];if(!op||!x.real||Math.abs(x.move)<10)continue;const z=metodo(x.date,f3(op));if(z)A.push({...z,d:x.date,cr:x.cross,p:E[x.cross+'|'+x.date],vero:x.real===x.trend?'segue':'non'});}
+const par=t=>/^(segue|non)$/.test(t.esito),P=[V,A.filter(t=>t.d<'2024'),A.filter(t=>t.d>='2024')],def=t=>t.p!=null&&t.p>=2;
+const m=f=>P.map(T=>{const a=T.filter(par).filter(f);return a.filter(t=>t.esito===t.vero).length+' su '+a.length+' ('+(100*a.filter(t=>t.esito===t.vero).length/a.length).toFixed(1)+'%)'}).join(' | ');
+console.log('metodo, tutte            :',m(t=>true));console.log('metodo, trend definito   :',m(def));console.log('metodo, trend NON definito:',m(t=>!def(t)));
+const s=f=>P.map(T=>{const a=T.filter(t=>t.cl&&!t.fan&&!t.fu&&!t.id).filter(f);return a.filter(t=>t.vero==='segue').length+' su '+a.length}).join(' | ');console.log('casa legata, segue: tutte',s(t=>true),'|| trend definito',s(def));
+console.log(V.filter(t=>t.cl).map(t=>t.d+' '+t.cr+' EMA '+(t.p==null?'?':t.p.toFixed(1))+' pip | '+t.L.join(' ')+' | metodo '+t.esito+' vero '+t.vero+(def(t)?'':'  <-- TREND NON DEFINITO')).join('\n'));
+console.log('carte dal vivo col trend non definito:',V.filter(t=>!def(t)).map(t=>t.d.slice(5)+' '+t.cr+' '+(t.p==null?'?':t.p.toFixed(1))).join(', '));

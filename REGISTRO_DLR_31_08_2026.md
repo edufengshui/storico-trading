@@ -2132,3 +2132,8 @@ casa Yin-Hai e gli stessi messaggi Yin, Hai, Shen (ospite Wei, Chen) e NON ha se
 messaggi. Conto, casa legata e ospite no, il cross segue: vivo 9 su 15, sei anni 71 su 146 · 59 su 128. Metodo con CASALEGATA=2: vivo 69 su 94 (da 69 su 93), sei anni 752 su 1.488 ·
 646 su 1.232 (da 749 su 1.481 · 660 su 1.229). Dal vivo contro: USDCAD 01/10, EURJPY 28/10, USDCAD 03/11, NZDUSD 09/11, USDCHF 24/11, GBPUSD 09/12.
 Differenze viste fra 22/10 e 03/11: il 22/10 Hai e' vuota e l'ospite ha il generale del mese (Chen) in 1a; il 03/11 Hai e' piena. Tutte e due hanno la combinazione nascosta 1a-3a.
+EDU (16/12): "Ovviamente do' per scontato che le carte con trend non chiaro le hai escluse" -> NON l'avevo fatto; DA ORA le carte con la EMA 12 mossa di meno di 2 pip sono fuori dai conti
+del metodo DLR. Dal vivo sono 16 (fra cui NZDUSD 16/10 e USDCAD 25/11, la carta da cui e' nata la regola Brothers-Wealth; e USDJPY 16/10, EURJPY/EURUSD/USDJPY 19/10, USDJPY/EURJPY 22/10,
+USDCAD/EURJPY 06/11, USDCHF 25/11, USDCAD 30/11). Metodo col trend definito: vivo 57 su 79 (72,2%), sei anni 674 su 1.330 (50,7%) · 581 su 1.086 (53,5%). Casa legata, segue: 8 su 14 |
+60 su 126 · 54 su 114. USDCAD 22/10 (EMA 18 pip) e 03/11 (9 pip) hanno il trend definito. DA FARE: mettere l'esclusione dentro gli script di misura (ora e' solo in /tmp/pi.js).
+RIPORTATA A EDU: USDCAD 03/11/2026 col confronto (li' il vuoto e' Shen, 3o messaggio; il 22/10 era vuota Hai).
