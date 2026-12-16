@@ -2137,3 +2137,8 @@ del metodo DLR. Dal vivo sono 16 (fra cui NZDUSD 16/10 e USDCAD 25/11, la carta 
 USDCAD/EURJPY 06/11, USDCHF 25/11, USDCAD 30/11). Metodo col trend definito: vivo 57 su 79 (72,2%), sei anni 674 su 1.330 (50,7%) · 581 su 1.086 (53,5%). Casa legata, segue: 8 su 14 |
 60 su 126 · 54 su 114. USDCAD 22/10 (EMA 18 pip) e 03/11 (9 pip) hanno il trend definito. DA FARE: mettere l'esclusione dentro gli script di misura (ora e' solo in /tmp/pi.js).
 RIPORTATA A EDU: USDCAD 03/11/2026 col confronto (li' il vuoto e' Shen, 3o messaggio; il 22/10 era vuota Hai).
+EDU (16/12, USDCAD 03/11 contro 22/10): "Qui vedo l'ora Wu combinarsi con Wei, credo che blocchi di piu'. In quella di prima il generale del mese stava direttamente con il trend" ->
+DUE FATTORI: (1) l'ora del seme in combinazione a sei con una lettura dell'ospite (Wu con Wei, 1a) blocca l'ospite piu' di quanto la combinazione Yin-Hai blocchi la casa; (2) il generale
+del mese fra le letture dell'ospite (Chen in 1a il 22/10) sta col trend. "Credo": detto come ipotesi. NON cablati. Conto col trend definito (dlr_lavoro/ora_lega_generale.js), "segue":
+ora che combina con l'ospite 8 su 14 | 125 su 243 · 107 su 216; generale nell'ospite 8 su 17 | 105 su 215 · 94 su 182. Dentro la casa legata: con l'ora sull'ospite 0 su 2 | 12 su 24 ·
+10 su 19; col generale nell'ospite 2 su 3 | 12 su 22 · 9 su 16. Sono fattori da pesare insieme agli altri, non regole da sole.
