@@ -1995,3 +1995,7 @@ L'EA segue solo i SUOI trade (Magic): quelli aperti a mano restano senza stop.
 16/12/2026, 10:33 ora di Edu: LioEA 1.35 compilato (0 errori) e messo sul VPS. Stop che segue provato dal vivo: GBPUSD sell aperto a mano a 1,28238,
 stop portato a 1,27961. Prima sincronizzazione con chiave sbagliata (403), corretta alla seconda. Stop solo da +50 pip, segue a 30, anche trade a mano
 (StopAncheAMano). Volumi spenti (MandaVolumi=false) finche' il Worker su Cloudflare non ha la porta /volumi.
+EDU (16/12): "Dobbiamo lavorare sul DLR per renderlo piu' efficiente. Presenta carte su trade passati dove avrebbe sbagliato." PORTATA: GBPUSD 03/12/2026
+(Mao V, Shen | Chen, You; SHORT, -49 segue, il metodo dice non segue per Brothers-Wealth nell'ospite). IPOTESI DI CLAUDE: casa legata (Chen-You, "legame che
+impedisce") + ospite Brothers-Wealth -> segue: 15 su 23 · 11 su 17 (65% nei due periodi), vivo 2 su 3 (dlr_lavoro/bw_casa_legata.js). CONTRO: casa legata
+senza B-W segue solo 47 su 109 · 43 su 99. La regola Brothers-Wealth e' anche quella che sbaglia NZDUSD 28/10 (aperta, aspetta Edu).
