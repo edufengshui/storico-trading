@@ -2047,3 +2047,10 @@ EDU (16/12, USDCAD 03/11/2026): "Xu contenuto dentro Xin combina con Yin in L3" 
 Corretto in combinazione_incrociata.js. Stesso disegno di EURJPY e NZDUSD 15/12: ospite legato in 1a (stelo del giorno) e in 2a (campione). Segue: vivo 7 su 21, sei anni 137 su 282 ·
 114 su 244. Se cablata (ospite legato due volte, casa libera -> non segue): vivo 71,0 -> 70,2%, prima 2024 50,9 -> 51,3%, dal 2024 53,3 -> 52,2%. NON cablata.
 DOMANDA APERTA: su USDCAD 03/11 anche la casa e' legata al suo interno (Yin-Hai), come su GBPUSD 03/12 dove per Edu non agiva; qui pero' vince.
+EDU (16/12), EFFETTO DELLA COMBINAZIONE INCROCIATA: "Questo tipo di combinazione visto che riguarda elementi "nascosti" rappresenta una situazione di favore. Se e' il di pan del DS che
+combina con il Tien Pan del DB, c'e' qualcuno o qualcosa del trend che trama per favorire la controparte. Lo stesso se avviene il contrario."
+-> 1a e 2a: favore alla casa; 3a e 4a: favore all'ospite. Torna con GBPUSD 03/12 (3a e 4a, segue), USDCAD 26/11, EURJPY e NZDUSD 15/12, USDCAD 03/11 (non segue).
+MISURA (combinazione_incrociata.js, righe FAVORE): doppio giusto vivo 21 su 32, sei anni 247 su 500 · 233 su 443; singolo 5 su 12 · 84 su 159 · 57 su 142; sui pari del metodo 3 su 4 ·
+32 su 70 · 21 su 52. Metodo quando il favore conferma 16 su 22 · 148 su 300 · 167 su 299, contraddice 11 su 18 · 138 su 289 · 132 su 234. Non separa da solo: NON cablato.
+PORTATA: EURJPY 14/12/2026 (Shen, Si | Wei, Chen; SHORT, -26 segue; favore doppio alla casa, Hai-Wei e Shen-Chen). IPOTESI DI CLAUDE: la casa in ritirata (Wei -> Chen) non puo'
+usare il favore.
