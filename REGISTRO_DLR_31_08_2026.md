@@ -2116,3 +2116,8 @@ con Empty Sky che di solito induce d'illusione quindi non so decidere se con una
 nell'ora Wei portera' ad un rintraccio" -> DA RIPRENDERE CON L'ESITO (ora 13-15 GMT e giornata). Imparato: la sede dello stelo del giorno (Yin per Jia) conta nel trigono direzionale
 dell'ospite; il generale sopra il ramo dell'ora (qui Empty Sky su Wei) si legge quando arriva l'ora.
 CONTO, messaggi consecutivi IN AVANTI con l'ora del pilastro successivo presente (ora_in_avanti.js): vedi uscita dello script.
+EDU (16/12): "Puoi verificare in un trade passato l'influenza dello spirito in un'ora di forte movimento a favore o contro il trend?" CONTO (dlr_lavoro/spirito_ora.js): generale che sta
+sul ramo dell'ora, ore da 20 pip in due ore, fra le 01 e le 21 GMT. Tutte le ore: forti 11% | 18% | 13%, col trend 48% | 48% | 49%. Empty Sky: forti 10% | 19% | 12%, col trend 50% (16) |
+49% (449) | 46% (272). Nessun generale, preso DA SOLO, si stacca nei due periodi (fra 45% e 53%). Ramo dell'ora vuoto: col trend 32% (25) | 49% | 44%. E' la mia misura del generale da
+solo, senza messaggi, squadre e sequenza: non dice che lo spirito non conta. Empty Sky dal vivo, ore da 30 pip: USDCAD 10/11 Ji Wei +32 e EURJPY 02/12 Gui Wei +54 col trend; USDJPY 02/12
+Gui Wei -43 e EURJPY 03/12 Bing Shen -36 contro. Il 04/12 su Ding Wei (USDJPY, -48) stava Polaris.
