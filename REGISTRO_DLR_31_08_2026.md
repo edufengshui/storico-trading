@@ -2024,3 +2024,8 @@ sei anni Lio confermato 72 · 72%, contraddetto 69 · 67%.
 EURUSD 14/12 (letta da Edu col flusso, segue): Legno genera Fuoco ma i messaggi sono il Legno di chi genera: la regola li' non scatta, nessun conflitto.
 PORTATA: USDCHF 26/11/2026 (Wu, Xu | Shen, Zi; messaggi Shen, Zi, Chen; SHORT, +32 non segue). IPOTESI DI CLAUDE: Acqua controlla Fuoco coi messaggi dell'Acqua: vince la
 casa. 39 su 72 · 29 su 66, vivo 6 su 8 (trigoni_contrapposti.js): NON cablata. Contro: generale del mese Yin completa il Fuoco.
+EDU (16/12, carta USDCHF 26/11/2026): "e' uguale, il trigono di acqua del DB controlla quello di fuoco del DS" -> TORNA. CABLATO nel metodo in prova (TRIGONI=2):
+trigono contro trigono, coi tre messaggi nel trigono di chi riceve O di chi controlla -> vince lui. Prende anche USDCAD 06/11 (+113). Metodo: vivo 73% su 89
+(Lio confermato 73% su 51, contraddetto 26% su 38); sei anni 52 · 53% (72 contro 69 · 72 contro 67).
+PORTATA: USDCAD 26/11/2026 (Wei, Zi | You, Yin; messaggi Zi, Si, Xu; SHORT, +32 non segue; trade di Lio SHORT 0,02 perso 39 pip). IPOTESI DI CLAUDE: Yin generale del
+mese non si fa controllare da You, e' il campione; flusso You -> Zi -> Yin. generale_campione.js: vivo 2 su 2, sei anni 35 su 81 · 39 su 88. NON cablata.

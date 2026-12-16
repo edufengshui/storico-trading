@@ -21,11 +21,12 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  if(z.esito!=='salta'&&z.bo&&!z.bc&&leg(2)&&!leg(0)&&process.env.CASALEGATA!=='0')z.esito='segue';
  // Edu (NZDUSD 28/10, detto il 16/12: "il trigono di acqua del DS genera quelli di legno del DB", confermato dai tre messaggi): se tutte e due le squadre
  // sono un trigono (due rami, uno e' il cardinale), uno genera l'altro e i tre messaggi sono il trigono di chi riceve, vince chi riceve, prima di Brothers-Wealth.
- // TRIGONI=2 (come la carta, ACCESA); TRIGONI=1: ogni trigono contro trigono, anche controllo e senza messaggi (estensione di Claude, spenta); 0 spegne.
+ // Edu (USDCHF 26/11, 16/12: "e' uguale, il trigono di acqua del DB controlla quello di fuoco del DS"): vale anche chi controlla, coi messaggi nel suo trigono.
+ // TRIGONI=2 (come le carte, ACCESA); TRIGONI=1: ogni trigono contro trigono, anche controllo e senza messaggi (estensione di Claude, spenta); 0 spegne.
  const TR=[['Hai','Mao','Wei','L'],['Yin','Wu','Xu','F'],['Si','You','Chou','M'],['Shen','Zi','Chen','A']],tri=i=>{const a=n(z.L[i]),b=n(z.L[i+1]);return a===b?null:TR.find(t=>t.slice(0,3).includes(a)&&t.slice(0,3).includes(b)&&(t[1]===a||t[1]===b))};
  const to=tri(0),tc=tri(2),ms=TR.find(t=>z.M.every(m=>t.slice(0,3).includes(n(m)))&&new Set(z.M.map(n)).size===3);z.to=to&&to[3];z.tc=tc&&tc[3];z.tm=ms&&ms[3];
  const GG={L:'F',F:'T',T:'M',M:'A',A:'L'};z.tv=to&&tc&&to!==tc?(C[to[3]]===tc[3]||GG[tc[3]]===to[3]?'segue':'non'):null;
- const TG=process.env.TRIGONI||'2';if(z.esito!=='salta'&&z.tv&&TG!=='0'&&(TG==='1'||(ms&&ms===(z.tv==='segue'?to:tc)&&(GG[to[3]]===tc[3]||GG[tc[3]]===to[3]))))z.esito=z.tv;
+ const TG=process.env.TRIGONI||'2';if(z.esito!=='salta'&&z.tv&&TG!=='0'&&(TG==='1'||(ms&&ms===(z.tv==='segue'?to:tc))))z.esito=z.tv;
  return z;}
 module.exports={metodo};
 if(require.main===module){const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}
