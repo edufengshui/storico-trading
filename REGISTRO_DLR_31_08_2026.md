@@ -2036,3 +2036,6 @@ CABLATO nel metodo in prova GENCAMP=2 (generale del mese controllato dal compagn
 COMBINAZIONE INCROCIATA (combinazione_incrociata.js; tabella delle sedi dettata da Edu, scelta di Claude: con gli steli principali il risultato su questa carta e' lo
 stesso): presente o assente non separa (segue 48-51%). Per posizione, segue: 1a 7/10 · 67/135 · 56/106; 2a 2/8 · 41/86 · 31/69; 3a 0/2 · 28/64 · 26/66; 4a 3/5 · 52/107 · 35/80.
 Ce l'hanno nella 2a EURJPY e NZDUSD 15/12 e USDCAD 03/11, sbagliate dal metodo. NON cablata, chiesto a Edu che effetto ha.
+EDU (16/12): "Fammi vedere le tre carte che dici tu" -> PORTATE EURJPY 15/12, NZDUSD 15/12 (stessa carta), USDCAD 03/11. IPOTESI DI CLAUDE: la combinazione incrociata sotto la
+2a lega il campione dell'ospite (che e' la 1a lettura e il Di Pan della 2a). USDCAD 03/11: l'ospite e' anche in ritirata (Wei -> Chen), ignorata per la condizione mia (messaggio
+che abbatte il campione della casa), e la casa e' legata (Yin-Hai).
