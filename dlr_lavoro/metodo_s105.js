@@ -15,6 +15,10 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  z.rit=passo(z.L[0],z.L[1])<0&&passo(z.L[2],z.L[3])>=0;if(z.rit&&z.esito!=='salta'&&!(z.base==='non'&&z.abb)&&process.env.RITIRATADLR!=='0')z.esito='non';
  // Edu (USDCAD 10/11): l'ora del seme che clasha e controlla il campione vincente lo toglie di mezzo (dove il verdetto non viene gia' da un messaggio). ORASEME=0 la spegne
  const cw=z.esito==='segue'?z.cg:z.esito==='non'?z.ch:null;z.ora=!!cw&&!(z.abb&&z.esito!==z.base)&&(z.esito==='segue'?z.L.slice(0,2):z.L.slice(2)).includes(cw)&&(P.indexOf(cw)-P.indexOf(z.hb)+12)%12===6&&C[E[z.hb]]===E[cw];if(z.ora&&process.env.ORASEME!=='0')z.esito=z.esito==='segue'?'non':'segue';
+ // Edu (GBPUSD 03/12, detto il 16/12: "il DB bloccato dalla combinazione, il DS invece funziona"): ospite con Brothers-Wealth, ma la casa e' legata
+ // (3a e 4a in combinazione a sei) e l'ospite no -> la casa non agisce, vince l'ospite. CASALEGATA=0 la spegne. Il ponte di mese e giorno non e' cablato (dlr_lavoro/ponte_mese_giorno.js).
+ const SEI=['Zi Chou','Yin Hai','Mao Xu','Chen You','Si Shen','Wu Wei'].map(x=>x.split(' ')),leg=i=>{const a=n(z.L[i]),b=n(z.L[i+1]);return a!==b&&SEI.some(p=>p.includes(a)&&p.includes(b))};
+ if(z.esito!=='salta'&&z.bo&&!z.bc&&leg(2)&&!leg(0)&&process.env.CASALEGATA!=='0')z.esito='segue';
  return z;}
 module.exports={metodo};
 if(require.main===module){const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}

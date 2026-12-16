@@ -1999,3 +1999,11 @@ EDU (16/12): "Dobbiamo lavorare sul DLR per renderlo piu' efficiente. Presenta c
 (Mao V, Shen | Chen, You; SHORT, -49 segue, il metodo dice non segue per Brothers-Wealth nell'ospite). IPOTESI DI CLAUDE: casa legata (Chen-You, "legame che
 impedisce") + ospite Brothers-Wealth -> segue: 15 su 23 · 11 su 17 (65% nei due periodi), vivo 2 su 3 (dlr_lavoro/bw_casa_legata.js). CONTRO: casa legata
 senza B-W segue solo 47 su 109 · 43 su 99. La regola Brothers-Wealth e' anche quella che sbaglia NZDUSD 28/10 (aperta, aspetta Edu).
+EDU (16/12, carta GBPUSD 03/12/2026): "Qui vedo il DB bloccato dalla combinazione, il DS invece funziona e Mao non e' vuoto causa clash del Seme. Inoltre
+l'acqua di mese e giorno fa da ponte con Shen" -> casa legata = non agisce; Shen genera l'Acqua (Hai mese, Hai giorno), l'Acqua genera Mao: Brothers non
+controlla Wealth. TORNA (segue).
+CABLATO nel metodo in prova (metodo_s105.js, CASALEGATA): ospite B-W, casa legata, ospite libero -> segue. 15 su 23 · 11 su 17, vivo 2 su 3.
+PONTE, misura (ponte_mese_giorno.js; elemento fra Brothers e Wealth in mese e/o giorno): la squadra B-W vince senza ponte 47 · 48%, ponte di uno dei due
+59 · 50% (73 · 50 carte), di tutti e due 2 su 8 · 9 su 22. Con casa legata: senza ponte 8 su 10 · 8 su 9, col ponte 7 su 13 · 3 su 8. NON cablato.
+CONFLITTO DA DIRE A EDU: USDCAD 25/11 (giorno Gui Mao, ospite Wu, Hai): Mao del giorno farebbe da ponte fra Hai e Wu, ma li' Edu ha letto B-W e l'ospite
+ha perso. Differenza: li' il ponte e' solo nel giorno, su GBPUSD 03/12 nel mese e nel giorno.
