@@ -2043,3 +2043,7 @@ EDU (16/12, EURJPY 15/12/2026): "Chou contenuto dentro Gui combina con You su L3
 e fra rami vale anche il mezzo trigono (Chou-You). Claude l'aveva persa (guardava solo gli steli). Con questa EURJPY e NZDUSD 15/12 hanno due incrociate: 1a-3a e 2a-4a.
 combinazione_incrociata.js, voce 'tutto'. Segue il trend con l'ospite legato in 1a e 2a: vivo 5 su 14, sei anni 109 su 221 · 81 su 177. Solo 1a col trigono: 2 su 9, 70 su 136 · 53 su
 117. NON separa da sola, NON cablata. CHIESTO A EDU che effetto ha.
+EDU (16/12, USDCAD 03/11/2026): "Xu contenuto dentro Xin combina con Yin in L3" -> anche i due rami del trigono SENZA il cardinale (Xu-Yin) si combinano. Claude l'aveva persa di nuovo.
+Corretto in combinazione_incrociata.js. Stesso disegno di EURJPY e NZDUSD 15/12: ospite legato in 1a (stelo del giorno) e in 2a (campione). Segue: vivo 7 su 21, sei anni 137 su 282 ·
+114 su 244. Se cablata (ospite legato due volte, casa libera -> non segue): vivo 71,0 -> 70,2%, prima 2024 50,9 -> 51,3%, dal 2024 53,3 -> 52,2%. NON cablata.
+DOMANDA APERTA: su USDCAD 03/11 anche la casa e' legata al suo interno (Yin-Hai), come su GBPUSD 03/12 dove per Edu non agiva; qui pero' vince.
