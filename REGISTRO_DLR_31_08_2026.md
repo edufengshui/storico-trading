@@ -2084,3 +2084,9 @@ trend sono opposti, torna con la EMA 10 su 11 dal vivo, 83 su 167 · 118 su 215.
 CHIARIMENTO SUL TREND (Edu 16/12, mostra la sua media su MT4: periodo 12, slittamento 1, metodo SEMPLICE): il software usa la EMA 12 ESPONENTIALE e il verso e' la PENDENZA della media
 (worker_index.js, emaRule), non "prezzo sopra/sotto" come avevo detto. La media semplice a 12 sale solo se la chiusura supera quella di 12 giorni prima: e' il "confronto a 12 giorni" di
 trend_12_giorni.js. Gli script di oggi giorno_gui_hai.js e trend_nuovo.js usano prezzo sopra/sotto la EMA (variante mia): da rifare con la pendenza.
+S107 (16/12 pomeriggio), GIORNI IN CUI LA EMA GIRA = TREND NON DEFINITO? MISURA (dlr_lavoro/ema_gira.js; pendenza della EMA 12 in punta, in pip, come worker_index.js; sopra 10 pip;
+vivo | prima 2024 | dal 2024). Giornate con pendenza sotto 0,5 pip: 5 | 41 | 60 (2-3%); sotto 1 pip: 9 | 84 | 111 (5%). Il mercato segue il trend: sotto 1 pip 22% | 50% | 47%, tutte 52% | 48% | 50%.
+Metodo DLR in prova: sotto 1 pip 88% su 8 | 45% su 55 | 62% su 68 (tutte 73% | 51% | 54%); sotto 0,5: 80% su 5 | 38% su 26 | 65% su 40. Lio: sotto 1 pip 67% | 78% | 66% (tutte 52% | 72% | 69%).
+Qimen: sotto 1 pip 75% su 8 | 51% | 51% (tutte 58% | 51% | 50%). Eta' del verso 1, 2, 3 giorni: niente di diverso (DLR eta' 1: 75% su 8 | 45% | 55%).
+NESSUNA SOGLIA SEPARA: la proposta di Claude "media quasi piatta = la carta non si conta" NON regge come regola generale. NZDUSD 16/10 (pendenza 0,03 pip, eta' 1) resta un caso a se'.
+Verso ricalcolato dalle barre orarie uguale al registro: 143 su 148 dal vivo, 4142 su 4335 in archivio.
