@@ -10,14 +10,16 @@ const stag=b=>Math.floor(((BR.indexOf(b)+1)%12)/3); // Hai Zi Chou=0, Yin Mao Ch
 function leggi(date,seed){const p=date.split('-').map(Number),hb=BR[(seed-1)%12];const c=A.buildChartFromForexSeed(Date.UTC(p[0],p[1]-1,p[2]),0,hb);if(!c||!c.fourLessons)return null;
  const L=c.fourLessons.map(l=>({b:l.top.branch,v:l.top.isVoid}));const M=Object.values(c.transmission.three);const mb=c.monthBranch;
  const gz='甲乙丙丁戊己庚辛壬癸'.indexOf(c.dayStem),s0=((BR.indexOf(c.dayBranch)-gz)%12+12)%12,V=[BR[(s0+10)%12],BR[(s0+11)%12]];
- const vuoto=(b,m)=>V.includes(b)&&stag(b)!==stag(mb)&&(m||BR[(BR.indexOf(b)+6)%12]!==hb);
+ // Edu (USDCAD 31/03/2021; ripetuto il 16/12/2026 su NZDUSD 28/10): il generale del mese e' sempre timely e forte, quindi mai vuoto. GENMESE=0 spegne.
+ const mg=process.env.GENMESE==='0'?null:((c.monthGeneral&&c.monthGeneral.branch)||c.monthGeneral);
+ const vuoto=(b,m)=>b!==mg&&V.includes(b)&&stag(b)!==stag(mb)&&(m||BR[(BR.indexOf(b)+6)%12]!==hb);
  const camp=(x,y)=>{const vx=vuoto(x.b),vy=vuoto(y.b);if(vx&&!vy)return y.b;if(vy&&!vx)return x.b;const a=el(x.b),b=el(y.b);return a===b?x.b:C[a]===b?x.b:C[b]===a?y.b:G[a]===b?y.b:x.b;};
  const cg=camp(L[0],L[1]),ch=camp(L[2],L[3]),a=el(cg),b=el(ch);let r=a===b?'pari':C[a]===b||G[b]===a?'segue':'non';
  // flusso (AUDUSD 14/12/2026): il campione della casa genera un giocatore ospite non vuoto -> il Qi finisce nell'ospite
  if([L[0],L[1]].some(x=>!vuoto(x.b)&&G[b]===el(x.b)))r='segue';
  const w=r==='segue'?cg:r==='non'?ch:null;const att=i=>w&&C[el(M[i])]===el(w)&&!vuoto(M[i],1);
  const any=[0,1,2].filter(att);const gira=x=>x==='segue'?'non':'segue';
- return{g:c.dayStem+py(c.dayBranch),hb:py(hb),mb:py(mb),L:L.map(x=>py(x.b)+(vuoto(x.b)?'(V)':'')),M:M.map(m=>py(m)+(vuoto(m,1)?'(V)':'')),cg:py(cg),ch:py(ch),r,any,r3:any.includes(2)?gira(r):r,r23:any.some(i=>i>0)?gira(r):r,rq:any.length?gira(r):r};}
+ return{gm:mg?py(mg):null,g:c.dayStem+py(c.dayBranch),hb:py(hb),mb:py(mb),L:L.map(x=>py(x.b)+(vuoto(x.b)?'(V)':'')),M:M.map(m=>py(m)+(vuoto(m,1)?'(V)':'')),cg:py(cg),ch:py(ch),r,any,r3:any.includes(2)?gira(r):r,r23:any.some(i=>i>0)?gira(r):r,rq:any.length?gira(r):r};}
 module.exports={leggi};
 if(require.main===module){
  const conta=(T,n,f)=>{const a=T.filter(t=>t.r!=='pari'&&(!f||f(t)));const q=k=>{const ok=a.filter(t=>t[k]===t.vero).length;return `${k} ${ok}/${a.length} ${(100*ok/a.length).toFixed(0)}%`};console.log(n.padEnd(34),a.length?['r','r3','r23','rq'].map(q).join(' | '):'-');};

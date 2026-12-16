@@ -2015,3 +2015,12 @@ che rompe il ponte non serve.
 ESTENSIONE DI CLAUDE, DA VALIDARE SU NZDUSD 28/10 (dlr_lavoro/bw_energia_mese.js): se il mese non da' energia a Brothers, Brothers-Wealth non scatta. Dal vivo,
 da 25 pip, le carte B-W giuste diventano 9 su 10 (si aggiustano NZDUSD 28/10 e USDJPY 20/10, si guasta USDCAD 02/10); sotto i 25 si guasta EURJPY 30/10.
 Sei anni: carte girate giuste 22 su 47 · 10 su 25, metodo 51,1 -> 50,8 · 52,9 -> 52,6%. NON CABLATA.
+EDU (16/12, carta NZDUSD 28/10/2026): "1. Il generale del mese e' sempre timely e forte 2. Il trigono di acqua del DS genera quelli di legno del DB 3. La
+conferma e' ulteriormente fornita dai tre messaggi che sono del trigono di legno" -> TORNA. La mia ipotesi (Mao debole perche' il mese nutre Wei) ERA SBAGLIATA:
+Mao e' il generale del mese. bw_energia_mese.js non serve, resta spenta.
+CABLATO nel metodo in prova: GENMESE (generale del mese mai vuoto, gia' detto da Edu su USDCAD 31/03/2021) e TRIGONI=2 (trigono che genera trigono, messaggi nel
+trigono di chi riceve: vince chi riceve, 16 su 28 · 14 su 25, vivo 1 su 2). Metodo: vivo 72% su 87, sei anni 52 · 53%; Lio confermato 73% su 48, contraddetto 28% su 39;
+sei anni Lio confermato 72 · 72%, contraddetto 69 · 67%.
+EURUSD 14/12 (letta da Edu col flusso, segue): Legno genera Fuoco ma i messaggi sono il Legno di chi genera: la regola li' non scatta, nessun conflitto.
+PORTATA: USDCHF 26/11/2026 (Wu, Xu | Shen, Zi; messaggi Shen, Zi, Chen; SHORT, +32 non segue). IPOTESI DI CLAUDE: Acqua controlla Fuoco coi messaggi dell'Acqua: vince la
+casa. 39 su 72 · 29 su 66, vivo 6 su 8 (trigoni_contrapposti.js): NON cablata. Contro: generale del mese Yin completa il Fuoco.
