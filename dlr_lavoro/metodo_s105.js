@@ -49,6 +49,9 @@ function metodo(d,seed){const z=leggi(d,seed);if(!z)return null;const g=z.g.slic
  {const MD=process.env.MSGDIR||'1',DR=[['Yin','Mao','Chen','L'],['Si','Wu','Wei','F'],['Shen','You','Xu','M'],['Hai','Zi','Chou','A']],mm=z.M.map(n),dr=DR.find(t=>mm.every(x=>t.slice(0,3).includes(x))&&new Set(mm).size===3);
   z.md=null;if(dr){const i=mm.map(x=>dr.indexOf(x));z.md=(i[0]===2&&i[1]===1&&i[2]===0?'indietro':i[0]===0&&i[1]===1&&i[2]===2?'avanti':'misto')+' '+dr[3];}
   if(z.md&&z.esito!=='salta'&&MD!=='0'){if(z.md==='indietro M'||(MD!=='1'&&z.md.startsWith('indietro')))z.esito='non';else if(MD==='3'&&z.md.startsWith('avanti'))z.esito='segue';}}
+ // Edu (USDCAD 22/10, detto il 16/12: "Ha seguito il trend perche' DB e' impegnato in una combinazione fra Yin e Hai"): casa legata (3a e 4a in combinazione a sei), ospite no ->
+ // la casa non agisce e il cross segue, ANCHE senza Brothers-Wealth nell'ospite e anche contro catena dei messaggi, sancito e ritirata. CASALEGATA=2 l'accende (in prova, vedi registro).
+ z.cl=leg(2)&&!leg(0);if(z.cl&&z.esito!=='salta'&&process.env.CASALEGATA==='2')z.esito='segue';
  return z;}
 module.exports={metodo};
 if(require.main===module){const D=JSON.parse(fs.readFileSync('/tmp/dump.json')),H=JSON.parse(fs.readFileSync('/tmp/storia/orario_live.json')),R=require('../registro_live.json'),o={};for(const c in H)for(const b of H[c]){const k=c+'|'+b.t.slice(0,10);if(!(k in o))o[k]=b.o;}

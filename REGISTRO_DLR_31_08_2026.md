@@ -2125,3 +2125,10 @@ PORTATA: USDCAD 22/10/2026 (giorno Ji Si, seme 140; Chen, Chou | Yin, Hai vuota;
 IPOTESI DI CLAUDE, CHIESTA A EDU: la catena 3o->2o->1o non vale se un messaggio e' vuoto (Hai): Shen allora clasha e controlla Yin, campione della casa. In piu': casa legata (Yin-Hai) e
 mezza vuota; ospite col generale del mese (Chen) in 1a; l'ora piu' forte col trend e' Ren Shen (15-17 GMT), il pilastro del 3o messaggio. MSGPIENI=1 (SPENTA): torna questa e USDCAD 23/11;
 metodo vivo 69 -> 71 su 93, sei anni 749 -> 745 su 1.481 · 660 -> 658 su 1.229.
+EDU (16/12, USDCAD 22/10/2026): "Ha seguito il trend perche' DB e' impegnato in una combinazione fra Yin e Hai" -> casa legata (3a e 4a in combinazione a sei) = non agisce, il cross segue.
+E' la stessa lettura di GBPUSD 03/12, qui senza Brothers-Wealth nell'ospite. La mia ipotesi dell'anello vuoto (MSGPIENI) NON e' la sua risposta: resta spenta.
+CABLATA MA SPENTA (CASALEGATA=2: casa legata e ospite no -> segue sempre, sopra catena, sancito e ritirata), PERCHE' C'E' UN CONFLITTO DA MOSTRARE A EDU: USDCAD 03/11/2026 ha la stessa
+casa Yin-Hai e gli stessi messaggi Yin, Hai, Shen (ospite Wei, Chen) e NON ha seguito (27 pip); Edu l'aveva chiusa con "Xu contenuto dentro Xin combina con Yin in L3" e la catena dei
+messaggi. Conto, casa legata e ospite no, il cross segue: vivo 9 su 15, sei anni 71 su 146 · 59 su 128. Metodo con CASALEGATA=2: vivo 69 su 94 (da 69 su 93), sei anni 752 su 1.488 ·
+646 su 1.232 (da 749 su 1.481 · 660 su 1.229). Dal vivo contro: USDCAD 01/10, EURJPY 28/10, USDCAD 03/11, NZDUSD 09/11, USDCHF 24/11, GBPUSD 09/12.
+Differenze viste fra 22/10 e 03/11: il 22/10 Hai e' vuota e l'ospite ha il generale del mese (Chen) in 1a; il 03/11 Hai e' piena. Tutte e due hanno la combinazione nascosta 1a-3a.
