@@ -1,6 +1,6 @@
 {
  "data": "2026-12-16",
- "generato": "2026-12-16T00:14:10.797Z",
+ "generato": "2026-12-16T11:56:53.139Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "dato_usa": {
@@ -18,7 +18,14 @@
    "esci_gmt": "12:30",
    "ora_cinese_gmt": 13
   },
-  "EUR": null
+  "EUR": null,
+  "GBP": {
+   "ora_gmt": "07:00",
+   "valuta": "GBP",
+   "titolo": "GBP CPI y/y",
+   "esci_gmt": "06:00",
+   "ora_cinese_gmt": 7
+  }
  },
  "ribalta_attivo": false,
  "trades": [
@@ -94,12 +101,12 @@
    "ora_gmt": 5,
    "ingresso": "prima ora segnata col verso del trade: 丁卯 05 GMT",
    "dato": {
-    "ora_gmt": "13:30",
-    "valuta": "USD",
-    "titolo": "USD Core Retail Sales m/m + USD Retail Sales m/m",
-    "esci_gmt": "12:30",
+    "ora_gmt": "07:00",
+    "valuta": "GBP",
+    "titolo": "GBP CPI y/y",
+    "esci_gmt": "06:00",
     "previsione": "resta",
-    "motivo": "ora del dato non segnata"
+    "motivo": "ora del dato 戊辰 segnata LONG (ora nel palazzo della data che drena lo ZF)"
    }
   },
   {
