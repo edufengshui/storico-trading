@@ -157,6 +157,20 @@ async function main() {
     // con sole ore contrarie e ZF scoperto non si apre (va in "saltati"). Campo ora_gmt nel trade; l'EA 1.31 entra a quell'ora.
     let saltatiIng = [], tradesEA = trades;
     if (!weekend && QR && QR.ingressi) { try { const ig = QR.ingressi(trades, qmGiorno); tradesEA = ig.trades; saltatiIng = ig.saltati; } catch (e) { console.log('ingressi non calcolati: ' + e.message); } }
+    // S107 (DECISIONE DI EDU 16/12/2026: "Con EMA non definita non si trada. Non abbiamo i pip macinati"; "Mezzo pip e' poco, non c'e' un
+    // trend ancora"; "Va bene sotto i due pip"). Quando la EMA 12 del feed si e' mossa di meno di 2 pip (|ema - emaPrev|) il trend del
+    // cross non e' definito: quel giorno il cross NON va all'EA, ne' come trade di Lio ne' come trade del qimen. Il trade resta nel
+    // registro (si continua a misurarlo) e va in "saltati" col motivo. Nato da NZDUSD 16/10/2026 (EMA salita di 0,03 pip dopo 34 giorni
+    // in discesa, contatore dei pip ancora del tratto SHORT). AVVISO DATO A EDU: dal vivo 18 trade di Lio su 197, -7 pip in tutto; sui
+    // sei anni 565 su 4.801, che avevano guadagnato 8.500 pip (dlr_lavoro/trend_non_definito.js, ema_gira.js). EMA_PIATTA_PIP=0 spegne.
+    const EMA_PIATTA = process.env.EMA_PIATTA_PIP != null ? +process.env.EMA_PIATTA_PIP : 2, piatta = {}; let qmFermiEA = qmFermi;
+    if (!weekend && EMA_PIATTA > 0) { try {
+      (feed.rows || []).forEach(r => { if (r.ema == null || r.emaPrev == null) return; const p = Math.abs(r.ema - r.emaPrev) * (/JPY$/.test(r.cross) ? 100 : 10000); if (p < EMA_PIATTA) piatta[r.cross] = Math.round(p * 10) / 10; });
+      const mot = c => 'trend non definito: la EMA 12 si e\' mossa di ' + String(piatta[c]).replace('.', ',') + ' pip in un giorno (sotto ' + EMA_PIATTA + ') — non si trada';
+      tradesEA.filter(t => t.cross in piatta).forEach(t => saltatiIng.push({ cross: t.cross, dir: (t.origine === 'qimen-forza' && t.lio) ? t.lio : t.dir, forza_lio: t.forza_lio || 'forte', origine: t.origine || null, motivo: mot(t.cross) }));
+      tradesEA = tradesEA.filter(t => !(t.cross in piatta)); qmFermiEA = qmFermi.filter(f => !(f.cross in piatta));
+      if (Object.keys(piatta).length) console.log('TREND NON DEFINITO (EMA sotto ' + EMA_PIATTA + ' pip): ' + Object.keys(piatta).map(c => c + ' ' + piatta[c]).join(', '));
+    } catch (e) { console.log('trend non definito non calcolato: ' + e.message); } }
     // S99 (Edu 05/12/2026): giorni col dato USA. Calendario pubblico della settimana -> calendario_dati.json; in ogni trade col dollaro
     // il campo "dato" (ora, uscita un'ora prima, previsione ribalta/resta). Il ribaltamento parte solo con RIBALTA_EA=1 (ora SPENTO:
     // la previsione e' incompleta); intanto ribalta_live.json tiene le previsioni giorno per giorno, per contarle dal vivo.
@@ -175,13 +189,13 @@ async function main() {
       dato_usa: datoOggi, dati_giorno: datiGiorno, ribalta_attivo: process.env.RIBALTA_EA === '1',
       trades: weekend ? [] : tradesEA, saltati: ((weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno)).concat(saltatiIng),
       // S80 (28/11/2026): il qimen dove Lio e' fermo, per l'app e per contare in avanti. Da S81 gli stessi stanno anche in "trades".
-      qimen_lio_fermo: qmFermi, qimen_all_ea: true,
+      qimen_lio_fermo: qmFermiEA, qimen_all_ea: true, trend_non_definito: Object.keys(piatta).map(c => ({ cross: c, pip: piatta[c] })),
       // S93 (02/12/2026, Edu: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine"): le ore
       // segnate delle carte del giorno. L'EA 1.30 entra a 0,01 all'inizio di ogni ora (commento "Ore") e chiude alle 21:00.
       // S94 (Edu 03/12/2026): le ore non sono trade a se', scelgono quando entra il trade del giorno. Finche' l'EA 1.31 non lo fa, niente ore all'EA (ORE_EA=1 le rimanda).
       ore: (weekend || !QR || !QR.segnaliOre || process.env.ORE_EA !== '1') ? [] : QR.segnaliOre(qmGiorno),
       // S84 (01/12/2026): dove il qimen ha deciso AL POSTO di Lio (trend molto forte o valuta forte), per l'app.
-      qimen_decide: (weekend ? [] : trades).filter(t => t.origine === 'qimen-forza').map(t => { const l = lio.find(x => x.cross === t.cross) || {};
+      qimen_decide: (weekend ? [] : trades).filter(t => t.origine === 'qimen-forza' && !(t.cross in piatta)).map(t => { const l = lio.find(x => x.cross === t.cross) || {};
         return { cross: t.cross, dir: t.dir, lio: t.lio, trend: l.trend || null, segue: l.trend ? l.trend === t.dir : null }; }) };
     fs.writeFileSync(path.join(DIR, 'segnali.json'), JSON.stringify(segnali, null, 1));
     require('child_process').execSync('git add segnali.json', { cwd: DIR, stdio: 'ignore' });
