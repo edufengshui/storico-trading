@@ -2007,3 +2007,5 @@ PONTE, misura (ponte_mese_giorno.js; elemento fra Brothers e Wealth in mese e/o 
 59 · 50% (73 · 50 carte), di tutti e due 2 su 8 · 9 su 22. Con casa legata: senza ponte 8 su 10 · 8 su 9, col ponte 7 su 13 · 3 su 8. NON cablato.
 CONFLITTO DA DIRE A EDU: USDCAD 25/11 (giorno Gui Mao, ospite Wu, Hai): Mao del giorno farebbe da ponte fra Hai e Wu, ma li' Edu ha letto B-W e l'ospite
 ha perso. Differenza: li' il ponte e' solo nel giorno, su GBPUSD 03/12 nel mese e nel giorno.
+RIPRESENTATA USDCAD 25/11 (Edu: "Ripresenta quella carta che controllo"). IPOTESI DI CLAUDE: Mao del giorno non fa da ponte perche' l'ora del seme You lo clasha
+(non e' vuoto, quindi il clash lo colpisce). IN ATTESA di Edu.
