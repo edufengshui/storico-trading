@@ -1989,5 +1989,6 @@ NOTA: /tmp/storia/orario_live.json va unito leggendo full1h.json dentro la chiav
 S106, STOP CHE SEGUE (Edu 16/12: "Era rimasto indietro il progetto del trailing stop... Sarebbe stato utile averlo adesso"): LioEA 1.34 e' scritto ma
 NON compilato. NON aspetta piu' il ribaltamento: MandaVolumi messo a false, cosi' si installa da solo, senza toccare il Worker.
 Rimisurato (qmdj_lavoro/trailing_chiusure.js, trade di Lio, chiusure orarie, uscita alla chiusura dell'ora): pip prima 2024 · dal 2024, senza stop
-51386 · 36531; 50/30 47562 · 34257 (-7% · -6%); 30/20 43084 · 30964 (-16% · -15%). Corregge S102, che diceva "pip uguali".
+51386 · 36531; 50/30 47562 · 34257 (-7% · -6%); 30/20 43084 · 30964 (-16% · -15%). E' il caso peggiore. Nel caso
+migliore (uscita esatta al livello dello stop): 50/30 51528 · 36917 e 30/30 51237 · 36413, cioe' neutro. Il vero sta in mezzo: mancano massimi e minimi.
 L'EA segue solo i SUOI trade (Magic): quelli aperti a mano restano senza stop.
