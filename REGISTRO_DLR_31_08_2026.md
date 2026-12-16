@@ -2009,3 +2009,9 @@ CONFLITTO DA DIRE A EDU: USDCAD 25/11 (giorno Gui Mao, ospite Wu, Hai): Mao del 
 ha perso. Differenza: li' il ponte e' solo nel giorno, su GBPUSD 03/12 nel mese e nel giorno.
 RIPRESENTATA USDCAD 25/11 (Edu: "Ripresenta quella carta che controllo"). IPOTESI DI CLAUDE: Mao del giorno non fa da ponte perche' l'ora del seme You lo clasha
 (non e' vuoto, quindi il clash lo colpisce). IN ATTESA di Edu.
+EDU (16/12, USDCAD 25/11/2026): "Come hai detto tu e' il mese che fornisce energia quindi Hai brother controlla Wu Wealth nel trend" -> l'energia viene dal MESE:
+il ponte vale se lo porta il mese (GBPUSD 03/12), non il solo giorno; il mese Hai da' forza a Brothers e il controllo riesce. CHIUSA. L'ipotesi del seme
+che rompe il ponte non serve.
+ESTENSIONE DI CLAUDE, DA VALIDARE SU NZDUSD 28/10 (dlr_lavoro/bw_energia_mese.js): se il mese non da' energia a Brothers, Brothers-Wealth non scatta. Dal vivo,
+da 25 pip, le carte B-W giuste diventano 9 su 10 (si aggiustano NZDUSD 28/10 e USDJPY 20/10, si guasta USDCAD 02/10); sotto i 25 si guasta EURJPY 30/10.
+Sei anni: carte girate giuste 22 su 47 · 10 su 25, metodo 51,1 -> 50,8 · 52,9 -> 52,6%. NON CABLATA.
