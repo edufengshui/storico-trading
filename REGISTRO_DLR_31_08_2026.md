@@ -2039,3 +2039,7 @@ Ce l'hanno nella 2a EURJPY e NZDUSD 15/12 e USDCAD 03/11, sbagliate dal metodo. 
 EDU (16/12): "Fammi vedere le tre carte che dici tu" -> PORTATE EURJPY 15/12, NZDUSD 15/12 (stessa carta), USDCAD 03/11. IPOTESI DI CLAUDE: la combinazione incrociata sotto la
 2a lega il campione dell'ospite (che e' la 1a lettura e il Di Pan della 2a). USDCAD 03/11: l'ospite e' anche in ritirata (Wei -> Chen), ignorata per la condizione mia (messaggio
 che abbatte il campione della casa), e la casa e' legata (Yin-Hai).
+EDU (16/12, EURJPY 15/12/2026): "Chou contenuto dentro Gui combina con You su L3" -> COMBINAZIONE INCROCIATA 1a-3a: lo stelo del giorno conta col ramo della sua sede (Gui = Chou)
+e fra rami vale anche il mezzo trigono (Chou-You). Claude l'aveva persa (guardava solo gli steli). Con questa EURJPY e NZDUSD 15/12 hanno due incrociate: 1a-3a e 2a-4a.
+combinazione_incrociata.js, voce 'tutto'. Segue il trend con l'ospite legato in 1a e 2a: vivo 5 su 14, sei anni 109 su 221 · 81 su 177. Solo 1a col trigono: 2 su 9, 70 su 136 · 53 su
+117. NON separa da sola, NON cablata. CHIESTO A EDU che effetto ha.
