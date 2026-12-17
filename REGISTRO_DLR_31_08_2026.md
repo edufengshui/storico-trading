@@ -2243,3 +2243,11 @@ S110 (17/12 sera), ESITI DEL 17/12 (giorno Yi Chou; Banca d'Inghilterra 12:00 GM
  DOMANDA ANCORA SENZA RISPOSTA (posta due volte il 17/12): qimen alla pari + Lio debole + DLR nuovo che salta o e' pari -> il trade non si apre? USDCHF 17/12 e' il caso.
  USDCHF 16/12 DLR (artefatto chiuso): giornata 49 pip col trend (00-21 GMT); ora del dato Xin Wei 2 giu'; Ren Shen 22 su, Gui You 7 su. Empty Sky su Wei non ha portato il rintraccio: chiedere a Edu.
  Artefatti aggiornati con l'esito: USDJPY 17/12, USDCHF 17/12 qimen, USDCHF 16/12 DLR. NON FATTO in S110: LY sui nuovi carta per carta (§137); controllo della raccolta del 18/12.
+S110 (17/12 notte), VPS SCADUTO E RINNOVATO. L'EA sul VPS si e' fermato il 17/12 alle 12:34 GMT (ultimo segno di vita): il noleggio di un mese del VPS MetaQuotes (London LD6) era scaduto. Alle 21 GMT
+nessuno ha chiuso i trade e lo stop che segue non lavorava; Edu se n'e' accorto alle 22:26 GMT ("Perche' i trade continuano?") e ha chiuso a mano i cinque trade verso le 22:35 GMT. ATTENZIONE: gli esiti
+"alle 21 GMT" scritti sopra sono i prezzi del Worker, NON le chiusure vere: quelle stanno in esiti_ea/2026-12-17.csv (mandati dall'EA alle 22:50 GMT, "6 trade chiusi, risultati mandati"): correggere da li'.
+Rinnovo: il pagamento dalla finestra di MT4 si e' incantato (nel diario "MQL5 VPS: payment error"); pagato dal sito mql5.com (Top up MQL5 Services, 47 USD), poi in MT4 "Registra un Server Virtuale",
+piano 3 mesi (46,80 USD) -> scade intorno al 17/03/2027. Hosting nuovo 6963356 (VPS London LD6 26). Migrazione: "Migra dopo", AutoTrading verde, "Sincronizza experts, indicatori", AutoTrading rosso.
+Diario del VPS (Esperti): "LioEA 1.35 avviato. Entrata 1:00 GMT, uscita 21:00 GMT", nessun "AutoTrading spento". Worker /stato-ea: vivo alle 22:50 GMT.
+DA FARE: capire se l'avviso Telegram "EA di Lio FERMO" e' arrivato il 17/12 pomeriggio (Edu non ha risposto); avvisare Edu qualche giorno prima del 17/03/2027; controllare la mattina del 18/12 che
+l'EA abbia aperto i trade alle 01 GMT.
