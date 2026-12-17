@@ -2154,3 +2154,12 @@ CONTO (17/12, qmdj_lavoro/ora_segnata_bilancia.js): prima ora segnata della gior
 trend definito; prima 2024 | dal 2024 | vivo, "il cross va nel verso segnato dall'ora alle 21 GMT": resto concorde di 2+ 51% su 291 (+1.893 pip) | 55% su 262 (+1.298) | 5 su 10;
 concorde di 1 57% | 44% | 5 su 9; pari 47% | 45% | 2 su 13; contrario di 1 51% | 41% | 4 su 4; contrario di 2+ 51% | 51% | 3 su 6. Nell'ora stessa: fra 42 e 52%. LA MIA MISURA "resto della
 bilancia concorde" NON SEPARA: e' la mia traduzione, non la lettura di Edu. ERRORE MIO DETTO A EDU: GBPUSD 16/12 aveva il resto concorde di 2 e ha perso lo stesso (-61). Niente nel software.
+PORTATA (17/12): GBPUSD 16/12/2026 a confronto con USDJPY 17/12 (carta 9e0e319e-1eae-4aa5-8d9d-7ab7982f07a4; seme 128, Xin Wei, yin 4; trend SHORT, -81 segue; Lio fermo; qimen LONG 4 a 1,
+sbagliato; ore segnate LONG Ding Mao, Wu Chen, Ji Si: il colpo piu' grosso, 41 pip col trend, proprio in Wu Chen). Ipotesi di Claude: il giorno Jia e' lo ZF stesso, Wu in Xun non e' un avversario.
+EDU (17/12, GBPUSD 16/12/2026): "Segue il trend per 4 motivi: 1. Kan e' super timely, e' il mese Zi e il giorno Jia Zi il che significa che Zi oggi esce dal vuoto e quando un ramo timely esce
+dal vuoto la sua azione e' potente 2. La porta e' View, uno Yong Shen per il trading 3. Il TY non ce la fa a controllare Kan, e' troppo debole 4. L'ora Wu Chen attiva moltissimo il palazzo Kan
+perche' sia Wu che Chen (dentro Assistant) stanno li'. Non capisco assolutamente come mai l'interpretazione diceva long".
+PERCHE' IL SOFTWARE DICEVA LONG (4 voti a 1): (a) "il TY controlla lo ZF con Birth -> non segue" contato senza pesare che il TY e' debole e Kan fortissimo; (b) "ZF sopra Xin = indebolito";
+(c) prezzo vicino al fondo del canale = possibile rimbalzo; (d) le ore di Zhen e Xun lette come "drenano lo ZF", mentre Wu Chen porta stelo e ramo DENTRO il palazzo dello ZF (Wu nel cielo,
+Chen dentro la stella Assistant) e lo attiva. MANCANO nel software: ramo timely che esce dal vuoto (primo giorno della decade nuova); View nel palazzo dello ZF come Yong Shen; il confronto
+di forza quando il TY controlla lo ZF; l'ora che ha stelo e ramo nel palazzo dello ZF. DA CABLARE come fattori (solo cio' che ha detto Edu) e misurare.
