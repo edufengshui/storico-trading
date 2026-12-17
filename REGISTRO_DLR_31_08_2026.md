@@ -2163,3 +2163,14 @@ PERCHE' IL SOFTWARE DICEVA LONG (4 voti a 1): (a) "il TY controlla lo ZF con Bir
 (c) prezzo vicino al fondo del canale = possibile rimbalzo; (d) le ore di Zhen e Xun lette come "drenano lo ZF", mentre Wu Chen porta stelo e ramo DENTRO il palazzo dello ZF (Wu nel cielo,
 Chen dentro la stella Assistant) e lo attiva. MANCANO nel software: ramo timely che esce dal vuoto (primo giorno della decade nuova); View nel palazzo dello ZF come Yong Shen; il confronto
 di forza quando il TY controlla lo ZF; l'ora che ha stelo e ramo nel palazzo dello ZF. DA CABLARE come fattori (solo cio' che ha detto Edu) e misurare.
+EDU (17/12, stessa GBPUSD 16/12/2026): "Assolutamente da aggiustare, senza contare che View in Kan in genere in una carta divinatoria sul trading significa short".
+CABLATO NEL SOFTWARE (17/12, trading/qmdj.js e qmdj_ore.js, copie in archivio; inglese in qimen_en.js), solo come detto da Edu, peso 1, QMDJ_BIL_S107=false spegne tutto:
+ - "ZF esce dal vuoto": giorno Jia (primo della decade), ramo del mese nel palazzo dello ZF, ramo che era nei vuoti della decade prima -> segue;
+ - "View nello ZF": porta View (Yong Shen) nel palazzo dello ZF -> segue;  - "View in Kan" -> SHORT, e la voce "View su" non spinge;
+ - "TY troppo debole": il TY controlla lo ZF, lo ZF ha l'elemento del mese e il TY e' spento nel mese -> il voto "il TY controlla lo ZF" non pesa;
+ - ore (attivaZFstella, QMDJ_ORE_ATTIVA_ZF_STELLA): stelo dell'ora nel cielo dello ZF e ramo dell'ora dentro la STELLA dello ZF -> ZF attivato, segue; quell'ora non "drena".
+GBPUSD 16/12 ora: SHORT 3 a 1, Wu Chen segnata col trend. USDJPY 17/12 resta SHORT (4 a 1); in piu' segna Ji Mao (05-07 GMT) col trend (Ji nel cielo di Kan, Mao dentro Aggressor): piatta.
+MISURA (qmdj_lavoro/bil_s107_on_off.js, bilancia della carta, sopra 10 pip; prima 2024 | dal 2024 | vivo): spento 52,4% · 50,9% · 44,4% (-522 pip); acceso 52,5% · 50,5% · 47,1% (-35 pip).
+Dal vivo cambia 9 verdetti, 6 in meglio (peggiora USDCAD 02/12 e USDJPY 04/12). Sui sei anni neutro, come atteso per fattori che pesano insieme agli altri. View in Kan da sola: cambia 90 · 86.
+CONFLITTO DA CHIEDERE A EDU: la voce "ZF sopra Xin = indebolito" (sua, USDCAD 25/11) il 16/12 votava contro lo ZF in Kan super timely. Resta com'e' finche' non risponde.
+NON FATTO: View in Kan non guarda se View e' vuota; la porta al posto della stella nell'ora e' spenta (prova mia).
