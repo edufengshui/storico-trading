@@ -2226,3 +2226,20 @@ sul ramo del giorno 68% su 71 | 49% su 49; §64 priorita' residua 63% su 119 | 4
 §59 P mobile da uno spirito del giorno 58% su 78 | 45% su 76; §68 54% su 184 | 46% su 128; §128 50% su 140 | 36% su 47. Nessuna via ("—") 54% su 637 | 51% su 538.
 LIMITE: con 50-200 carte per via lo scarto del caso e' di 4-7 punti; contano le differenze grosse. Le vie che non reggono NON sono dottrina sbagliata: e' il mio cablaggio (perimetro, ordine,
 eccezioni scelte guardando le carte dei nove) che va riletto sulle carte dei nuovi, carta per carta, partendo dal §137 (primo nella catena).
+S110 (17/12 sera), ESITI DEL 17/12 (giorno Yi Chou; Banca d'Inghilterra 12:00 GMT, BCE 13:15 GMT; prezzi alle 21 GMT dal Worker, entrate dallo screenshot MT4 di Edu delle 19:21 GMT). Cinque trade a favore su sei.
+ - USDJPY SHORT 0,02 (solo qimen, 6 a 1, Lio fermo; trend LONG): entrata 162,143 nell'ora Geng Chen (07 GMT), 21 GMT 161,52 -> 62 pip a favore; il mercato NON ha seguito il trend (63 pip giu' dalle 00).
+   Ore: Geng Chen 8 giu' (giro), Xin Si 13 giu', Ren Wu (11-13 GMT, BoE) 87 giu' fino a 161,09; rimbalzo col trend in Gui Wei (35 su) e Jia Shen (18 su) fino a 161,65; Yi You e Bing Xu ferme.
+   Delle ore "il palazzo che controlla lo ZF si accende" (Gui Wei, Jia Shen, Yi You) le prime due sono andate col trend: li' la carta non ha preso.
+ - EURUSD LONG 0,02 (Lio forte, trend LONG molto forte): entrata 1,06746, 21 GMT 1,0729 -> 55 pip a favore; ha seguito il trend. Ren Wu 17 su; Gui Wei 25 giu' (BCE); Jia Shen 19 su; Bing Xu 14 su.
+ - AUDUSD LONG 0,01 (solo qimen): entrata 0,64038, 21 GMT 0,6450 -> 46 pip a favore.
+ - EURJPY LONG 0,01 (qimen sopra Lio; Lio diceva SHORT): entrata 173,026; crollo di 67 pip in Ren Wu (173,32 -> 172,65), recupero di 50 pip in Jia Shen (172,66 -> 173,16). Alle 19:21 GMT 173,057 (3 a favore, pari).
+   Il Worker alle 21 GMT dava una copia vecchia: dal prodotto EURUSD x USDJPY circa 173,30, cioe' circa 27 a favore (STIMA, da ricontrollare con la raccolta della notte).
+ - USDCHF LONG 0,01 (Lio debole; qimen alla pari 4 a 4 la mattina; DLR nuovo Fu Yin, salta; trend LONG): entrata 0,87270, 21 GMT 0,8669 -> 58 pip CONTRO; il mercato NON ha seguito il trend. Unico sbagliato.
+   Ore: fermo fino alle 08 GMT (0,8733); discesa partita nella seconda meta' di Geng Chen (24 giu'; stessa ora del giro di USDJPY; una delle cinque ore in cui si accende Dui, palazzo col giorno che
+   controlla lo ZF), Xin Si 21 giu', Ren Wu 10 giu' (0,8678); Gui Wei rimbalzo 29 su (0,8708); Jia Shen 20 giu', Yi You 9 giu', Bing Xu 10 giu'. Delle cinque ore di Dui: Geng Chen, Jia Shen, Yi You contro
+   il trend; Gui Wei col trend; Ding Chou ferma. Con le due correzioni di Edu del 17/12 (trigono su Li) la bilancia dice non segue 4 a 2 = direzione giusta, ma cablate a trade gia' aperto.
+ - GBPUSD SHORT 0,02 (solo qimen): chiuso la mattina con circa +3,77 EUR.
+ EDU (17/12 sera): "Ormai la giornata e' andata, e USDCHF e' l'unico che ha sbagliato". Alle 19:21 GMT il conto segnava +14,35 EUR sulle cinque posizioni aperte (bilancio 511,09).
+ DOMANDA ANCORA SENZA RISPOSTA (posta due volte il 17/12): qimen alla pari + Lio debole + DLR nuovo che salta o e' pari -> il trade non si apre? USDCHF 17/12 e' il caso.
+ USDCHF 16/12 DLR (artefatto chiuso): giornata 49 pip col trend (00-21 GMT); ora del dato Xin Wei 2 giu'; Ren Shen 22 su, Gui You 7 su. Empty Sky su Wei non ha portato il rintraccio: chiedere a Edu.
+ Artefatti aggiornati con l'esito: USDJPY 17/12, USDCHF 17/12 qimen, USDCHF 16/12 DLR. NON FATTO in S110: LY sui nuovi carta per carta (§137); controllo della raccolta del 18/12.
