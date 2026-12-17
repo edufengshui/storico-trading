@@ -2150,3 +2150,7 @@ va detto IN TESTA, come fatto principale, non in fondo. DA FARE: contare dal viv
 EDU (17/12, USDJPY 17/12/2026, carta 4d680265-227c-4ef8-b4bd-7034b4e81314, lettura di Claude: ZF in Kan timely ma con porta Death e sopra Xin, prezzo al tetto del canale; il giorno Yi in Xun
 drena lo ZF e le ore di Xun, Geng Chen e Xin Si, accendono il palazzo del giorno: il giro parte li'; bilancia 6 a 1): "Ottima analisi e ottima entrata. E' cosi' che si fa" -> CONFERMATA la
 lettura e l'ingresso del solo qimen all'ora segnata. Limite scritto in carta: la stessa forma il 16/12 su GBPUSD aveva segnato tre ore sbagliate, con la bilancia non concorde.
+CONTO (17/12, qmdj_lavoro/ora_segnata_bilancia.js): prima ora segnata della giornata contro il trend, col resto della bilancia della carta (senza le voci delle ore, senza canale e pip),
+trend definito; prima 2024 | dal 2024 | vivo, "il cross va nel verso segnato dall'ora alle 21 GMT": resto concorde di 2+ 51% su 291 (+1.893 pip) | 55% su 262 (+1.298) | 5 su 10;
+concorde di 1 57% | 44% | 5 su 9; pari 47% | 45% | 2 su 13; contrario di 1 51% | 41% | 4 su 4; contrario di 2+ 51% | 51% | 3 su 6. Nell'ora stessa: fra 42 e 52%. LA MIA MISURA "resto della
+bilancia concorde" NON SEPARA: e' la mia traduzione, non la lettura di Edu. ERRORE MIO DETTO A EDU: GBPUSD 16/12 aveva il resto concorde di 2 e ha perso lo stesso (-61). Niente nel software.
