@@ -1,0 +1,29 @@
+import re
+frag=open('/home/claude/qm/carta.html',encoding='utf8').read()
+frag=re.sub(r'<[^>]*onclick="document\.getElementById\(\'qimen-full-chart\'\)\.remove\(\)"[^>]*>[^<]*</[a-z]+>','',frag)
+frag=re.sub(r' onclick="[^"]*"','',frag).replace('id="qimen-full-chart"','class="qm" data-qc="1"')
+P=lambda *a:''.join('<p>%s</p>'%x for x in a)
+frag=frag.replace('voids 戌亥','voids 戌亥 (giorno)')
+facts=[
+('Il fatto principale','<b>il qimen ha segnato l\'ora Geng Chen 庚辰 (07-09 GMT) e il cross ha girato proprio in quell\'ora</b>. Fermo tutta la notte fra 162,10 e 162,17, è sceso da 162,16 a 162,06 nella seconda metà dell\'ora Chen, poi fino a 161,93 nell\'ora Xin Si 辛巳 (09-11 GMT, segnata anche lei) e fino a 161,82 nell\'ora Ren Wu 壬午 (11-13 GMT)'),
+('DS e HS','DS Yi 乙 nel cielo di <b>Xun</b> (viene dal centro, sopra Wu 戊). HS Xin 辛 (ora del seme Xin Si) nel cielo di <b>Dui</b>, sopra Ding 丁, col TY'),
+('Vuoti','del giorno Xu Hai 戌亥 (il giorno Yi Chou sta nella decade di Jia Zi): <b>Qian è tutto vuoto</b> (lì ci sono la porta View e il cavallo postale). <b>Kan (ZF e ramo del mese Zi), Kun (Zhi Shi), Dui (TY e ora), Xun (giorno), Gen (ramo del giorno Chou), Li (ramo del Tai Sui Wu) e Zhen non sono vuoti</b>'),
+('ZF e TY','ZF in <b>Kan</b> (acqua): Ji 己 (che porta Jia) sopra Xin 辛, stella Aggressor, Commander, <b>porta Death</b>. Kan nel mese Zi è timely. TY in <b>Dui</b> (metallo): Xin 辛 sopra Ding 丁, stella Grass, porta Delusion. Zhi Shi in <b>Kun</b>: Bing 丙 sopra Geng 庚, porta Injury. <b>ZF e TY non sono paralleli</b> (metallo e acqua): si legge con lo ZFTY'),
+('Mese e date','Mese Geng Zi 庚子: Zi sta in <b>Kan</b> con lo ZF, non vuoto. Tai Sui Bing Wu 丙午: Wu in Li, Bing nel cielo di Kun con lo Zhi Shi'),
+('Cavallo postale','Giorno Chou: il cavallo è Hai 亥, in <b>Qian, vuoto</b>'),
+('Le ore','Segnate dal software, tutte e due SHORT (contro il trend): <b>Geng Chen 庚辰 (07-09 GMT)</b> e <b>Xin Si 辛巳 (09-11 GMT)</b>. Motivo: Chen e Si sono i rami di Xun, il palazzo dove sta il giorno; Xun (legno) drena lo ZF in Kan (acqua). Il palazzo che controlla lo ZF si accende anche nelle ore Gui Wei 癸未 (13-15 GMT), Jia Shen 甲申 (15-17) e Yi You 乙酉 (17-19)'),
+('Bilancia','<b>6 a 1 per «non segue»: il qimen dice SHORT, scarto 5</b>. Per «segue» (1): il TY genera lo ZF. Per «non segue» (6): lo ZF sta sopra Xin ed è indebolito; porta Death nel palazzo dello ZF, ferma e seppellisce; lo Zhi Shi (Kun) genera il TY (Dui); il prezzo è al tetto del canale del trend (96%); il palazzo che controlla lo ZF ospita il giorno ed è acceso da più ore; l\'ora Geng Chen nel palazzo della data drena lo ZF. I pip macinati dallo ZF (+1.898 / −1.032 dal 09/09) non votano perché il prezzo è al bordo del canale. View è vuota e clashata dal giorno: non agisce'),
+('Livelli di prezzo','prezzo alle 00 GMT 162,149: supporto 161,940 a 21 pip (debole, già rotto); resistenza 162,801 a 65 pip; tetto del canale 162,334; supporto del trend 161,301'),
+]
+bz=[('辛','巳','Xin Si'),('乙','丑','Yi Chou'),('庚','子','Geng Zi'),('丙','午','Bing Wu')]
+com=P(
+'Lio era fermo: il trade è del solo qimen, SHORT contro il trend LONG, lotto 0,02 perché lo scarto è 5. Per la regola dell\'11/12 è entrato alla prima ora segnata col verso del trade, Geng Chen (07 GMT), a 162,143.',
+'Quello che salta all\'occhio nella carta è lo ZF: sta in Kan, timely nel mese Zi, ma con la <b>porta Death</b> e sopra Xin. È forte di stagione e fermo nella sostanza. Il prezzo era al tetto del canale dopo tre mesi di salita.',
+'Il giorno Yi sta in Xun. Xun è legno e drena l\'acqua di Kan: quando arrivano le ore di Xun, Chen e Si, il palazzo del giorno si accende e toglie forza allo ZF. Il cross ha girato lì.',
+'Da dire: questa stessa forma («ora nel palazzo della data che drena lo ZF») il 16/12 aveva segnato LONG tre ore di GBPUSD mentre crollava. Oggi ha preso l\'ora giusta. La differenza che vedo: oggi il resto della bilancia diceva la stessa cosa (6 a 1), il 16/12 no.',
+'Esito: giornata in corso. Alle 12:25 GMT circa 32 pip contro il trend, a favore del trade. Lo chiudo domattina con la raccolta notturna.')
+
+sec='<section class="card"><header><h2>USDJPY · 17/12/2026 · seme 162 · Xin Si 辛巳 · yin 4 · carta dell\'ora del seme</h2><p style="font-size:1.1rem;font-weight:600;margin:8px 0 0">Giornata in corso: finora il mercato NON segue il trend. Il trend EMA è LONG (al rialzo) e il cross è sceso di circa 32 pip. Lio era fermo; il qimen diceva SHORT 6 a 1 e ha segnato l\'ora Geng Chen 庚辰: il cross ha girato in quell\'ora.</p><p class="esito"><span>Trend LONG</span><span>Lio fermo</span><span>Qimen SHORT, 6 a 1</span><span>Finora: 32 pip contro il trend</span></p></header>\n<dl class="facts">'+''.join('<div><dt>%s</dt><dd>%s</dd></div>'%f for f in facts)+'</dl><div class="row"><table class="bz"><thead><tr><th>Ora</th><th>Giorno</th><th>Mese</th><th>Anno</th></tr></thead><tbody><tr>'+''.join('<td>%s</td>'%b[0] for b in bz)+'</tr><tr>'+''.join('<td>%s</td>'%b[1] for b in bz)+'</tr><tr>'+''.join('<td style="font-family:var(--body);font-size:.85rem">%s</td>'%b[2] for b in bz)+'</tr></tbody></table></div>\n<div class="chart">'+frag+'</div><div class="com"><h3>Lettura di Claude (giornata in corso)</h3>'+com+'</div></section>'
+css=open('/home/claude/qm/oap_pagina.css',encoding='utf8').read()
+open('/home/claude/storico-trading/carte_ore/USDJPY_2026-12-17.html','w',encoding='utf8').write('<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>USDJPY 17/12/2026</title><meta name="claude:search" content="Carta Qi Men Dun Jia di USDJPY del 17/12/2026, ora del seme Xin Si. Mostra trend, lettura del qimen, vuoti, bazi in colonna, disegno della carta e commento. Scheda di una carta per le ore del progetto di trading."><style>body{margin:0}img{max-width:100%}'+css+'</style></head><body><main>'+sec+'</main></body></html>')
+print('ok')
