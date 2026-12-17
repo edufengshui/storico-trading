@@ -2178,3 +2178,11 @@ EDU (17/12, GBPUSD 16/12/2026, alla domanda se "ZF sopra Xin" pesa ancora con Ka
 giorno gia' ha un super clash nel bazi fra giorno e anno con la collaborazione del mese. Quindi il clash dentro Kan non fa altro che eccitare ancora di piu' il Commander. Non cadere di
 nuovo nella visione miope di chi guarda una singola cosa e perde la visione d'insieme". CABLATO (qmdj.js, dentro S107, OF7.xinEccita spegne): Commander Wu (Jia Zi) sopra Xin (Jia Wu), palazzo
 con l'elemento del mese, stesso clash Zi-Wu nel bazi (giorno contro anno, mese col giorno) -> la voce "ZF sopra Xin" vota SEGUE. GBPUSD 16/12 ora SHORT 4 a 0. Caso raro: non misurato da solo.
+PORTATA (17/12): USDCHF 17/12/2026, qimen (carta 6800dcc4-2655-4f91-8beb-b323defec024; seme 87, Wu Yin, yin 4; trend LONG, Lio LONG debole in perdita di ~35 pip alle 12:24 GMT; qimen alla
+pari 4 a 4; DLR nuovo: Fu Yin, salta). Lettura di Claude: non segue (Commander Ji clasha Xun; il qi finisce su Li "spento" con Death; il giorno Yi in Dui con Geng controlla Xun; prezzo al tetto).
+EDU (17/12, USDCHF 17/12/2026): "Giusta l'interpretazione che Jia Xu Ji su Xun sta clashando il palazzo ma che genera un palazzo spento non e' vero. Su Li c'e' un trigono di acqua (Wu = Zi,
+Ren = Chen, Death contiene Shen). Visto che il palazzo Xun e' timely ed e' clashato, genera Li e si ha un mix di acqua, legno e fuoco". -> ERRORE MIO: Li non e' spento. Non ha detto la
+conclusione sulla carta ne' ha risposto su View nello ZF col Commander che clasha il palazzo: carta APERTA.
+CABLATO (qmdj.js, QMDJ_BIL_TRIGONO_VIVO_TY=false spegne): trigono completo e timely nel palazzo del TY (rami di steli, porta e stella) -> il TY non e' spento e la porta Death NON toglie piu'
+il voto "lo ZF genera il TY -> non segue". USDCHF 17/12: bilancia della carta 5 a 4 per segue (prima 5 a 3). Restano contro questa lettura due voci sue: "Death sul TY = indebolito" (EURGBP
+17/11) e "Ren con Assistant = autopenalita'" (USDCHF 25/11), qui dentro un trigono dove Ren = Chen e Death = Shen sono proprio i rami del trigono: CHIESTO A EDU.
