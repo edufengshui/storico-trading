@@ -2209,3 +2209,9 @@ SEI NUOVI: trend 48,2% · 49,3%; qimen 49,6% · 49,8% (+5.780); DLR nuovo 49,8% 
 negativi nei due periodi); AUDJPY 48,9 · 51,6 · 48,1; CADJPY 50,3 · 52,5 · 55,2; EURAUD 52,7 · 51,6 · 54,5; GBPAUD 51,0 · 52,2 · 50,3 (pip positivi nei due periodi, qimen e DLR); EURCAD 49,6 · 46,0 · 42,9.
 Dal 17/10/2026: nove qimen 52% su 219, DLR 61% su 200; nuovi qimen 54% su 149, DLR 46% su 122. Movimento mediano 01-21 GMT: GBPJPY 58, GBPAUD 59, EURAUD 53, AUDJPY 41, CADJPY 40, EURCAD 40 pip
 (nove: da 24 EURGBP a 49 EURJPY). LIMITE: e' la bilancia della carta da sola e il DLR in prova da solo, senza Lio (che sui nuovi non ha pesi), senza canale, pip macinati e ore: non e' il sistema.
+S109 (17/12), LIO SUI SEI CROSS NUOVI. Edu: "Bisogna mettere Lio sui nuovi senno' non potremo mai tradarli". PRIMO PASSO: Lio cosi' com'e' (misura_vivo.js con ORARIO = storico dei sei, 2020-02-20 ->
+2026-12-17, niente toccato): LEGGO IO 50% su 3.165 trade, +202 pip; forte 52% su 1.236 (+2.819), media 49%, debole 49%. Anno per anno fra 47% e 50%, 2026 53,2% su 656; dal 17/10/2026 52% su 127, forti
+44% su 59. Per cross: GBPJPY 49,0 · AUDJPY 51,7 · CADJPY 48,7 · EURAUD 48,7 · GBPAUD 48,9 · EURCAD 51,9. Sui nove lo stesso Lio: sei anni 66% su 4.801 (forte 76%), dal vivo dal 17/10 56% su 149.
+PERCHE' (gia' in ESITI_LIO_RISTIMA_25_11_2026.md): i cataloghi "per forma" e le affidabilita' di Lio sono costruiti sullo storico dei nove; fuori da quello storico valgono quanto dal vivo o meno.
+Sui nuovi Lio ha bisogno di cataloghi e pesi suoi. DA FARE (prova pulita, senza toccare Lio dei nove): costruirli sui sei con gli anni 2020-2024 e provarli sul 2025-2026 mai visto; il numero sui
+sei anni interi sarebbe gonfiato e non va portato a Edu come prova.
