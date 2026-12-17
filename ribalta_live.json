@@ -229,5 +229,48 @@
     "motivo": "ora del dato 辛未 segnata LONG (ora che genera chi e' intero)"
    }
   ]
+ },
+ "2026-12-17": {
+  "dato": null,
+  "dati": {
+   "USD": null,
+   "EUR": {
+    "ora_gmt": "13:15",
+    "valuta": "EUR",
+    "titolo": "EUR Main Refinancing Rate + EUR Monetary Policy Statement",
+    "esci_gmt": "12:15",
+    "ora_cinese_gmt": 13
+   },
+   "GBP": {
+    "ora_gmt": "12:00",
+    "valuta": "GBP",
+    "titolo": "GBP Monetary Policy Summary + GBP MPC Official Bank Rate Votes + GBP Official Bank Rate",
+    "esci_gmt": "11:00",
+    "ora_cinese_gmt": 11
+   }
+  },
+  "trades": [
+   {
+    "cross": "EURUSD",
+    "dir": "LONG",
+    "dato": "EUR 13:15",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "EURJPY",
+    "dir": "LONG",
+    "dato": "EUR 13:15",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "GBPUSD",
+    "dir": "SHORT",
+    "dato": "GBP 12:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
+  ]
  }
 }
