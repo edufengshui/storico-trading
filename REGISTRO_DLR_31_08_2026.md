@@ -2201,3 +2201,11 @@ S107 (17/12), ALTRI CROSS. EDU: "Mi sto chiedendo perche' non allargare il nostr
 EURAUD, GBPAUD, EURCAD". PIANO (detto a Edu): prima in osservazione, senza tradarli. PASSO 1 FATTO NEL CODICE: worker_index.js, lista CROSSES_OSSERVAZIONE, servita solo da /page (storico);
 feed, segnali ed EA non cambiano. DA FARE: Edu incolla il Worker su Cloudflare; poi scaricare i sei anni orari dei sei cross (aggiorna_storico), misurare qimen e DLR nuovo, e solo dopo
 metterli nella raccolta della notte come osservati. Lio sui nuovi non ha pesi suoi. Attenzione a margine (conto ~510 EUR) e a Twelve Data (2 chiamate per cross a notte).
+S109 (17/12), SEI CROSS NUOVI: STORICO E PRIMA MISURA. Edu: "Scarica lo storico". scarica_cross_nuovi.js + workflow scarica_cross_nuovi.yml (a mano; rilanciabile, accoda): storico_cross_nuovi.zip,
+~45.200 barre orarie per cross con massimi e minimi, dal 29-30/01/2020 al 17/12/2026, nessun buco. Nel 2026 il fornitore da' barre anche di sabato e domenica (come per i nove): le misure usano solo lun-ven.
+MISURA (qmdj_lavoro/cross_nuovi_misura.js: stesse regole del software per tutti, seme dalle 00 GMT, trend XKDGTrend.emaTrend uguale al dump 4195 su 4195, trend definito, sopra 10 pip, 01-21 GMT;
+prima 2024 | dal 2024). NOVE: seguire il trend 49,3% · 49,2%; bilancia del qimen 50,0% · 50,6% (+8.089 pip); DLR nuovo 50,1% · 53,6% (+12.408); qimen e DLR concordi 48,7% · 54,7%.
+SEI NUOVI: trend 48,2% · 49,3%; qimen 49,6% · 49,8% (+5.780); DLR nuovo 49,8% · 50,8% (+5.202); concordi 47,3% · 49,7%. Per cross dal 2024 (qimen · DLR · concordi): GBPJPY 46,9 · 50,3 · 46,2 (pip
+negativi nei due periodi); AUDJPY 48,9 · 51,6 · 48,1; CADJPY 50,3 · 52,5 · 55,2; EURAUD 52,7 · 51,6 · 54,5; GBPAUD 51,0 · 52,2 · 50,3 (pip positivi nei due periodi, qimen e DLR); EURCAD 49,6 · 46,0 · 42,9.
+Dal 17/10/2026: nove qimen 52% su 219, DLR 61% su 200; nuovi qimen 54% su 149, DLR 46% su 122. Movimento mediano 01-21 GMT: GBPJPY 58, GBPAUD 59, EURAUD 53, AUDJPY 41, CADJPY 40, EURCAD 40 pip
+(nove: da 24 EURGBP a 49 EURJPY). LIMITE: e' la bilancia della carta da sola e il DLR in prova da solo, senza Lio (che sui nuovi non ha pesi), senza canale, pip macinati e ore: non e' il sistema.
