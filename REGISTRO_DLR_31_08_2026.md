@@ -2215,3 +2215,14 @@ S109 (17/12), LIO SUI SEI CROSS NUOVI. Edu: "Bisogna mettere Lio sui nuovi senno
 PERCHE' (gia' in ESITI_LIO_RISTIMA_25_11_2026.md): i cataloghi "per forma" e le affidabilita' di Lio sono costruiti sullo storico dei nove; fuori da quello storico valgono quanto dal vivo o meno.
 Sui nuovi Lio ha bisogno di cataloghi e pesi suoi. DA FARE (prova pulita, senza toccare Lio dei nove): costruirli sui sei con gli anni 2020-2024 e provarli sul 2025-2026 mai visto; il numero sui
 sei anni interi sarebbe gonfiato e non va portato a Edu come prova.
+EDU (17/12, sui sei cross nuovi): "C'e' qualcosa che non mi quadra. La stragrande maggioranza di cio' che c'e' in Lio, specialmente il LY, e poi il qimen e il nuovo DLR e' dottrina. Se funziona per
+i nove deve funzionare per tutti gli altri". -> PRINCIPIO: i sei cross nuovi sono il BANCO DI PROVA PULITO della dottrina cablata; niente cataloghi nuovi per loro (sarebbe altra memoria).
+VOCI DI LIO, nove | nuovi (dump /tmp/dump.json e /tmp/dumpn.json; prima 2024 · 2024-25 · 2026): LY 54,3 · 55,0 · 53,9 | 47,7 · 51,5 · 51,5; lettura 51,9 · 52,7 · 55,6 | 49,8 · 50,9 · 51,0; PB 52,1 · 51,7 · 51,7 |
+49,3 · 49,2 · 47,8; DLR di Lio 56,7 · 56,9 · 54,6 | 50,3 · 50,8 · 48,9; Semplificato 61,6 · 60,1 · 56,4 | 50,0 · 48,0 · 46,4; per forma (D, LYF, PBF, DLRF) 64-70 | 48-52. Qimen (bilancia) 50,0 · 50,6 | 49,6 · 49,8.
+LY VIA PER VIA (via che ha deciso, lySez; % giusta su n; nove | nuovi). REGGONO SU TUTTI E DUE: scala 54% su 355 | 55% su 159; §99 mobile G/W 54% su 292 | 53% su 207; §52 chi non vince perde 57% su 241 |
+53% su 172; clash del giorno (日沖) 59% su 204 | 53% su 115; G/W ferma clashata dal giorno che si muove (暗動) 57% su 93 | 54% su 65; §53c B timely in L4 63% su 104 | 63% su 40; §121 B/P che avanza 59% su 70
+| 54% su 61; §50f arrivo che genera una W forte 59% su 69 | 58% su 48; autopenalita' 54% su 144 | 52% su 56. REGGONO SOLO SUI NOVE: §53d G piena timely nel Ti con un vuoto 68% su 111 | 48% su 67; §58 G ferma
+sul ramo del giorno 68% su 71 | 49% su 49; §64 priorita' residua 63% su 119 | 47% su 70; §137 possesso di Shi o Ying 57% su 204 | 45% su 137; §50d/e combinazione del bersaglio 55% su 334 | 46% su 206;
+§59 P mobile da uno spirito del giorno 58% su 78 | 45% su 76; §68 54% su 184 | 46% su 128; §128 50% su 140 | 36% su 47. Nessuna via ("—") 54% su 637 | 51% su 538.
+LIMITE: con 50-200 carte per via lo scarto del caso e' di 4-7 punti; contano le differenze grosse. Le vie che non reggono NON sono dottrina sbagliata: e' il mio cablaggio (perimetro, ordine,
+eccezioni scelte guardando le carte dei nove) che va riletto sulle carte dei nuovi, carta per carta, partendo dal §137 (primo nella catena).
