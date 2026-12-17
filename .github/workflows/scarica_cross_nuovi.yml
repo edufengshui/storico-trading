@@ -1,0 +1,23 @@
+name: Scarica lo storico dei cross nuovi
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scarica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scarica_cross_nuovi.js
+      - name: Salva nell'archivio
+        run: |
+          git config user.name "aggiorna-storico"
+          git config user.email "aggiorna-storico@users.noreply.github.com"
+          git add storico_cross_nuovi.zip
+          git diff --cached --quiet || git commit -m "Storico dei sei cross nuovi al $(date -u +%F)"
+          git pull --rebase origin main
+          git push
