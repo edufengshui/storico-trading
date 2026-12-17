@@ -2193,3 +2193,7 @@ TY e sullo ZF) e l'autopenalita' Chen-Chen del TY sparisce se Chen e' nel trigon
 mercato non ha seguito). Tutto S107 acceso contro spento: sei anni 52,2% · 50,5% (spento 52,4% · 50,8%), vivo 47,1% (spento 44,4%).
 DA FARE ("eccetera"): le altre configurazioni che spariscono col trigono (penalita' Ji-Geng, porte in tomba, clash interni, ZF sopra Geng/Xin) non sono cablate: aggiungerle carta per carta.
 ANCORA APERTO su questa carta: View nello ZF vota "segue" anche col Commander che clasha il suo palazzo (Edu non ha risposto).
+CORREZIONE DI EDU (17/12, sul voto "View nello ZF -> segue" cablato da Claude dal suo punto 2 di GBPUSD 16/12): "Mi hai preso troppo alla lettera. Prima, avevi chiesto quante fosse la
+differenza con l'altra carta e quindi ti ho risposto che View con Commander 'ci sta bene' diversamente da Death. Ma cio' non significa automaticamente che segue. Uffa, fai sempre lo stesso
+errore di guardare le singole cose". -> TOLTO IL VOTO: View nel palazzo dello ZF resta una nota a peso 0 (non e' un difetto come Death). GBPUSD 16/12 SHORT 3 a 0; USDCHF 17/12 non segue
+4 a 2; USDJPY 17/12 SHORT 4 a 1. LEZIONE: una ragione che Edu da' su una carta, per differenza con un'altra, non e' un voto fisso da sommare su tutte le carte.
