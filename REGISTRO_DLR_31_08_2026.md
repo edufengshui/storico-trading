@@ -2174,3 +2174,7 @@ MISURA (qmdj_lavoro/bil_s107_on_off.js, bilancia della carta, sopra 10 pip; prim
 Dal vivo cambia 9 verdetti, 6 in meglio (peggiora USDCAD 02/12 e USDJPY 04/12). Sui sei anni neutro, come atteso per fattori che pesano insieme agli altri. View in Kan da sola: cambia 90 · 86.
 CONFLITTO DA CHIEDERE A EDU: la voce "ZF sopra Xin = indebolito" (sua, USDCAD 25/11) il 16/12 votava contro lo ZF in Kan super timely. Resta com'e' finche' non risponde.
 NON FATTO: View in Kan non guarda se View e' vuota; la porta al posto della stella nell'ora e' spenta (prova mia).
+EDU (17/12, GBPUSD 16/12/2026, alla domanda se "ZF sopra Xin" pesa ancora con Kan super timely): "Xin sarebbe Wu il cavallo. Wu invece e' Zi, il topo. Ecco perche' clashano. Ma questo
+giorno gia' ha un super clash nel bazi fra giorno e anno con la collaborazione del mese. Quindi il clash dentro Kan non fa altro che eccitare ancora di piu' il Commander. Non cadere di
+nuovo nella visione miope di chi guarda una singola cosa e perde la visione d'insieme". CABLATO (qmdj.js, dentro S107, OF7.xinEccita spegne): Commander Wu (Jia Zi) sopra Xin (Jia Wu), palazzo
+con l'elemento del mese, stesso clash Zi-Wu nel bazi (giorno contro anno, mese col giorno) -> la voce "ZF sopra Xin" vota SEGUE. GBPUSD 16/12 ora SHORT 4 a 0. Caso raro: non misurato da solo.
