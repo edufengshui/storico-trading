@@ -47,6 +47,9 @@ var BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '
 var BRANCH_PINYIN = ['Zi', 'Chou', 'Yin', 'Mao', 'Chen', 'Si', 'Wu', 'Wei', 'Shen', 'You', 'Xu', 'Hai'];
 
 var CROSSES = ['EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF', 'AUDUSD', 'USDCAD', 'NZDUSD', 'EURJPY', 'EURGBP'];
+// S107 (Edu 17/12/2026: "perche' non allargare il nostro software ad altri cross"; scelti da lui: GBPJPY, AUDJPY, CADJPY, EURAUD, GBPAUD, EURCAD).
+// PRIMO PASSO, SOLO STORICO: /page li serve per scaricare i sei anni e misurare. NON entrano nel feed della notte, nei segnali ne' nell'EA.
+var CROSSES_OSSERVAZIONE = ['GBPJPY', 'AUDJPY', 'CADJPY', 'EURAUD', 'GBPAUD', 'EURCAD'];
 var ENDPOINT = 'https://api.twelvedata.com/time_series';
 var EMA_PERIOD = 12;
 var EMA_WINDOW = 15;
@@ -632,8 +635,8 @@ export default {
         return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: headers });
       }
       var psym = (url.searchParams.get('symbol') || '').toUpperCase().trim();
-      if (CROSSES.indexOf(psym) < 0) {
-        return new Response(JSON.stringify({ error: 'unknown symbol; expected one of ' + CROSSES.join(',') }),
+      if (CROSSES.indexOf(psym) < 0 && CROSSES_OSSERVAZIONE.indexOf(psym) < 0) {
+        return new Response(JSON.stringify({ error: 'unknown symbol; expected one of ' + CROSSES.concat(CROSSES_OSSERVAZIONE).join(',') }),
                             { status: 400, headers: headers });
       }
       var pint = url.searchParams.get('interval') || '1h';

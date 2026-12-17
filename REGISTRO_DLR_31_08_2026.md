@@ -2197,3 +2197,7 @@ CORREZIONE DI EDU (17/12, sul voto "View nello ZF -> segue" cablato da Claude da
 differenza con l'altra carta e quindi ti ho risposto che View con Commander 'ci sta bene' diversamente da Death. Ma cio' non significa automaticamente che segue. Uffa, fai sempre lo stesso
 errore di guardare le singole cose". -> TOLTO IL VOTO: View nel palazzo dello ZF resta una nota a peso 0 (non e' un difetto come Death). GBPUSD 16/12 SHORT 3 a 0; USDCHF 17/12 non segue
 4 a 2; USDJPY 17/12 SHORT 4 a 1. LEZIONE: una ragione che Edu da' su una carta, per differenza con un'altra, non e' un voto fisso da sommare su tutte le carte.
+S107 (17/12), ALTRI CROSS. EDU: "Mi sto chiedendo perche' non allargare il nostro software ad altri cross, ovviamente quelli con spread piu' bassi"; scelti da lui: "GBPJPY, AUDJPY, CADJPY,
+EURAUD, GBPAUD, EURCAD". PIANO (detto a Edu): prima in osservazione, senza tradarli. PASSO 1 FATTO NEL CODICE: worker_index.js, lista CROSSES_OSSERVAZIONE, servita solo da /page (storico);
+feed, segnali ed EA non cambiano. DA FARE: Edu incolla il Worker su Cloudflare; poi scaricare i sei anni orari dei sei cross (aggiorna_storico), misurare qimen e DLR nuovo, e solo dopo
+metterli nella raccolta della notte come osservati. Lio sui nuovi non ha pesi suoi. Attenzione a margine (conto ~510 EUR) e a Twelve Data (2 chiamate per cross a notte).
