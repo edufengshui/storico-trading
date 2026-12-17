@@ -2147,3 +2147,6 @@ alla prima ora segnata col verso del trade: Geng Chen 庚辰 (07 GMT), a 162,143
 162,06), poi Xin Si 辛巳 (09-11 GMT) fino a 161,93 e Ren Wu 壬午 (11-13 GMT) fino a 161,82: circa 32 pip a favore alle 12:25 GMT.
 EDU (17/12): "Si' ma il calo e' avvenuto proprio all'ora Chen!"; "Ma questo e' importante! Non lo hai evidenziato affatto" -> quando l'ora segnata dal qimen e' l'ora in cui il cross gira,
 va detto IN TESTA, come fatto principale, non in fondo. DA FARE: contare dal vivo e sui sei anni quante volte il giro parte nell'ora segnata (trade del solo qimen e ore segnate contro il trade).
+EDU (17/12, USDJPY 17/12/2026, carta 4d680265-227c-4ef8-b4bd-7034b4e81314, lettura di Claude: ZF in Kan timely ma con porta Death e sopra Xin, prezzo al tetto del canale; il giorno Yi in Xun
+drena lo ZF e le ore di Xun, Geng Chen e Xin Si, accendono il palazzo del giorno: il giro parte li'; bilancia 6 a 1): "Ottima analisi e ottima entrata. E' cosi' che si fa" -> CONFERMATA la
+lettura e l'ingresso del solo qimen all'ora segnata. Limite scritto in carta: la stessa forma il 16/12 su GBPUSD aveva segnato tre ore sbagliate, con la bilancia non concorde.
