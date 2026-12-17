@@ -2186,3 +2186,10 @@ conclusione sulla carta ne' ha risposto su View nello ZF col Commander che clash
 CABLATO (qmdj.js, QMDJ_BIL_TRIGONO_VIVO_TY=false spegne): trigono completo e timely nel palazzo del TY (rami di steli, porta e stella) -> il TY non e' spento e la porta Death NON toglie piu'
 il voto "lo ZF genera il TY -> non segue". USDCHF 17/12: bilancia della carta 5 a 4 per segue (prima 5 a 3). Restano contro questa lettura due voci sue: "Death sul TY = indebolito" (EURGBP
 17/11) e "Ren con Assistant = autopenalita'" (USDCHF 25/11), qui dentro un trigono dove Ren = Chen e Death = Shen sono proprio i rami del trigono: CHIESTO A EDU.
+EDU (17/12, USDCHF 17/12/2026, alla domanda se Death e Ren-Assistant valgono ancora come debolezze del TY dentro il trigono): "Quando si forma un trigono le altre configurazioni spariscono.
+Esempio se Death porta Shen che partecipa alla formazione di un trigono smette di essere 'Death', eccetera". PRINCIPIO GENERALE.
+CABLATO (qmdj.js, QMDJ_BIL_TRIGONO_SPARISCE=false spegne): trigono completo in un palazzo (rami di steli, porta e stella) -> la porta Death che porta un ramo del trigono non vota piu' (sul
+TY e sullo ZF) e l'autopenalita' Chen-Chen del TY sparisce se Chen e' nel trigono. USDCHF 17/12: bilancia della carta 4 a 3 per NON SEGUE (stamattina 4 a 4 con le voci di prezzo; il
+mercato non ha seguito). Tutto S107 acceso contro spento: sei anni 52,2% · 50,5% (spento 52,4% · 50,8%), vivo 47,1% (spento 44,4%).
+DA FARE ("eccetera"): le altre configurazioni che spariscono col trigono (penalita' Ji-Geng, porte in tomba, clash interni, ZF sopra Geng/Xin) non sono cablate: aggiungerle carta per carta.
+ANCORA APERTO su questa carta: View nello ZF vota "segue" anche col Commander che clasha il suo palazzo (Edu non ha risposto).
