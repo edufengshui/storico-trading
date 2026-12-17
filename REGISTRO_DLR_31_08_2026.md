@@ -2142,3 +2142,8 @@ DUE FATTORI: (1) l'ora del seme in combinazione a sei con una lettura dell'ospit
 del mese fra le letture dell'ospite (Chen in 1a il 22/10) sta col trend. "Credo": detto come ipotesi. NON cablati. Conto col trend definito (dlr_lavoro/ora_lega_generale.js), "segue":
 ora che combina con l'ospite 8 su 14 | 125 su 243 · 107 su 216; generale nell'ospite 8 su 17 | 105 su 215 · 94 su 182. Dentro la casa legata: con l'ora sull'ospite 0 su 2 | 12 su 24 ·
 10 su 19; col generale nell'ospite 2 su 3 | 12 su 22 · 9 su 16. Sono fattori da pesare insieme agli altri, non regole da sole.
+S107 (17/12), USDJPY 17/12/2026, ORA SEGNATA DAL QIMEN = ORA DEL GIRO (dal vivo). Trend EMA LONG; Lio fermo; trade del solo qimen SHORT (non segue, scarto 5), entrato per la regola dell'11/12
+alla prima ora segnata col verso del trade: Geng Chen 庚辰 (07 GMT), a 162,143. Il cross, fermo tutta la notte fra 162,10 e 162,17, ha girato proprio nell'ora Chen (seconda meta', da 162,16 a
+162,06), poi Xin Si 辛巳 (09-11 GMT) fino a 161,93 e Ren Wu 壬午 (11-13 GMT) fino a 161,82: circa 32 pip a favore alle 12:25 GMT.
+EDU (17/12): "Si' ma il calo e' avvenuto proprio all'ora Chen!"; "Ma questo e' importante! Non lo hai evidenziato affatto" -> quando l'ora segnata dal qimen e' l'ora in cui il cross gira,
+va detto IN TESTA, come fatto principale, non in fondo. DA FARE: contare dal vivo e sui sei anni quante volte il giro parte nell'ora segnata (trade del solo qimen e ore segnate contro il trade).
