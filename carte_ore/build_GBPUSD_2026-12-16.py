@@ -1,0 +1,29 @@
+import re
+frag=open('/home/claude/qm/carta.html',encoding='utf8').read()
+frag=re.sub(r'<[^>]*onclick="document\.getElementById\(\'qimen-full-chart\'\)\.remove\(\)"[^>]*>[^<]*</[a-z]+>','',frag)
+frag=re.sub(r' onclick="[^"]*"','',frag).replace('id="qimen-full-chart"','class="qm" data-qc="1"')
+P=lambda *a:''.join('<p>%s</p>'%x for x in a)
+frag=frag.replace('voids 戌亥','voids 戌亥 (giorno)')
+facts=[
+('Il fatto principale','<b>le ore segnate dal qimen erano LONG (contro il trend) e il cross ha fatto il contrario: il colpo più grosso, 41 pip col trend SHORT, è arrivato proprio in un\'ora segnata, Wu Chen 戊辰 (07-09 GMT)</b>. Ding Mao 丁卯 (05-07 GMT): 4 pip col trend. Ji Si 己巳 (09-11 GMT): 12 pip col trend. Poi Ren Shen 壬申 (15-17 GMT, non segnata): 35 pip col trend. Gui You 癸酉 (17-19 GMT, segnata SHORT): 6 pip contro'),
+('DS e HS','DS Jia 甲: il giorno Jia Zi è il Commander stesso, sta sotto Wu 戊 nel cielo di <b>Kan</b>, con lo ZF. HS Xin 辛 (ora del seme Xin Wei) nel cielo di <b>Kun</b>, col TY; Xin è anche nella terra di Kan, sotto lo ZF'),
+('Vuoti','del giorno Xu Hai 戌亥 (giorno Jia Zi, decade di Jia Zi): <b>Qian è tutto vuoto</b> (lì c\'è lo Zhi Shi con la porta Delusion). <b>Kan (ZF, giorno e ramo del mese Zi), Kun (TY e ora), Zhen, Xun, Gen (cavallo), Dui e Li (ramo del Tai Sui Wu) non sono vuoti</b>'),
+('ZF e TY','ZF in <b>Kan</b> (acqua): Wu 戊 (che porta Jia) sopra Xin 辛, stella Assistant, Commander, <b>porta View</b>. Kan nel mese Zi è timely. TY in <b>Kun</b> (terra): Xin 辛 sopra Geng 庚, stella Grass, <b>porta Birth</b>. Zhi Shi in <b>Qian</b>, vuoto. <b>ZF e TY non sono paralleli</b>: il TY (terra) controlla lo ZF (acqua), con Birth'),
+('Mese e date','Mese Geng Zi 庚子: Zi sta in <b>Kan</b> con lo ZF, non vuoto; lo stelo Geng è nel cielo di <b>Zhen</b>. Tai Sui Bing Wu 丙午: Wu e Bing tutti e due in Li'),
+('Cavallo postale','Giorno Zi: il cavallo è Yin 寅, in <b>Gen</b>, non vuoto'),
+('Le ore','Segnate LONG (contro il trend) per la forma «ora nel palazzo della data che drena lo ZF»: <b>Ding Mao 丁卯</b> (Mao è il ramo di Zhen, dove sta lo stelo del mese Geng), <b>Wu Chen 戊辰</b> e <b>Ji Si 己巳</b> (Chen e Si sono i rami di Xun, dove nella terra c\'è Wu, lo stelo visibile del giorno). Segnata SHORT: Gui You 癸酉 (ponte TY verso ZF)'),
+('Bilancia','<b>4 a 1 per «non segue»: il qimen diceva LONG, scarto 3</b>. Per «non segue» (4): il TY controlla lo ZF con Birth; lo ZF sta sopra Xin ed è indebolito; il prezzo è vicino al fondo del canale (83%); le ore della carta. Per «segue» (1): i pip macinati dallo ZF (+297 / −924 dal 04/11)'),
+('Livelli di prezzo','prezzo alle 00 GMT 1,28400: supporto 1,27837 a 56 pip (rotto nell\'ora Wu Chen); resistenza 1,28667 a 27 pip; fondo del canale 1,28010'),
+]
+bz=[('辛','未','Xin Wei'),('甲','子','Jia Zi'),('庚','子','Geng Zi'),('丙','午','Bing Wu')]
+com=P(
+'Lio era fermo: il trade era del solo qimen, LONG contro il trend SHORT. L\'EA ha comprato e tu l\'hai chiuso a mano la mattina, poi hai venduto a mano. Il qimen ha sbagliato.',
+'Messa accanto a USDJPY 17/12 la forma è la stessa (ore di Zhen e Xun, legno, che drenano lo ZF in Kan) e anche il resto: ZF in Kan timely, sopra Xin, prezzo al bordo del canale. Eppure qui le ore hanno spinto dalla parte dello ZF.',
+'<b>La differenza che vedo io</b>: il 17/12 il giorno Yi stava di persona nel cielo di Xun, cioè il giorno era nel palazzo che drena, contro lo ZF. Qui il giorno Jia Zi <b>è lo ZF stesso</b>: sta in Kan. Quello che il software ha trovato in Xun è Wu nella terra, che è lo stelo del Commander, non un avversario. Le ore di Xun non accendono un nemico dello ZF: accendono lo stelo dello ZF. E l\'ora del colpo è Wu Chen, con lo stesso stelo Wu del Commander.',
+'In più qui lo ZF ha la porta View e non la porta Death, e il palazzo che lo controlla (Kun, il TY) non ospita il giorno.',
+'Quindi la mia traduzione è troppo larga in un punto preciso: conta come «stelo del giorno nel palazzo che drena» anche lo stelo del Commander quando il giorno è Jia. Non l\'ho corretta: prima voglio la tua lettura.')
+
+sec='<section class="card"><header><h2>GBPUSD · 16/12/2026 · seme 128 · Xin Wei 辛未 · yin 4 · carta dell\'ora del seme</h2><p style="font-size:1.1rem;font-weight:600;margin:8px 0 0">Il mercato ha seguito il trend. Il trend EMA era SHORT e il cross è sceso di 81 pip. Lio era fermo. Il qimen diceva LONG 4 a 1 e ha sbagliato: le tre ore che aveva segnato LONG sono andate col trend, e nell\'ora Wu Chen 戊辰 è arrivato il colpo più grosso, 41 pip.</p><p class="esito"><span>Trend SHORT</span><span>Lio fermo</span><span>Qimen LONG, 4 a 1</span><span>Esito: 81 pip col trend</span></p></header>\n<dl class="facts">'+''.join('<div><dt>%s</dt><dd>%s</dd></div>'%f for f in facts)+'</dl><div class="row"><table class="bz"><thead><tr><th>Ora</th><th>Giorno</th><th>Mese</th><th>Anno</th></tr></thead><tbody><tr>'+''.join('<td>%s</td>'%b[0] for b in bz)+'</tr><tr>'+''.join('<td>%s</td>'%b[1] for b in bz)+'</tr><tr>'+''.join('<td style="font-family:var(--body);font-size:.85rem">%s</td>'%b[2] for b in bz)+'</tr></tbody></table></div>\n<div class="chart">'+frag+'</div><div class="com"><h3>Lettura di Claude (con l\'esito, a confronto con USDJPY 17/12)</h3>'+com+'</div></section>'
+css=open('/home/claude/qm/oap_pagina.css',encoding='utf8').read()
+open('/home/claude/storico-trading/carte_ore/GBPUSD_2026-12-16.html','w',encoding='utf8').write('<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>GBPUSD 16/12/2026</title><meta name="claude:search" content="Carta Qi Men Dun Jia di GBPUSD del 16/12/2026, ora del seme Xin Wei. Mostra trend, lettura del qimen, vuoti, bazi in colonna, disegno della carta e commento. Scheda di una carta per le ore del progetto di trading."><style>body{margin:0}img{max-width:100%}'+css+'</style></head><body><main>'+sec+'</main></body></html>')
+print('ok')
