@@ -2289,3 +2289,9 @@ dice non segue: debole. Movimento gia' fatto prima dell'ora: non separa (53/52 Â
 di USDJPY 17/12); ora Xin con carta segue 61%, media +8,0 su 41; Geng 63% col trend comunque. Colpi piu' grossi contro il trend: quattro ore Ren Wu (GBPUSD e AUDUSD 27/05/2020, EURGBP 29/09/2022,
 GBPUSD 08/12/2020), tutte con la carta che diceva non segue. LETTURA DI CLAUDE (da validare): l'ora non da' il verso, ACCELERA quello della carta (come la dottrina di Edu del 28/10: "quando l'ora colpisce
 il Commander il trend accelera"). Campioni piccoli. Proposta a Edu: segnarla come ora d'ingresso nel verso della carta, senza voto. NON CABLATO.
+EDU (18/12): "D'accordo che vale quando conferma la lettura della carta. Pero' il punto da capire da te e' se conferma l'ora della botta piu' significativa come ha fatto ieri".
+MISURA (qmdj_lavoro/zf_dipan3.js): l'ora che clasha lo ZFdp e' l'ora piu' grande della giornata (fra le dieci ore doppie 01-21 GMT)? Confronto con un'ora qualunque alla stessa ora GMT.
+Tutti gli anni, 520 ore: la piu' grande 13% (atteso 12%), fra le prime due 26% (atteso 24%). Nel verso della carta: 14% (12%) Â· 29% (24%). Giornate con una botta di 30+: 17% (12%); prima del 2024 20% (13%),
+dal 2024 11% (11%): non regge nei due periodi. Per stelo: ora Ji 17% (atteso 8%) su 83, le altre come il caso. ESITO: DA SOLA la forma NON indica l'ora della botta. Su USDJPY 17/12 nell'ora Ren Wu c'erano
+tre cose insieme (Ren che clasha lo ZFdp in Zhen; ora compatta in Zhen con Wu dentro Hero; Wu che clasha Zi di Kan e autopenalita' con Xin sotto il Commander): DA PROVARE la convergenza di piu' fattori
+sulla stessa ora, non il fattore singolo (Edu 03/12: "una combinazione di fattori"). NON CABLATO.
