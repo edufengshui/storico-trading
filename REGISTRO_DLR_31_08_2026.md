@@ -2323,3 +2323,10 @@ TROVATO NEL CODICE: la forma della dottrina del 28/10 ("l'ora colpisce il Comman
 calcolata ma NON e' fra le forme che segnano le ore ne' che votano (FOR_ORE). Oggi Jia Wu era questa forma ("opposta: Xin col Commander, Wu clasha Zi") e il software non l'ha segnata; in piu' la marcava
 "bloccata dal mese", che e' una prova di Claude non dettata. DA FARE: misurarla come ora d'ingresso nel verso della carta quando lo ZF e' forte (lettura di Edu di oggi: "Lo ZF e' forte ... forte
 prosecuzione del trend") e proporla a Edu; togliere il blocco del mese se non regge.
+MISURA (18/12, qmdj_lavoro/ora_commander.js): la forma del 28/10 cosi' com'e' nel software ("l'ora colpisce il Commander", o.ecc: opposta 3.118, identica 2.239, solo stelo 951, genera 919 ore in sei
+anni = circa due ore al giorno: TROPPO LARGA). Col trend: 50% · 51% nell'ora, 49% · 50% tenendo fino alle 21. Nel verso della carta: 51% · 50%. Con lo ZF timely e non vuoto: 49% · 51% / 52% · 52%.
+Solo l'ora propria del Commander (l'ora Jia che porta, es. Jia Wu con Xin; 894 · 839 ore): 52% · 51% col trend; ZF timely 49% · 51%. NIENTE SEPARA con la forma da sola.
+CORREZIONE A QUANTO DETTO A EDU: "bloccata dal mese" e' solo un'etichetta, non spegne niente nel software (le ore cosi' etichettate non vanno peggio: 54% · 52% nel verso della carta); la forma non segnava
+perche' non e' in FOR_ORE, non per il blocco. DECISIONE: NON accesa come regola meccanica. E' la mia traduzione a essere larga: le letture di Edu sulle ore (EURUSD 05/10, GBPUSD 14/10, EURUSD 18/12)
+guardano la carta intera (ZF forte, cosa fa lo stelo del giorno, il segnale dell'ora prima). DA FARE: 1) in ogni scheda del mattino le ore col verso atteso scritto PRIMA; 2) registro delle previsioni di
+Edu sulle ore con l'esito (18/12 EURUSD Jia Wu: verso giusto, 12 pip); 3) portargli una per una le carte dove l'ora propria del Commander con ZF timely e' andata CONTRO, per trovare la condizione che manca.
