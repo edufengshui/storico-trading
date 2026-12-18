@@ -2403,3 +2403,17 @@ EDU (18/12, 16:25 GMT, alla proposta "le forme del Commander diventano ora d'inn
 contro il trend. Il motivo e' che vogliamo capire il punto di entrata nel trade, come ho fatto oggi io con Jia Wu Xin o tu con Yi Wei". -> APPROVATO: l'ora d'innesco vale nei DUE versi: ore che attivano
 il Commander / lo ZF quando la carta dice segue (entrata col trend) E ore che attivano il TY o colpiscono lo ZF quando la carta dice non segue (entrata contro il trend). SCOPO: trovare il PUNTO DI
 ENTRATA nel trade. DA FARE nella chat nuova (S112): NON FATTO in S111.
+S112 (18/12, 16:30 GMT): avvio fatto. PROVA (qmdj_lavoro/ora_innesco_prova.js, software non toccato): le 14 forme che attivano/colpiscono ZF o TY prese come "ora d'innesco nel verso della carta" coprono
+meta' delle ore (8.826 | 8.055 su 17.406 | 15.795); col verso della bilancia vanno nel verso 51% | 49% (tutte le ore 51% | 50%); col verso VERO della giornata (ORACOLO=1) 60% | 61% come le ore senza forma.
+Le forme cosi' come sono sono troppo larghe: vanno strette carta per carta. Niente cablato.
+EDU (18/12, 16:35 GMT): "Non ho fatto niente con telegram quindi per il momento lascia stare" -> avviso Telegram prima dell'ora d'innesco e cross in attesa: ACCANTONATI.
+EDU (18/12, 16:36 GMT, METODO): "Se c'e' una domanda a cui non ho risposto che riguarda una certa carta per favore posta anche la carta." -> ogni domanda su una carta va fatta CON la carta (artefatto + testata).
+EDU (18/12, 16:43 GMT, EURUSD 18/12/2026, alla domanda se il "segnale" di Ren Chen era il prezzo o Chen in Xun): "Ren Chen ha dato il segnale che lo ZF e' forte e l'autoclash non l'ha danneggiato ma al
+contrario, lo ha attivato e quindi con una buona confidenza ci si poteva aspettare che nella sua ora Jia Wu Xin partisse con il suo trend short. Cosa che poi e' successa." -> Il segnale e' la RISPOSTA DEL
+PREZZO nell'ora che porta il ramo del palazzo dello ZF (Chen in Xun), sotto autoclash (ora del seme Wu Xu: Xu contro Chen): se in quell'ora il cross va col trend, l'autoclash ha ATTIVATO lo ZF (non
+danneggiato) -> entrata nell'ora propria del Commander (Jia Wu con Xin) col trend. E' una lettura in DUE TEMPI: ora di verifica, poi ora d'innesco.
+MISURA (S112, qmdj_lavoro/due_tempi.js; traduzione di Claude della lettura in due tempi: ora di verifica = o.autoZF prima dell'ora propria del Commander, ZF timely e non vuoto; prima 2024 | dal 2024):
+ora propria tutte 51% | 51% col trend; dopo una verifica COL trend 10+ pip: 49% su 43 | 34% su 40 nell'ora, fino alle 21 40% | 43%; verifica CONTRO 10+: 43% su 43 | 70% su 24. NON REGGE: la traduzione
+e' ancora larga ("ZF forte" = solo timely; autoZF nei tre modi stelo/ramo/portato; nessun verdetto della carta). Fra i casi contro c'e' USDJPY 28/01/2026, che Edu aveva gia' letto come carta che NON
+segue: conferma che prima viene il verso della carta. Niente cablato. Prossimo passo: portargli UNA carta dove verifica col trend e ora propria contro (candidata USDJPY 04/01/2023: Xin Mao +11, Jia Wu -39,
+giornata -224), CON la carta.
