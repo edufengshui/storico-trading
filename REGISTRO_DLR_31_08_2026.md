@@ -2373,3 +2373,10 @@ lo Zhi Shi vuoto ma timely dovrebbe contare "un po'", ma li' non c'e' un mezzo p
 EDU (18/12, 15:10 GMT, alla domanda "quando lo Zhi Shi di fronte e' vuoto ma timely, il palazzo col clash interno lo considero colpito oppure no?"): "No". -> La regola "palazzo colpito (clash interno +
 Zhi Shi nel palazzo opposto)" resta com'e' stata cablata la mattina: lo Zhi Shi in un palazzo tutto vuoto non colpisce MAI, timely o untimely (QMDJ_COLPITO_ZS_VUOTO). Il "conta un po' se e' timely" vale
 per il voto "lo Zhi Shi genera il TY" (peso 0,5), non per il colpo. Punto chiuso.
+EDU (18/12, 16:00 GMT): "Prosegui" (prossima carta con un'ora di buon movimento non segnata).
+PORTATA (18/12, S111): EURUSD 16/10/2026, qimen (carte_ore/EURUSD_2026-10-16_qimen.html; seme 112, Yi Mao, yin 3, giorno Gui Hai, mese Wu Xu; trend SHORT, mercato 27 pip CONTRO; Lio LONG medio giusto;
+qimen "segue" 4 a 3 sbagliato; nessuna ora segnata). Ora piu' grossa GENG SHEN 庚申 (15-17 GMT) 35 pip COL trend (da 1,1255 a 1,1220) dentro una giornata contro. ZF in Xun (Gui sopra Yi, Pillar,
+Injury) untimely; TY in Kan (Yi sopra Geng, Assistant, Open) TUTTO VUOTO e untimely; Zhi Shi in Qian di fronte allo ZF col ramo del mese Xu e del giorno Hai; ZFdp Gui in Dui sotto Ren (Death); Kun:
+Geng sopra Ji e Bing, Grass, View, molto timely. Lettura di Claude: la giornata si chiude (non segue: ZF untimely controllato da Qian fortissimo, TY vuoto non nutre); DIFETTI DEL SOFTWARE (miei):
+conta "il TY genera lo ZF" anche col TY vuoto; conta a favore l'autoclash dell'ora del seme sullo ZF untimely (stesso difetto di EURCAD 09/12, ancora senza risposta). NON CHIUSA l'ora Geng Shen, compatta
+in Kun nel cielo con View: Kun genera Qian (attesa contro), e' andata col trend. Domanda posta: come la legge.
