@@ -2417,3 +2417,10 @@ ora propria tutte 51% | 51% col trend; dopo una verifica COL trend 10+ pip: 49% 
 e' ancora larga ("ZF forte" = solo timely; autoZF nei tre modi stelo/ramo/portato; nessun verdetto della carta). Fra i casi contro c'e' USDJPY 28/01/2026, che Edu aveva gia' letto come carta che NON
 segue: conferma che prima viene il verso della carta. Niente cablato. Prossimo passo: portargli UNA carta dove verifica col trend e ora propria contro (candidata USDJPY 04/01/2023: Xin Mao +11, Jia Wu -39,
 giornata -224), CON la carta.
+EDU (18/12, 16:52 GMT): "Certo" (portare la carta dove verifica col trend e ora propria contro).
+PORTATA (18/12, S112): USDJPY 04/01/2023, qimen (carte_ore/USDJPY_2023-01-04_qimen.html, build_USDJPY_2023-01-04q.py; seme 131, Wu Xu, yang 4, giorno Xin You, mese Ren Zi, anno Ren Yin; vuoti Zi Chou;
+trend SHORT, mercato circa 168 pip CONTRO fra 01 e 21 GMT; Lio LONG forte giusto; qimen alla pari 2 a 2; nessuna ora segnata). QUASI LA STESSA CARTA di EURUSD 18/12/2026 (ora del seme Wu Xu, mese Zi,
+ZF in Xun: Xin sopra Wu, View, timely). Ore: Ren Chen 壬辰 (07-09) 21 COL trend; Jia Wu 甲午 (11-13, ora propria) 39 CONTRO; Bing Shen 丙申 (15-17) 100 contro. TY in Kan (Wu sopra Ding, Assistant,
+Birth) genera lo ZF; Zhi Shi in Kun; DS Xin = stelo del Commander, in Xun; ZFdp Xin nella terra di Dui sotto Ren (stelo di mese e anno), col ramo del giorno You; cavallo Hai in Qian (non vuoto).
+Differenze viste da Claude (da validare): 1) il clash Zi-Wu dentro Xun non sta nel bazi (c'e' Zi, vuoto del giorno, non c'e' Wu); 2) Qian pieno col cavallo postale che clasha Si; 3) giorno Xin You
+tutto in Dui nel di pan con lo ZFdp sotto Ren, e Ren Chen ha lo stelo nel cielo di Dui; 4) TY in Kan invece che in Dui. Domanda posta: cosa dice che in Jia Wu il Commander viene colpito invece di partire?
