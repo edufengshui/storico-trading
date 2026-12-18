@@ -2349,3 +2349,6 @@ su GBPUSD 25/11/2025, nel software "ponteNemicoZF": calcolata ma NON fra le form
 clasha Gui (Jia Yin) in Zhen. Il software di Dui vede solo che scarica lo ZF. Il voto "Zhi Shi genera TY" poggia su Kan vuoto (principio di Edu del 18/12 non cablato per questa voce): senza, 3 a 3.
 Trovata con /tmp/lav/cand.js (ora dominante 35+ pip non presente in Q.oreCarta). Altre candidate dello stesso giro: EURUSD 16/10/2026 (Geng Shen 35 col trend), EURJPY 02/10/2026 (Xin Wei 78 contro, giorno
 del dato sul lavoro). Domanda posta: legge anche lui Geng Wu cosi'?
+EDU (18/12, 14:39 GMT, USDCAD 07/10/2026, sulla lettura di Claude dell'ora Geng Wu): "Geng Wu sta su Gen". -> L'ora va presa dove stelo e ramo stanno insieme: Geng nella terra di Gen (sotto Ji) e Wu dentro la
+stella Hero in Gen. Claude l'aveva messa in nota come "compatta ma nel di pan, quindi passiva" e aveva letto l'ora su Dui (Geng nel cielo) e su Li (Wu): lettura sbagliata nel punto di partenza.
+Non ha ancora detto cosa fa Gen nella carta (Gen: terra come Kun dello ZF, di fronte a Kun, porta Birth, ramo del giorno Yin, non vuoto): carta APERTA, niente cablato.
