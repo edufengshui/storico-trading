@@ -2352,3 +2352,13 @@ del dato sul lavoro). Domanda posta: legge anche lui Geng Wu cosi'?
 EDU (18/12, 14:39 GMT, USDCAD 07/10/2026, sulla lettura di Claude dell'ora Geng Wu): "Geng Wu sta su Gen". -> L'ora va presa dove stelo e ramo stanno insieme: Geng nella terra di Gen (sotto Ji) e Wu dentro la
 stella Hero in Gen. Claude l'aveva messa in nota come "compatta ma nel di pan, quindi passiva" e aveva letto l'ora su Dui (Geng nel cielo) e su Li (Wu): lettura sbagliata nel punto di partenza.
 Non ha ancora detto cosa fa Gen nella carta (Gen: terra come Kun dello ZF, di fronte a Kun, porta Birth, ramo del giorno Yin, non vuoto): carta APERTA, niente cablato.
+EDU (18/12, 14:44 GMT, USDCAD 07/10/2026, ora Geng Wu): "Geng sta nel di pan ma hero nel Tien Pan quindi funziona uguale come attivatore dello ZF nel palazzo opposto". -> L'ora compatta nel palazzo di
+fronte allo ZF attiva lo ZF anche con lo stelo nel di pan, perche' il ramo e' portato dalla stella, che sta nel tian pan. (La lettura del 01/12 su EURUSD 15/10, "stelo nel di pan = passivo, richiama",
+riguardava lo stelo da solo sotto lo ZF, senza il ramo nella stella: non e' in conflitto.)
+CABLATO (S111, trading/qmdj_ore.js, qmdj.js, qimen_en.js; copie in archivio; QMDJ_ORE_ATTIVA_ZF_FRONTE=false spegne): forma delle ore attivaZFfronte, peso 1 con le altre = stelo dell'ora nella TERRA
+del palazzo di fronte allo ZF (non nel suo cielo) e ramo dell'ora dentro la STELLA di quel palazzo -> attiva lo ZF, segue. Aggiunte di Claude dichiarate: il palazzo di fronte non tutto vuoto coi vuoti
+del giorno; il TY non lo genera (li' vale "attacca lo ZF", EURJPY 18/09/2026). USDCAD 07/10/2026: Geng Wu ora e' segnata LONG (col trend); la bilancia della carta resta 4 a 3 "non segue" (voto Zhi Shi
+in Kan vuoto ancora contato: punto aperto).
+MISURA (qmdj_lavoro/attiva_zf_fronte.js; sei anni, nove cross, trend definito; prima 2024 | dal 2024): 183 | 153 ore (una ogni 14 giornate circa). Col trend nell'ora: 52% | 53%; quando l'ora fa 10+
+pip: 59% su 87 | 61% su 44; dall'ora alle 21 GMT: 55% | 56%. E' l'ora piu' grossa della giornata 12% | 12% (come il caso). Regge nei due periodi come verso; non dice che sara' l'ora della botta.
+Ore della forma andate forte CONTRO (da leggere una per una): EURJPY 19/08/2024 Bing Yin (114 contro), USDJPY 21/03/2023 Wu Shen (59), EURJPY 01/08/2025 Bing Shen (55), USDJPY 04/11/2020 Ji Chou (54).
