@@ -2262,3 +2262,10 @@ EDU (18/12, EURUSD 18/12/2026, alle 09:15 GMT, PRIMA dell'ora): "A me sembra che
 assista ad una forte prosecuzione del trend". -> PREVISIONE DI EDU DA VERIFICARE: ora Jia Wu (11-13 GMT), forte prosecuzione SHORT. Il software ha gia' la forma per Jia Wu ("opposta": Xin col
 Commander, Wu clasha Zi nella stella Grass, verso trend) ma la tiene "bloccata dal mese" e in piu' la conta fra le ore che accendono Qian contro lo ZF. NON ha risposto alle due domande (Qian vuoto;
 clash Zi-Wu con Xin sopra Wu): carta APERTA, niente cablato.
+S110 (18/12), USDJPY 17/12/2026, ORA REN WU (11-13 GMT, 87 pip contro il trend LONG; artefatto 4d680265-227c-4ef8-b4bd-7034b4e81314). Edu: "La caduta di Ren Wu era chiara nella carta qimen?". Il software
+non l'aveva segnata. Rilettura di Claude (dopo il fatto): ora compatta in Zhen (Ren nel cielo, Wu dentro Hero), legno che drena Kan; Wu clasha Zi di Kan; Xin (Jia Wu) sotto il Commander -> autopenalita' Wu-Wu.
+EDU (18/12, USDJPY 17/12/2026): "Ren Wu come caduta grossa si vede anche e sopratutto su Zhen dove Ren clasha Ji che e' sempre lo stesso Commander ma nel di pan". -> In Zhen: Ren (Jia Chen) nel cielo sopra
+Ji (Jia Xu) nella terra; Ji e' lo stelo del Commander (che nel cielo sta in Kan); Chen clasha Xu. Nell'ora Ren lo stelo dell'ora, attivo nel tian pan, clasha lo stelo del Commander nel di pan dello stesso
+palazzo. FORMA NUOVA PER LE ORE (parole di Edu): lo stelo dell'ora sta nel cielo di un palazzo che ha nella terra lo stelo del Commander, e i due si clashano (rami dei loro Jia) -> colpo al Commander.
+Non ha detto altro (ne' sulle tre cose di Claude, ne' se il verso dipende dalla forza dello ZF): DA CABLARE come voce delle ore che pesa con le altre (peso 1, interruttore), SOLO questa forma, e misurare.
+Nota: il software cerca lo stelo del Commander solo nel cielo; nel di pan non lo guarda.
