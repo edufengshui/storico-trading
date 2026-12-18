@@ -2340,3 +2340,12 @@ contro; col trend, prima 2024 | dal 2024): nell'ora 45% su 32 | 33% su 16; ora +
 Ora propria, tutte: 52% | 51%. Segue + ZF forte + NESSUN segnale prima: 53% su 60 | 64% su 87 nell'ora. NIENTE REGGE nei due periodi. NON e' la lettura di Edu che non vale (detta prima, giusta nel verso e
 come innesco): e' la traduzione di Claude ("segnale" = pip gia' fatti; "ZF forte" = solo timely e non vuoto) che non prende cio' che lui vede. Non cablato. Da chiedere a Edu: il "segnale" di Ren Chen era
 il prezzo, o il fatto che Chen sta in Xun, il palazzo dello ZF (l'ora attiva lo ZF e il prezzo risponde col trend)?
+EDU (18/12, 14:01 GMT): "Cerchiamo di risolvere questo intanto: fammi vedere una carta qimen di un trade con un buon movimento in una certa ora che il software non segnala".
+PORTATA (18/12, S111): USDCAD 07/10/2026, qimen (carte_ore/USDCAD_2026-10-07_qimen.html; seme 142, Gui You, yin 1, giorno Jia Yin, mese Ding You; trend LONG, mercato 44 pip col trend; Lio LONG forte
+giusto; qimen "non segue" 4 a 3 sbagliato). Ora del colpo GENG WU 庚午 (11-13 GMT) 42 pip col trend, NON segnata; segnate "non segue" Yi Chou, Bing Yin, Xin Wei (21 contro, l'unica giusta), Gui You.
+ZF in Kun (Wu sopra Yi e Gui, Grass, Death); TY in Zhen (Yi e Gui sopra Bing, Rice, Injury), molto untimely nel mese You; DS e HS lo stesso Gui (cielo di Zhen, terra di Kun); ZFdp Wu in Kan sotto Ding;
+Kan tutto vuoto (Zi Chou) con lo Zhi Shi; Dui col ramo del mese, Geng sopra Xin; porte tutte a casa. Lettura di Claude (dopo il fatto, da validare): Wu ramo di Li, ponte Zhen -> Li -> Kun (forma di Edu
+su GBPUSD 25/11/2025, nel software "ponteNemicoZF": calcolata ma NON fra le forme che segnano le ore); Geng nel cielo di Dui (palazzo del mese, di fronte a Zhen) controlla il TY, e Geng (Jia Shen)
+clasha Gui (Jia Yin) in Zhen. Il software di Dui vede solo che scarica lo ZF. Il voto "Zhi Shi genera TY" poggia su Kan vuoto (principio di Edu del 18/12 non cablato per questa voce): senza, 3 a 3.
+Trovata con /tmp/lav/cand.js (ora dominante 35+ pip non presente in Q.oreCarta). Altre candidate dello stesso giro: EURUSD 16/10/2026 (Geng Shen 35 col trend), EURJPY 02/10/2026 (Xin Wei 78 contro, giorno
+del dato sul lavoro). Domanda posta: legge anche lui Geng Wu cosi'?
