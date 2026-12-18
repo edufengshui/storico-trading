@@ -2380,3 +2380,7 @@ Injury) untimely; TY in Kan (Yi sopra Geng, Assistant, Open) TUTTO VUOTO e untim
 Geng sopra Ji e Bing, Grass, View, molto timely. Lettura di Claude: la giornata si chiude (non segue: ZF untimely controllato da Qian fortissimo, TY vuoto non nutre); DIFETTI DEL SOFTWARE (miei):
 conta "il TY genera lo ZF" anche col TY vuoto; conta a favore l'autoclash dell'ora del seme sullo ZF untimely (stesso difetto di EURCAD 09/12, ancora senza risposta). NON CHIUSA l'ora Geng Shen, compatta
 in Kun nel cielo con View: Kun genera Qian (attesa contro), e' andata col trend. Domanda posta: come la legge.
+EDU (18/12, 16:09 GMT, EURUSD 16/10/2026, ora Geng Shen): "Geng Shen e' compatto su Kun (quindi l'azione del palazzo singolo e' piu' forte), quando arriva la sua ora genera il ZS su Qian che clasha lo ZF
+Untimely". -> Due cose: 1) un'ora COMPATTA in un palazzo rende piu' forte l'azione di quel palazzo; 2) qui Kun genera Qian (Zhi Shi) che clasha lo ZF untimely = colpo CONTRO lo ZF, cioe' contro il trend.
+CONFLITTO COI PREZZI, segnalato a Edu: nell'ora Geng Shen (15-17 GMT) il cross e' SCESO di 35 pip (1,1255 -> 1,1220) = COL trend SHORT; la sua lettura (uguale all'etichetta del software "accende il
+palazzo che controlla lo ZF") porta contro il trend. Niente cablato finche' non risponde. Nota: e' la stessa direzione della giornata (27 contro), non dell'ora.
