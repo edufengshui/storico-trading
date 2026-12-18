@@ -2384,3 +2384,18 @@ EDU (18/12, 16:09 GMT, EURUSD 16/10/2026, ora Geng Shen): "Geng Shen e' compatto
 Untimely". -> Due cose: 1) un'ora COMPATTA in un palazzo rende piu' forte l'azione di quel palazzo; 2) qui Kun genera Qian (Zhi Shi) che clasha lo ZF untimely = colpo CONTRO lo ZF, cioe' contro il trend.
 CONFLITTO COI PREZZI, segnalato a Edu: nell'ora Geng Shen (15-17 GMT) il cross e' SCESO di 35 pip (1,1255 -> 1,1220) = COL trend SHORT; la sua lettura (uguale all'etichetta del software "accende il
 palazzo che controlla lo ZF") porta contro il trend. Niente cablato finche' non risponde. Nota: e' la stessa direzione della giornata (27 contro), non dell'ora.
+EDU (18/12, 16:17 GMT, EURUSD 16/10/2026): "Non ho mica capito. Hai detto che non ha seguito e il colpo maggiore contro il trend e' stato all'ora Geng Shen" -> aveva capito che Geng Shen fosse andata CONTRO
+il trend (la scheda di Claude non era chiara). Chiarito: giornata 27 contro, Geng Shen 35 COL trend.
+EDU (18/12, 16:20 GMT, PRINCIPIO DI METODO): "Ma noi non siamo interessati a questo, almeno per il momento! Ma solo a quando l'ora accelera la direzione che gia' sappiamo dell'interpretazione". ->
+Per ora si lavora SOLO sulle ore che ACCELERANO il verso che la lettura della carta gia' da' (segue / non segue). Le ore che vanno contro il verso della carta (ritracciamenti) NON si portano e non si
+studiano adesso. EURUSD 16/10/2026: ora Geng Shen ACCANTONATA (restano i due difetti del software: "il TY genera lo ZF" contato col TY vuoto; autoclash contato a favore su uno ZF untimely).
+La lettura di Edu su quell'ora (Kun compatto genera lo Zhi Shi in Qian che clasha lo ZF untimely) vale per la giornata e per le ore contro il trend, non per Geng Shen.
+CONTROLLO (S111, qmdj_lavoro/ore_lette_audit.js): le 49 ore GIA' LETTE da Edu (elenco dalle sue letture dal 28/10 al 18/12) passate oggi nel software (Q.oreCarta): 28 segnate nel verso giusto, 18 NON
+SEGNATE, 3 segnate AL CONTRARIO. Non segnate: AUDUSD 13/12/2022 Gui Wei; EURJPY 02/09/2026 Yi Mao; EURJPY 24/09/2026 Xin Mao; EURJPY 29/09/2026 Ren Chen; EURJPY 06/10/2026 Jia Yin; EURJPY 07/10/2026 Wu
+Chen; EURUSD 01/10/2026 Bing Chen e Geng Shen; EURUSD 05/10/2026 Xin Chou; EURUSD 07/10/2026 Wu Chen; EURUSD 18/12/2026 Jia Wu; GBPUSD 25/11/2025 Ji Wei e Xin You; GBPUSD 27/11/2026 Gui Wei; USDCAD
+10/11/2026 Ji Wei e Geng Shen; USDJPY 30/07/2026 Xin Wei; USDJPY 17/12/2026 Ren Wu. Al contrario: GBPUSD 09/12/2025 Bing Wu ("ponte TY -> ZF", andata contro); GBPUSD 01/10/2026 Bing Chen (carta Gui
+Hai, forma del fu yin); GBPUSD 14/10/2026 Jia Wu ("ZF attivato dalla stella" = segue, ma la carta non seguiva e l'ora ha accelerato CONTRO). Molte delle 18 hanno gia' la forma calcolata (ecc, propria,
+autoTYgenera, sollecitaZF, completoTYgenera, portatoZF, ponteNemicoZF) ma lasciata come etichetta perche' "da sola non da' il verso" (forme larghe spente il 02/12).
+LETTURA DI CLAUDE (da proporre a Edu): col principio di oggi l'ora che attiva o colpisce il Commander NON ha un verso suo: accelera il verso della carta (GBPUSD e USDCHF 14/10/2026, stessa ora Jia Wu, una
+contro e una con). Nel software le forme hanno un verso fisso "segue/non segue": da cambiare in "ora d'innesco, verso = quello della carta" per le forme di attivazione del Commander. Il collo di bottiglia
+resta il verso della carta (la bilancia da sola fa circa 51%).
