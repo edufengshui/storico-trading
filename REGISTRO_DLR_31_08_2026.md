@@ -2370,3 +2370,6 @@ USDCAD 07/10/2026: Kan nel mese You e' timely -> il voto pesa 0,5; bilancia da 4
 carte in sei anni (peggio su quelle: da +77 a -100 | da 0 a -79 pip): rarissimo, campione nullo.
 NON TOCCATO (da chiedere): la regola si'/no "palazzo colpito (clash interno + Zhi Shi nel palazzo opposto)" cablata stamattina toglie lo Zhi Shi vuoto SEMPRE, anche timely; con la precisazione di Edu
 lo Zhi Shi vuoto ma timely dovrebbe contare "un po'", ma li' non c'e' un mezzo peso.
+EDU (18/12, 15:10 GMT, alla domanda "quando lo Zhi Shi di fronte e' vuoto ma timely, il palazzo col clash interno lo considero colpito oppure no?"): "No". -> La regola "palazzo colpito (clash interno +
+Zhi Shi nel palazzo opposto)" resta com'e' stata cablata la mattina: lo Zhi Shi in un palazzo tutto vuoto non colpisce MAI, timely o untimely (QMDJ_COLPITO_ZS_VUOTO). Il "conta un po' se e' timely" vale
+per il voto "lo Zhi Shi genera il TY" (peso 0,5), non per il colpo. Punto chiuso.
