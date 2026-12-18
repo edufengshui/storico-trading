@@ -2282,3 +2282,10 @@ B) ora il cui stelo sta nel cielo sopra lo ZFdp e lo clasha (forma di USDJPY 17/
    15,2 pip contro 12,5 | 11,5 contro 10,5. L'ora MUOVE di piu', il verso non lo da' la mia forza del palazzo (ZFdp forte 55% | 48%, debole 49% | 41%: non regge nei due periodi).
 LIMITE: e' la forma da sola e la forza ridotta al solo elemento del mese (Edu, 03/12: untimely non e' solo quello); non c'e' Death, vuoto, clash interno, prezzo al bordo del canale, il resto della carta.
 NON e' la dottrina che non separa: e' la mia traduzione. NON CABLATO come voto. DA FARE: tirare fuori le ore della forma coi colpi piu' grossi (GROSSI=1) e leggerle una per una.
+SEGUITO (18/12, Edu: "Ok procedi"; qmdj_lavoro/zf_dipan2.js): il verso dell'ora che clasha lo ZFdp (521 ore, sei anni). La forma cade quasi solo nelle ore dalle 09 GMT in poi (per costruzione: lo stelo
+che clasha il Commander sta 3 steli dopo). Verso contro "la carta dice segue / non segue" (bilancia della carta senza ore e senza Lio): tutte le ore 53% · 47% col trend se la carta dice segue, 48% · 44% se
+dice non segue: debole. Movimento gia' fatto prima dell'ora: non separa (53/52 · 39/48). Porta Death sullo ZF: 36% · 63%, non regge. PER I COLPI GROSSI (30+ pip nell'ora, tutti gli anni): carta segue ->
+19 col trend / 9 contro; carta non segue -> 6 col trend / 10 contro: 29 su 44 (66%) nel verso che la carta gia' diceva. Per stelo: ora Ren con carta non segue 34% col trend, media -6,5 pip su 42 (il tipo
+di USDJPY 17/12); ora Xin con carta segue 61%, media +8,0 su 41; Geng 63% col trend comunque. Colpi piu' grossi contro il trend: quattro ore Ren Wu (GBPUSD e AUDUSD 27/05/2020, EURGBP 29/09/2022,
+GBPUSD 08/12/2020), tutte con la carta che diceva non segue. LETTURA DI CLAUDE (da validare): l'ora non da' il verso, ACCELERA quello della carta (come la dottrina di Edu del 28/10: "quando l'ora colpisce
+il Commander il trend accelera"). Campioni piccoli. Proposta a Edu: segnarla come ora d'ingresso nel verso della carta, senza voto. NON CABLATO.
