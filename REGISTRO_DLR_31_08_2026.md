@@ -2332,3 +2332,11 @@ guardano la carta intera (ZF forte, cosa fa lo stelo del giorno, il segnale dell
 Edu sulle ore con l'esito (18/12 EURUSD Jia Wu: verso giusto, 12 pip); 3) portargli una per una le carte dove l'ora propria del Commander con ZF timely e' andata CONTRO, per trovare la condizione che manca.
 EDU (18/12): "Ok fai come hai detto" (le ore col verso atteso in ogni scheda del mattino; registro delle sue previsioni; carte dell'ora propria del Commander andate contro, una per volta).
 FATTO: PREVISIONI_ORE_EDU.md; tolta l'etichetta bloccataMese (qmdj_ore.js); RIPARTENZA S110.
+S111 (18/12, 13:52 GMT), EURUSD 18/12/2026: ora Yi Wei (13-15 GMT) in corso, 14 pip col trend SHORT (1,07049 -> 1,06913, minimo 1,06893); lo SHORT a mano di Edu (ticket 250693495, circa 1,0717) a circa +25 pip.
+EDU (18/12, 13:56 GMT): "Il punto e' un altro: il trigger allo short e' stata proprio l'ora Jia Wu Xin come predetto da me. Quindi dobbiamo cambiare qualcosa nel metodo d'interpretazione e nella seguente azione
+sul cross. Non puoi dirmi: 'ah, ma succede due volte al giorno quindi non conta'". -> L'ora propria del Commander come INNESCO (non solo i pip dentro l'ora: il movimento che parte li' e prosegue dopo).
+MISURA (qmdj_lavoro/ora_commander2.js; la lettura intera di Edu tradotta da Claude: carta dice segue + ZF timely non vuoto + prima dell'ora propria un'ora ha gia' fatto 15+ pip col trend e nessuna 15+
+contro; col trend, prima 2024 | dal 2024): nell'ora 45% su 32 | 33% su 16; ora + ora dopo 50% | 50%; fino alle 21 50% | 44%. Con soglia 10: nell'ora 45% su 31 | 54% su 30; fino alle 21 58% | 43%.
+Ora propria, tutte: 52% | 51%. Segue + ZF forte + NESSUN segnale prima: 53% su 60 | 64% su 87 nell'ora. NIENTE REGGE nei due periodi. NON e' la lettura di Edu che non vale (detta prima, giusta nel verso e
+come innesco): e' la traduzione di Claude ("segnale" = pip gia' fatti; "ZF forte" = solo timely e non vuoto) che non prende cio' che lui vede. Non cablato. Da chiedere a Edu: il "segnale" di Ren Chen era
+il prezzo, o il fatto che Chen sta in Xun, il palazzo dello ZF (l'ora attiva lo ZF e il prezzo risponde col trend)?
