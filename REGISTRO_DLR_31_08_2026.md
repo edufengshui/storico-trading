@@ -2251,3 +2251,14 @@ piano 3 mesi (46,80 USD) -> scade intorno al 17/03/2027. Hosting nuovo 6963356 (
 Diario del VPS (Esperti): "LioEA 1.35 avviato. Entrata 1:00 GMT, uscita 21:00 GMT", nessun "AutoTrading spento". Worker /stato-ea: vivo alle 22:50 GMT.
 DA FARE: capire se l'avviso Telegram "EA di Lio FERMO" e' arrivato il 17/12 pomeriggio (Edu non ha risposto); avvisare Edu qualche giorno prima del 17/03/2027; controllare la mattina del 18/12 che
 l'EA abbia aperto i trade alle 01 GMT.
+S110 (18/12), ESITI VERI DEL 17/12 (esiti_ea/2026-12-17.csv; chiusure a mano di Edu alle 22:38 GMT, GBPUSD chiuso dall'EA alle 12:06): USDJPY SHORT 57,7 pip; EURUSD LONG 52,1; AUDUSD LONG 39,6;
+GBPUSD SHORT 20,2; EURJPY LONG 18,8; USDCHF LONG -59,9. Bilancio da 511,09 a 525,53 EUR. Sostituiscono le stime "alle 21 GMT" scritte sopra.
+18/12: l'EA sul VPS rinnovato ha lavorato (GBPUSD SHORT alle 01, AUDUSD LONG alle 05 Xin Mao; USDCHF LONG, NZDUSD SHORT, EURJPY SHORT, USDJPY LONG entrano alle 13 GMT, ora Yi Wei; EURUSD saltato).
+PORTATA (18/12): EURUSD 18/12/2026, qimen (artefatto fb798252-621c-40be-910b-a31b3a7c1cce; seme 107, Wu Xu, yin 4; trend SHORT, Lio SHORT medio, qimen da solo LONG 4 a 3, con Lio pari 4 a 4, EA non
+apre). ZF in Xun (Xin = Jia Wu sopra Wu = Jia Zi, Grass, View), timely, nutrito da Kan (mese Zi, Birth); TY in Dui (Wu sopra Ding, Assistant, Open); Zhi Shi in Qian, TUTTO VUOTO (Xu Hai).
+Lettura di Claude: segue (due voti "non segue" poggiano su Qian vuoto: Zhi Shi opposto e palazzo nemico acceso; clash Zi-Wu dentro Xun come GBPUSD 16/12 ma con gli steli al contrario).
+Ora Ren Chen (07-09 GMT): 19 pip COL trend, mentre il software la segnava contro lo ZF (attiva Qian).
+EDU (18/12, EURUSD 18/12/2026, alle 09:15 GMT, PRIMA dell'ora): "A me sembra che debba seguire il trend. Lo ZF e' forte e l'ora Ren Chen ha dato il segnale. E' quindi probabile che nell'ora Jia Wu Xin si
+assista ad una forte prosecuzione del trend". -> PREVISIONE DI EDU DA VERIFICARE: ora Jia Wu (11-13 GMT), forte prosecuzione SHORT. Il software ha gia' la forma per Jia Wu ("opposta": Xin col
+Commander, Wu clasha Zi nella stella Grass, verso trend) ma la tiene "bloccata dal mese" e in piu' la conta fra le ore che accendono Qian contro lo ZF. NON ha risposto alle due domande (Qian vuoto;
+clash Zi-Wu con Xin sopra Wu): carta APERTA, niente cablato.
