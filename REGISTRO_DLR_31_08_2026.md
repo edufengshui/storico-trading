@@ -2269,3 +2269,9 @@ Ji (Jia Xu) nella terra; Ji e' lo stelo del Commander (che nel cielo sta in Kan)
 palazzo. FORMA NUOVA PER LE ORE (parole di Edu): lo stelo dell'ora sta nel cielo di un palazzo che ha nella terra lo stelo del Commander, e i due si clashano (rami dei loro Jia) -> colpo al Commander.
 Non ha detto altro (ne' sulle tre cose di Claude, ne' se il verso dipende dalla forza dello ZF): DA CABLARE come voce delle ore che pesa con le altre (peso 1, interruttore), SOLO questa forma, e misurare.
 Nota: il software cerca lo stelo del Commander solo nel cielo; nel di pan non lo guarda.
+EDU (18/12, DOTTRINA, dopo USDJPY 17/12 ora Ren Wu): "La dottrina direbbe che il commander nel di pan rappresenterebbe il trend strutturato (il di pan fra le altre cose rappresenta anche il passato), mentre
+il Commander nel Tien Pan rappresenta il suo presente e la sua azione. Anche qui, si puo' ragionare sulla forza di palazzi dove lo ZFdp si trova e trarre conclusioni". -> ZFdp = lo stelo del Commander nel
+di pan: il trend strutturato, il passato. ZF nel tian pan: il presente e l'azione. DA FARE: in ogni scheda qimen scrivere anche dove sta lo ZFdp (palazzo, vuoto o no, timely o no, cosa ha sopra); la forma
+delle ore "stelo dell'ora nel cielo sopra lo ZFdp, coi due che si clashano" (USDJPY 17/12); il ragionamento sulla forza del palazzo dello ZFdp NON e' ancora una regola: portarlo carta per carta.
+Applicazione di Claude (da validare): USDJPY 17/12 ZFdp Ji in Zhen sotto Ren (colpito nell'ora Ren, prezzo al tetto del canale dopo tre mesi di salita: si incrina la struttura). EURUSD 18/12 ZFdp Xin in Kan
+(Geng e Yi sopra, porta Birth, ramo del mese Zi: super timely) -> trend strutturato SHORT forte.
