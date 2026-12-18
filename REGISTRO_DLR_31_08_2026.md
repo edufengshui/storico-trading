@@ -2295,3 +2295,11 @@ Tutti gli anni, 520 ore: la piu' grande 13% (atteso 12%), fra le prime due 26% (
 dal 2024 11% (11%): non regge nei due periodi. Per stelo: ora Ji 17% (atteso 8%) su 83, le altre come il caso. ESITO: DA SOLA la forma NON indica l'ora della botta. Su USDJPY 17/12 nell'ora Ren Wu c'erano
 tre cose insieme (Ren che clasha lo ZFdp in Zhen; ora compatta in Zhen con Wu dentro Hero; Wu che clasha Zi di Kan e autopenalita' con Xin sotto il Commander): DA PROVARE la convergenza di piu' fattori
 sulla stessa ora, non il fattore singolo (Edu 03/12: "una combinazione di fattori"). NON CABLATO.
+EDU (18/12, sui sei cross nuovi): "Rimaniamo sul qimen per i nuovi al momento. Presenta carta". -> sui nuovi si lavora prima il QIMEN (non il LY), carta per carta.
+PORTATA (18/12): EURCAD 09/12/2026, qimen (cross nuovo; seme 154, Ji You, yin 7, giorno Ding Si; trend SHORT, mercato +92 pip contro; qimen SHORT 7 a 1 sbagliato; Lio LONG debole giusto).
+ZF in Qian: Ren (Jia Chen) sopra Ji (Jia Xu), Aggressor, Delusion; triplo clash Chen-Xu; Qian scarico nel mese Zi. TY in Li (Ji sopra Bing, Rest) spento. ZFdp Ren in Zhen sotto Gui e Geng (Shocking).
+View in Kan (Zi nei vuoti del giorno Zi Chou, ma ramo del mese). Ore contro: Jia Chen 16, Yi Si 10, DING WEI 36 (compatta in Kun col DS; per il software "ponte TY -> ZF: segue"), Wu Shen 18, Geng Xu 24.
+Lettura di Claude: non segue perche' lo ZF untimely in autoclash e' depresso (Edu 03/12: "l'autoclash eccita un palazzo timely ma deprime uno untimely"); IL SOFTWARE conta l'autoclash a favore perche'
+confronta lo ZF col TY e non guarda se lo ZF e' timely per conto suo: regola mia incompleta (da correggere dopo la risposta di Edu). NON CHIUSA: l'ora Ding Wei (Ding-Ren lega il Commander? ponte rotto
+da Ding sopra Gui?). Domande poste: Ding Wei; View in Kan con Zi nei vuoti del giorno. Altre carte dei nuovi col qimen molto sbagliato: AUDJPY 01/12 (segue 5, -110), GBPJPY 01/12 (segue 3, -126),
+EURCAD 23/11 (non segue 4, +71), AUDJPY 30/11 (non segue 3, +45), GBPAUD 04/12 (segue 1, -143).
