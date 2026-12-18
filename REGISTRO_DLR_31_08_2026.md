@@ -2316,3 +2316,10 @@ vuoto coi vuoti del giorno (il ramo del mese riempie) non colpisce. EURUSD 18/12
 (nemico_vuoto_on_off.js con FLAG=QMDJ_COLPITO_ZS_VUOTO): cambia 4 · 3 carte in sei anni (prima del 2024 da -70 a +215 pip): rarissimo, neutro o meglio.
 DA FARE (stesso principio, non cablato): cercare le altre voci della bilancia che contano qualcosa che sta in un palazzo tutto vuoto (cavallo postale gia' fatto il 04/12; View vuota: "View in Kan non
 guarda se View e' vuota" e' ancora aperto) e portarle a Edu una per una.
+ESITO ORA JIA WU, EURUSD 18/12/2026 (11-13 GMT): da 1,07178 a 1,07063 = 12 pip COL trend SHORT (la previsione di Edu delle 09:15 GMT: verso giusto, forza media; Ren Chen 19 resta la piu' grossa).
+Dalle 00 GMT alle 13: 24 pip col trend. EDU (18/12, 13:05 GMT): "Negli ultimi minuti dell'ora la candela short si e' accentuata. Dobbiamo trarne delle conseguenze. L'uso dell'ora nella predizione di un
+cross acquista importanza".
+TROVATO NEL CODICE: la forma della dottrina del 28/10 ("l'ora colpisce il Commander": stelo dell'ora = stelo del Commander, ramo opposto o identico; in qmdj_ore.js o.ecc / o.forma, verso "trend") viene
+calcolata ma NON e' fra le forme che segnano le ore ne' che votano (FOR_ORE). Oggi Jia Wu era questa forma ("opposta: Xin col Commander, Wu clasha Zi") e il software non l'ha segnata; in piu' la marcava
+"bloccata dal mese", che e' una prova di Claude non dettata. DA FARE: misurarla come ora d'ingresso nel verso della carta quando lo ZF e' forte (lettura di Edu di oggi: "Lo ZF e' forte ... forte
+prosecuzione del trend") e proporla a Edu; togliere il blocco del mese se non regge.
