@@ -2303,3 +2303,10 @@ Lettura di Claude: non segue perche' lo ZF untimely in autoclash e' depresso (Ed
 confronta lo ZF col TY e non guarda se lo ZF e' timely per conto suo: regola mia incompleta (da correggere dopo la risposta di Edu). NON CHIUSA: l'ora Ding Wei (Ding-Ren lega il Commander? ponte rotto
 da Ding sopra Gui?). Domande poste: Ding Wei; View in Kan con Zi nei vuoti del giorno. Altre carte dei nuovi col qimen molto sbagliato: AUDJPY 01/12 (segue 5, -110), GBPJPY 01/12 (segue 3, -126),
 EURCAD 23/11 (non segue 4, +71), AUDJPY 30/11 (non segue 3, +45), GBPAUD 04/12 (segue 1, -143).
+EDU (18/12, 12:54 GMT, EURUSD 18/12/2026, dal suo grafico; ha aperto a mano uno SHORT 0,01 a circa 1,0717): "Sembra che l'ora Jia Wu Xin in effetti abbia spinto verso il trend. Non in grosso ribasso ma il
+movimento c'e' stato". Ora Jia Wu (11-13 GMT): da 1,07178 a circa 1,0706, circa 11 pip col trend; Ren Chen (07-09) 19 col trend resta l'ora piu' grossa; Gui Si (09-11) ferma. Tutte e due le ore andate col
+trend il software le contava CONTRO lo ZF ("accendono Qian"), ma Qian e' tutto vuoto.
+EDU (18/12): "Cabla la correzione". CABLATO (trading/qmdj.js, qmdj_ore.js, qimen_en.js; copie in archivio; QMDJ_BIL_NEMICO3_VUOTO=false spegne): il voto "il palazzo che controlla lo ZF ospita il giorno ed
+e' attivato da piu' ore -> non segue" NON conta quando quel palazzo e' TUTTO vuoto coi vuoti del giorno (il ramo del mese riempie); resta come nota a peso 0 "ma e' tutto vuoto: non agisce".
+EURUSD 18/12: bilancia del qimen da 4 a 3 "non segue" a 3 a 3, con Lio SHORT 4 a 3. MISURA (qmdj_lavoro/nemico_vuoto_on_off.js, bilancia della carta senza Lio, sopra 10 pip): spento 51,8% · 50,1%,
+acceso 51,6% · 50,4%; cambia 17 · 14 carte in sei anni (prima del 2024 da 79 a -156 pip, dal 2024 da -98 a +142): caso raro, neutro. NON cablato: lo Zhi Shi opposto vuoto (Edu non l'ha detto).
