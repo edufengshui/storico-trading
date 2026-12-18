@@ -2275,3 +2275,10 @@ di pan: il trend strutturato, il passato. ZF nel tian pan: il presente e l'azion
 delle ore "stelo dell'ora nel cielo sopra lo ZFdp, coi due che si clashano" (USDJPY 17/12); il ragionamento sulla forza del palazzo dello ZFdp NON e' ancora una regola: portarlo carta per carta.
 Applicazione di Claude (da validare): USDJPY 17/12 ZFdp Ji in Zhen sotto Ren (colpito nell'ora Ren, prezzo al tetto del canale dopo tre mesi di salita: si incrina la struttura). EURUSD 18/12 ZFdp Xin in Kan
 (Geng e Yi sopra, porta Birth, ramo del mese Zi: super timely) -> trend strutturato SHORT forte.
+MISURA ZFdp (18/12, qmdj_lavoro/zf_dipan.js; Edu: "Puoi anche fare una statistica a riguardo, vediamo cosa esce"; sei anni, nove cross, trend definito, sopra 10 pip; prima 2024 | dal 2024).
+A) segue il trend: tutte 48% su 1.989 | 51% su 1.704. Per forza nel mese del palazzo dello ZFdp (mia traduzione stretta: solo elemento del palazzo contro ramo del mese): forte 48% | 50%, debole 51% | 53%;
+   ZFdp vuoto 46% su 227 | 58% su 185; ZFdp forte e ZF forte 47% | 49%; ZFdp debole e ZF forte 51% | 54%. Stelo che clasha sopra lo ZFdp: 47% su 215 | 51% su 201. NIENTE SEPARA con questa traduzione.
+B) ora il cui stelo sta nel cielo sopra lo ZFdp e lo clasha (forma di USDJPY 17/12; 268 | 253 ore): col trend 50% | 47% (tutte le ore 48% | 48%); ma il movimento medio dell'ora e' piu' grande:
+   15,2 pip contro 12,5 | 11,5 contro 10,5. L'ora MUOVE di piu', il verso non lo da' la mia forza del palazzo (ZFdp forte 55% | 48%, debole 49% | 41%: non regge nei due periodi).
+LIMITE: e' la forma da sola e la forza ridotta al solo elemento del mese (Edu, 03/12: untimely non e' solo quello); non c'e' Death, vuoto, clash interno, prezzo al bordo del canale, il resto della carta.
+NON e' la dottrina che non separa: e' la mia traduzione. NON CABLATO come voto. DA FARE: tirare fuori le ore della forma coi colpi piu' grossi (GROSSI=1) e leggerle una per una.
