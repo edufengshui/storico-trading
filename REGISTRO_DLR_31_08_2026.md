@@ -2399,3 +2399,7 @@ autoTYgenera, sollecitaZF, completoTYgenera, portatoZF, ponteNemicoZF) ma lascia
 LETTURA DI CLAUDE (da proporre a Edu): col principio di oggi l'ora che attiva o colpisce il Commander NON ha un verso suo: accelera il verso della carta (GBPUSD e USDCHF 14/10/2026, stessa ora Jia Wu, una
 contro e una con). Nel software le forme hanno un verso fisso "segue/non segue": da cambiare in "ora d'innesco, verso = quello della carta" per le forme di attivazione del Commander. Il collo di bottiglia
 resta il verso della carta (la bilancia da sola fa circa 51%).
+EDU (18/12, 16:25 GMT, alla proposta "le forme del Commander diventano ora d'innesco nel verso della carta"): "Si', ma non solo verso il Commander e ando' verso il trend, ma anche l'opposto, verso il TY o
+contro il trend. Il motivo e' che vogliamo capire il punto di entrata nel trade, come ho fatto oggi io con Jia Wu Xin o tu con Yi Wei". -> APPROVATO: l'ora d'innesco vale nei DUE versi: ore che attivano
+il Commander / lo ZF quando la carta dice segue (entrata col trend) E ore che attivano il TY o colpiscono lo ZF quando la carta dice non segue (entrata contro il trend). SCOPO: trovare il PUNTO DI
+ENTRATA nel trade. DA FARE nella chat nuova (S112): NON FATTO in S111.
