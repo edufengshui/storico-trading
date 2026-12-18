@@ -31,3 +31,4 @@ for(const k of ['trend','carta']){ console.log('\n=== verso contato: '+(k==='tre
 console.log('\n=== SOLO L\'ORA PROPRIA DEL COMMANDER (l\'ora Jia che il Commander porta: es. Jia Wu con Xin) ===');
 for(const k of ['trend','carta']){ console.log(k==='trend'?'col trend':'nel verso della carta'); riga('  ora propria',r=>r.propria,k); riga('  ora propria, ZF timely non vuoto',r=>r.propria&&r.timely&&!r.vuoto,k); riga('  ora propria, ZF non timely',r=>r.propria&&!r.timely,k); riga('  ora propria, ZF vuoto',r=>r.propria&&r.vuoto,k);
   for(const g of [7,9,11,13,15,17]) riga('  ora propria alle '+g+' GMT',r=>r.propria&&r.g===g,k); }
+if(process.env.ELENCO) for(const r of R.filter(r=>r.propria&&r.timely&&!r.vuoto&&r.m<=-35&&r.x.date>='2024').sort((a,b)=>a.m-b.m).slice(0,14)) console.log('CONTRO',r.x.date,r.x.cross,'trend',r.x.trend,r.g+' GMT','ora',r.m,'fino alle 21',r.f,'carta',r.bil,r.forma);

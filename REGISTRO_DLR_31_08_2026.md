@@ -2330,3 +2330,5 @@ CORREZIONE A QUANTO DETTO A EDU: "bloccata dal mese" e' solo un'etichetta, non s
 perche' non e' in FOR_ORE, non per il blocco. DECISIONE: NON accesa come regola meccanica. E' la mia traduzione a essere larga: le letture di Edu sulle ore (EURUSD 05/10, GBPUSD 14/10, EURUSD 18/12)
 guardano la carta intera (ZF forte, cosa fa lo stelo del giorno, il segnale dell'ora prima). DA FARE: 1) in ogni scheda del mattino le ore col verso atteso scritto PRIMA; 2) registro delle previsioni di
 Edu sulle ore con l'esito (18/12 EURUSD Jia Wu: verso giusto, 12 pip); 3) portargli una per una le carte dove l'ora propria del Commander con ZF timely e' andata CONTRO, per trovare la condizione che manca.
+EDU (18/12): "Ok fai come hai detto" (le ore col verso atteso in ogni scheda del mattino; registro delle sue previsioni; carte dell'ora propria del Commander andate contro, una per volta).
+FATTO: PREVISIONI_ORE_EDU.md; tolta l'etichetta bloccataMese (qmdj_ore.js); RIPARTENZA S110.
