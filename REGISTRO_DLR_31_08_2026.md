@@ -2362,3 +2362,11 @@ in Kan vuoto ancora contato: punto aperto).
 MISURA (qmdj_lavoro/attiva_zf_fronte.js; sei anni, nove cross, trend definito; prima 2024 | dal 2024): 183 | 153 ore (una ogni 14 giornate circa). Col trend nell'ora: 52% | 53%; quando l'ora fa 10+
 pip: 59% su 87 | 61% su 44; dall'ora alle 21 GMT: 55% | 56%. E' l'ora piu' grossa della giornata 12% | 12% (come il caso). Regge nei due periodi come verso; non dice che sara' l'ora della botta.
 Ore della forma andate forte CONTRO (da leggere una per una): EURJPY 19/08/2024 Bing Yin (114 contro), USDJPY 21/03/2023 Wu Shen (59), EURJPY 01/08/2025 Bing Shen (55), USDJPY 04/11/2020 Ji Chou (54).
+EDU (18/12, 14:55 GMT, alla domanda se il voto "lo Zhi Shi genera il TY" va tolto quando lo Zhi Shi sta in un palazzo tutto vuoto, USDCAD 07/10/2026): "Certo, se e' vuoto non conta per niente se lo ZS e'
+untimely, conta un po' se e' timely". -> PRECISA il principio del mattino ("e' vuoto e basta"): il vuoto toglie tutto solo a chi e' untimely; a chi e' timely lascia un po' di peso.
+CABLATO (S111, trading/qmdj.js, qimen_en.js; copie in archivio; QMDJ_BIL_ZS_VUOTO=false rimette il voto pieno): voce "Zhi Shi genera TY" con lo Zhi Shi in un palazzo TUTTO vuoto coi vuoti del giorno (il
+ramo del mese riempie): untimely -> peso 0 (resta come nota); timely (stesso elemento del mese o generato dal mese) -> peso 0,5 ("un po'" tradotto da Claude in meta': QMDJ_BIL_ZS_VUOTO_TIMELY_PESO).
+USDCAD 07/10/2026: Kan nel mese You e' timely -> il voto pesa 0,5; bilancia da 4 a 3 a 3,5 a 3, ancora "non segue" di mezzo punto. MISURA (nemico_vuoto_on_off.js, FLAG=QMDJ_BIL_ZS_VUOTO): cambia 4 | 4
+carte in sei anni (peggio su quelle: da +77 a -100 | da 0 a -79 pip): rarissimo, campione nullo.
+NON TOCCATO (da chiedere): la regola si'/no "palazzo colpito (clash interno + Zhi Shi nel palazzo opposto)" cablata stamattina toglie lo Zhi Shi vuoto SEMPRE, anche timely; con la precisazione di Edu
+lo Zhi Shi vuoto ma timely dovrebbe contare "un po'", ma li' non c'e' un mezzo peso.
