@@ -2310,3 +2310,9 @@ EDU (18/12): "Cabla la correzione". CABLATO (trading/qmdj.js, qmdj_ore.js, qimen
 e' attivato da piu' ore -> non segue" NON conta quando quel palazzo e' TUTTO vuoto coi vuoti del giorno (il ramo del mese riempie); resta come nota a peso 0 "ma e' tutto vuoto: non agisce".
 EURUSD 18/12: bilancia del qimen da 4 a 3 "non segue" a 3 a 3, con Lio SHORT 4 a 3. MISURA (qmdj_lavoro/nemico_vuoto_on_off.js, bilancia della carta senza Lio, sopra 10 pip): spento 51,8% · 50,1%,
 acceso 51,6% · 50,4%; cambia 17 · 14 carte in sei anni (prima del 2024 da 79 a -156 pip, dal 2024 da -98 a +142): caso raro, neutro. NON cablato: lo Zhi Shi opposto vuoto (Edu non l'ha detto).
+EDU (18/12, alla domanda se anche lo Zhi Shi in un palazzo vuoto smette di valere come "Zhi Shi opposto"): "Se e' vuoto anche il ZS, e' vuoto e basta". PRINCIPIO: cio' che sta in un palazzo vuoto e' vuoto,
+qualunque cosa sia. CABLATO (trading/qmdj.js, copia in archivio; QMDJ_COLPITO_ZS_VUOTO=false spegne): nel "palazzo colpito (clash interno + Zhi Shi nel palazzo opposto)" lo Zhi Shi in un palazzo TUTTO
+vuoto coi vuoti del giorno (il ramo del mese riempie) non colpisce. EURUSD 18/12: la bilancia del qimen ora dice SEGUE (carta 2 a 1; coi voti di prezzo 4 a 2), SHORT, con Lio. MISURA
+(nemico_vuoto_on_off.js con FLAG=QMDJ_COLPITO_ZS_VUOTO): cambia 4 · 3 carte in sei anni (prima del 2024 da -70 a +215 pip): rarissimo, neutro o meglio.
+DA FARE (stesso principio, non cablato): cercare le altre voci della bilancia che contano qualcosa che sta in un palazzo tutto vuoto (cavallo postale gia' fatto il 04/12; View vuota: "View in Kan non
+guarda se View e' vuota" e' ancora aperto) e portarle a Edu una per una.

@@ -14,7 +14,7 @@ for(const x of D){ const B=idx[x.cross+'|'+x.date]; if(!B||!B[0]||!B[1]||!(B[20]
   const seed=parseInt(f3(B[0].o),10); if(!seed) continue; const p=x.date.split('-').map(Number), pip=x.cross.includes('JPY')?0.01:0.0001, sg=x.trend==='LONG'?1:-1;
   const mv=Math.round(((B[20]||B[21]).c-B[1].o)/pip*sg); if(Math.abs(mv)<10) continue;
   let c; try{ c=Q.oraria(Date.UTC(p[0],p[1]-1,p[2]),BR[((seed-1)%12+12)%12]); }catch(e){ continue; } if(!c) continue; let a,b;
-  try{ global.QMDJ_BIL_NEMICO3_VUOTO=false; a=verd(c,x.trend,sg); global.QMDJ_BIL_NEMICO3_VUOTO=undefined; b=verd(c,x.trend,sg); }catch(e){ continue; }
+  try{ global[process.env.FLAG||"QMDJ_BIL_NEMICO3_VUOTO"]=false; a=verd(c,x.trend,sg); global[process.env.FLAG||"QMDJ_BIL_NEMICO3_VUOTO"]=undefined; b=verd(c,x.trend,sg); }catch(e){ continue; }
   R.push({per:x.date<'2024'?'prima':'dopo',mv,a,b,x}); }
 const sc=(l,k)=>{ const d=l.filter(r=>r[k]!==0); const w=d.filter(r=>r[k]*r.mv>0).length; return (d.length?(100*w/d.length).toFixed(1):'-')+'% su '+d.length+' ('+d.reduce((s,r)=>s+r[k]*r.mv,0)+' pip)'; };
 for(const per of ['prima','dopo']){ const l=R.filter(r=>r.per===per), ch=l.filter(r=>r.a!==r.b); console.log(per, '| spento', sc(l,'a'), '| acceso', sc(l,'b'), '| carte cambiate', ch.length, ': prima', sc(ch,'a'), '-> dopo', sc(ch,'b')); }
