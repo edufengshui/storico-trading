@@ -312,6 +312,9 @@ async function main() {
   if (!process.argv[2] && !weekend) {
     try { await confronto(feed); } catch (e) { console.log('CONFRONTO FALLITO: ' + e.message); }
   }
+  // S112 (18/12/2026, Edu: "Si"): CROSS OSSERVATI (GBPJPY, GBPAUD: quelli che si muovono di piu' in ogni sessione). Qimen della carta scritto ogni
+  // notte in osservati_live.json con l'esito del giorno prima. In fondo a tutto: non tocca registro, segnali ne' EA; se fallisce si va avanti.
+  if (!weekend && !process.argv[2]) { try { await require(path.join(DIR, 'osservati.js')).aggiorna(feed.date, DIR, WORKER_URL); } catch (e) { console.log('OSSERVATI FALLITI: ' + e.message); } }
   console.log('feed ' + feed.date + ' · proposti ' + oggi.length + ' · esiti compilati ' + auto.scritti + ' · persi in elenco ' + out.length);
 }
 // S84 (01/12/2026): le ultime barre orarie (72 ore) di ogni cross dentro orario_live.json, PRIMA dei conti della notte.

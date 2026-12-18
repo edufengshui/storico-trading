@@ -2424,3 +2424,13 @@ ZF in Xun: Xin sopra Wu, View, timely). Ore: Ren Chen 壬辰 (07-09) 21 COL tren
 Birth) genera lo ZF; Zhi Shi in Kun; DS Xin = stelo del Commander, in Xun; ZFdp Xin nella terra di Dui sotto Ren (stelo di mese e anno), col ramo del giorno You; cavallo Hai in Qian (non vuoto).
 Differenze viste da Claude (da validare): 1) il clash Zi-Wu dentro Xun non sta nel bazi (c'e' Zi, vuoto del giorno, non c'e' Wu); 2) Qian pieno col cavallo postale che clasha Si; 3) giorno Xin You
 tutto in Dui nel di pan con lo ZFdp sotto Ren, e Ren Chen ha lo stelo nel cielo di Dui; 4) TY in Kan invece che in Dui. Domanda posta: cosa dice che in Jia Wu il Commander viene colpito invece di partire?
+EDU (18/12, 18:23 GMT): "Poiche' la giornata di oggi si chiude con poco guadagno, i cross si sono mossi poco, ci serve di inserire almeno uno dei cross che si muovono di piu' in ogni sessione".
+MISURA (S112, 2026, lun-ven, movimento medio assoluto in pip: giornata 01-21 | Asia 00-07 | Europa 07-13 | USA 13-21): GBPJPY 64 | 31 | 37 | 38; GBPAUD 53 | 30 | 28 | 31; EURJPY 51 | 25 | 30 | 29;
+USDJPY 48 | 24 | 26 | 28; EURAUD 46 | 27 | 23 | 28; AUDJPY 44 | 26 | 21 | 25; GBPUSD 40 | 15 | 22 | 27; CADJPY 34; EURCAD 31; EURUSD 31 | 12 | 18 | 22; USDCAD 29; USDCHF 28; AUDUSD 27; NZDUSD 25; EURGBP 12.
+In soldi a parita' di lotto (stima di Claude coi cambi del 18/12, $ al giorno con 0,01): GBPJPY 4,0 = GBPUSD 4,0; GBPAUD 3,4; EURJPY 3,2; USDCHF 3,2; EURUSD 3,1. Il vantaggio vero dei nuovi e' la
+sessione asiatica. Il verso sui nuovi non c'e' ancora (S109: Lio 50%, qimen 49,8%, DLR 50,8%; GBPJPY fra i peggiori, GBPAUD e EURAUD fra i migliori).
+EDU (18/12, 18:25 GMT, alla proposta "GBPJPY e GBPAUD nella raccolta della notte come osservati, senza tradarli"): "Si".
+FATTO (S112): osservati.js + aggancio in fondo a raccolta_notturna.js (dopo segnali e registro; OSSERVATI=no spegne, OSSERVATI=A,B cambia l'elenco). Ogni notte lun-ven: una chiamata /page (1.500 barre)
+per cross, trend EMA come nel backtest (chiusure delle 21 GMT), seme dalle 00 GMT, qimen della carta da sola (Q.bilancia e Q.oreCarta: senza Lio, contatore dei pip, canale, fila), scritto UNA volta in
+osservati_live.json; la notte dopo l'esito (01 -> 21 GMT: mossa, col_trend, qimen_pip). NON entra in registro, segnali, EA, app. Provato senza rete sullo storico (15-17/12). PRIMA RACCOLTA VERA: notte
+del 21/12 (controllare il log "osservati:" e il file). Non provato dal vivo contro il Worker.
