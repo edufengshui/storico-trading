@@ -1,0 +1,96 @@
+{
+ "2026-12-18": [
+  {
+   "cross": "GBPJPY",
+   "seed": 206,
+   "apertura": 206.58562,
+   "trend": "SHORT",
+   "consolidato": false,
+   "durata": 6,
+   "ema_pip": 28.3,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": true,
+   "long": 2,
+   "short": 3,
+   "voci": [
+    "SHORT 1 | ZFTY: il TY controlla lo ZF (反侮) -> segue",
+    "LONG 1 | penalita' nel palazzo dello ZF (Zhen): Geng sopra Ji -> lo ZF e' affetto, non segue",
+    "SHORT 1 | porta Death nel palazzo del TY (Qian): non porta benefici, il TY e' indebolito -> segue",
+    "LONG 0 | View in Dui: il cross tende a salire — ma View e' indebolita, non spinge",
+    "- | contro View: clash interno nel suo palazzo",
+    "- | contro View: Dui e' debole nel mese",
+    "LONG 1 | il cavallo postale (Shen) da Kun genera il TY -> non segue",
+    "SHORT 1 | ora del seme 己丑: autoclash dello ZF: lo ZF pesa piu' del TY nel mese, autoclash del TY: lo ZF pesa piu' del TY nel mese -> segue",
+    "- | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 己丑, 辛卯, 乙未, 丙申, ma e' tutto vuoto: non agisce",
+    "- | ore della carta: ora nel palazzo della data che drena lo ZF (甲午), stelo dell'ora nel cielo dello ZF e ramo dentro la sua stella: lo ZF e' attivato (乙未) -> si annullano"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 11,
+     "pilastro": "甲午",
+     "segue": false,
+     "forme": [
+      "ora nel palazzo della data che drena lo ZF"
+     ]
+    },
+    {
+     "ora_gmt": 13,
+     "pilastro": "乙未",
+     "segue": true,
+     "forme": [
+      "stelo dell'ora nel cielo dello ZF e ramo dentro la sua stella: lo ZF e' attivato"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "己丑",
+   "giorno": "丙寅"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 198,
+   "apertura": 1.98455,
+   "trend": "LONG",
+   "consolidato": true,
+   "durata": 10,
+   "ema_pip": 2.6,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": false,
+   "long": 3,
+   "short": 4,
+   "voci": [
+    "LONG 1 | ZFTY: ZF e TY paralleli in Gen e Kun: Gen avrebbe la stagione ma disperde il Qi attivo (clash nel palazzo e nel tian pan): parita', vince il Dun che porta piu' data, Yang Dun (Gen) (ZF: segue) -> segue",
+    "SHORT 1 | DsHs (ZF e TY paralleli): il giorno controlla l'ora · ponte Commander: passamano, vince l'ora -> non segue",
+    "SHORT 1 | lo stelo del Commander (Geng) clasha il suo palazzo (Gen): lo ZF ha meno energia ",
+    "LONG 1 | porta Death nel palazzo del TY (Kun): non porta benefici, il TY e' indebolito -> segue",
+    "- | fan yin di sole stelle e steli: il cross balla, non dice il verso",
+    "SHORT 1 | il cavallo postale (Shen) sta nel palazzo del TY (Kun), ZF e TY pesano uguale: decide il cavallo -> non segue",
+    "SHORT 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 壬辰, 癸巳, 丙申 -> non segue",
+    "LONG 1 | ore della carta: ora nel palazzo di fronte allo ZF, stelo nella terra e ramo dentro la stella: attiva lo ZF (庚寅), autoclash contro il TY con lo stelo combinato di fronte (乙未), stelo dell'ora nel cielo dello ZF e ramo dentro la sua stella: lo ZF e' attivato (乙未) -> segue"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 3,
+     "pilastro": "庚寅",
+     "segue": true,
+     "forme": [
+      "ora nel palazzo di fronte allo ZF, stelo nella terra e ramo dentro la stella: attiva lo ZF"
+     ]
+    },
+    {
+     "ora_gmt": 13,
+     "pilastro": "乙未",
+     "segue": true,
+     "forme": [
+      "stelo dell'ora nel cielo dello ZF e ramo dentro la sua stella: lo ZF e' attivato"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "癸巳",
+   "giorno": "丙寅"
+  }
+ ]
+}

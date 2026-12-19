@@ -13395,6 +13395,16 @@
      "seme": false,
      "timely": true,
      "stato": "misto"
+    },
+    "ea": {
+     "verso": "SHORT",
+     "lotti": 0.01,
+     "entrata": "01:00",
+     "prezzoEntrata": 1.27959,
+     "uscita": "21:00",
+     "prezzoUscita": 1.27666,
+     "pip": 29.3,
+     "profitto": 2.75
     }
    },
    {
@@ -13531,6 +13541,16 @@
      "seme": false,
      "timely": false,
      "stato": "scoperto"
+    },
+    "ea": {
+     "verso": "LONG",
+     "lotti": 0.01,
+     "entrata": "13:00",
+     "prezzoEntrata": 161.513,
+     "uscita": "21:00",
+     "prezzoUscita": 161.855,
+     "pip": 34.2,
+     "profitto": 1.98
     }
    },
    {
@@ -13693,6 +13713,16 @@
      "seme": false,
      "timely": true,
      "stato": "misto"
+    },
+    "ea": {
+     "verso": "LONG",
+     "lotti": 0.01,
+     "entrata": "05:00",
+     "prezzoEntrata": 0.64651,
+     "uscita": "21:00",
+     "prezzoUscita": 0.64605,
+     "pip": -4.6,
+     "profitto": -0.43
     }
    }
   ]
