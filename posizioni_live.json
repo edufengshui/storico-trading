@@ -675,78 +675,78 @@
   }
  },
  "2026-12-18": {
-  "letto": "2026-12-19T05:44:35.488Z",
+  "letto": "2026-12-20T05:40:08.961Z",
   "EURUSD": {
    "long": 78,
    "short": 22,
-   "pos_long": 24202,
-   "pos_short": 6979,
+   "pos_long": 24289,
+   "pos_short": 6986,
    "prezzo_long": 1.1169,
-   "prezzo_short": 1.0809
+   "prezzo_short": 1.081
   },
   "GBPUSD": {
    "long": 73,
    "short": 27,
-   "pos_long": 11094,
-   "pos_short": 4535,
+   "pos_long": 11161,
+   "pos_short": 4540,
    "prezzo_long": 1.3202,
-   "prezzo_short": 1.2775
+   "prezzo_short": 1.2777
   },
   "USDJPY": {
    "long": 25,
    "short": 75,
-   "pos_long": 1929,
-   "pos_short": 3230,
-   "prezzo_long": 160.5892,
-   "prezzo_short": 157.7989
+   "pos_long": 1925,
+   "pos_short": 3241,
+   "prezzo_long": 160.5874,
+   "prezzo_short": 157.799
   },
   "USDCAD": {
    "long": 19,
    "short": 81,
-   "pos_long": 947,
-   "pos_short": 3681,
-   "prezzo_long": 1.4312,
-   "prezzo_short": 1.4115
+   "pos_long": 958,
+   "pos_short": 3691,
+   "prezzo_long": 1.431,
+   "prezzo_short": 1.4114
   },
   "EURJPY": {
    "long": 65,
    "short": 35,
-   "pos_long": 2054,
-   "pos_short": 787,
-   "prezzo_long": 177.7794,
-   "prezzo_short": 164.9354
+   "pos_long": 2057,
+   "pos_short": 786,
+   "prezzo_long": 177.7739,
+   "prezzo_short": 164.9254
   },
   "AUDUSD": {
    "long": 82,
    "short": 18,
-   "pos_long": 6243,
-   "pos_short": 1859,
+   "pos_long": 6252,
+   "pos_short": 1856,
    "prezzo_long": 0.676,
    "prezzo_short": 0.6478
   },
   "EURGBP": {
    "long": 85,
    "short": 15,
-   "pos_long": 5152,
-   "pos_short": 919,
+   "pos_long": 5176,
+   "pos_short": 918,
    "prezzo_long": 0.8467,
    "prezzo_short": 0.8371
   },
   "NZDUSD": {
    "long": 90,
    "short": 10,
-   "pos_long": 3854,
-   "pos_short": 562,
-   "prezzo_long": 0.5627,
-   "prezzo_short": 0.5444
+   "pos_long": 3866,
+   "pos_short": 565,
+   "prezzo_long": 0.5626,
+   "prezzo_short": 0.5445
   },
   "USDCHF": {
    "long": 30,
    "short": 70,
-   "pos_long": 1174,
-   "pos_short": 2786,
-   "prezzo_long": 0.8672,
-   "prezzo_short": 0.8431
+   "pos_long": 1187,
+   "pos_short": 2796,
+   "prezzo_long": 0.8673,
+   "prezzo_short": 0.8432
   }
  }
 }
