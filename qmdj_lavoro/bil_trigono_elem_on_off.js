@@ -5,8 +5,8 @@ const Q=require('/home/claude/trading/qmdj.js'), fs=require('fs'), BR='子丑寅
 const H=JSON.parse(fs.readFileSync(__dirname+'/../full1h.json')).crosses, D=JSON.parse(fs.readFileSync('/tmp/dump.json')).filter(x=>x.trend&&x.real);
 const f3=p=>{const s=String(p).replace(/[^0-9]/g,'').replace(/^0+/,'');return s.slice(0,Math.abs(Number(p))<1?2:3);};
 const idx={}; for(const c in H) for(const b of H[c]) ((idx[c+'|'+b.t.slice(0,10)])||(idx[c+'|'+b.t.slice(0,10)]={}))[+b.t.slice(11,13)]=b;
-const F=['QMDJ_BIL_TRIGONO_ELEM','QMDJ_BIL_TRIGONO_DI2'];
-const MOD={'vecchia':{QMDJ_BIL_TRIGONO_ELEM:true,QMDJ_BIL_TRIGONO_DI2:false},'nuova (timely + stelo del centro)':{},'tutti i trigoni':{QMDJ_BIL_TRIGONO_ELEM:'tutti'}};
+const F=['QMDJ_BIL_TRIGONO_ELEM','QMDJ_BIL_TRIGONO_DI2','QMDJ_BIL_TRIGONO_GENG'];
+const MOD={'vecchia':{QMDJ_BIL_TRIGONO_ELEM:true,QMDJ_BIL_TRIGONO_DI2:false,QMDJ_BIL_TRIGONO_GENG:false},'senza Geng assorbito':{QMDJ_BIL_TRIGONO_GENG:false},'nuova (tutto acceso)':{}};
 const R={};
 for(const x of D){ const B=idx[x.cross+'|'+x.date]; if(!B||!B[0]||!B[21]) continue; const seed=parseInt(f3(B[0].o),10); if(!seed) continue; const p=x.date.split('-').map(Number);
   const pip=x.cross.includes('JPY')?0.01:0.0001; if(Math.abs(B[21].c-B[0].o)/pip<10) continue; const per=x.date<'2024'?'prima':'dopo';

@@ -1406,11 +1406,15 @@
     // Trigono completo (rami di steli, porta e stella) in un palazzo: la porta Death che porta un ramo del trigono non vota piu' (sul TY e sullo ZF),
     // e nemmeno l'autopenalita' del TY se il suo ramo (Chen) e' nel trigono. Le altre configurazioni ("eccetera") si aggiungono carta per carta.
     // QMDJ_BIL_TRIGONO_SPARISCE=false spegne.
-    if (W.QMDJ_BIL_TRIGONO_SPARISCE !== false && W.QMDJ_BIL_S107 !== false && zf) { var tri7 = function (q) { var b = rami3(c, q), T = ['申子辰', '亥卯未', '寅午戌', '巳酉丑'], i; for (i = 0; i < 4; i++) if (b[T[i][0]] && b[T[i][1]] && b[T[i][2]]) return T[i]; return null; },
+    if (W.QMDJ_BIL_TRIGONO_SPARISCE !== false && W.QMDJ_BIL_S107 !== false && zf) { var tri7 = function (q) { var b = rami3(c, q), T = ['申子辰', '亥卯未', '寅午戌', '巳酉丑'], i; if (W.QMDJ_BIL_TRIGONO_DI2 !== false && c.palaces[q].di2H && YIR[c.palaces[q].di2H]) b[YIR[c.palaces[q].di2H]] = 1; for (i = 0; i < 4; i++) if (b[T[i][0]] && b[T[i][1]] && b[T[i][2]]) return T[i]; return null; },
         tT7 = (ty && ty !== zf) ? tri7(ty) : null, tZ7 = tri7(zf), dth = function (t) { return t && (t.indexOf('未') >= 0 || t.indexOf('申') >= 0); }, PY7 = { '申子辰': 'Shen-Zi-Chen', '亥卯未': 'Hai-Mao-Wei', '寅午戌': 'Yin-Wu-Xu', '巳酉丑': 'Si-You-Chou' };
       for (k = 0; k < voci.length; k++) { var vk = voci[k]; if (!vk.peso) continue;
         if ((vk.k === 'Death TY' || vk.k === 'Death e combinazione TY') && dth(tT7)) { vk.peso = 0; vk.t += ' — ma Death porta un ramo del trigono ' + PY7[tT7] + ' ' + tT7 + ' del palazzo: smette di essere Death, non pesa'; }
         else if (vk.k === 'autopenalita TY' && tT7 && tT7.indexOf('辰') >= 0 && /Chen-Chen/.test(vk.t)) { vk.peso = 0; vk.t += ' — ma Chen entra nel trigono ' + PY7[tT7] + ' ' + tT7 + ' del palazzo: l\'autopenalita\' sparisce, non pesa'; }
+        // S113 (Edu 21/12/2026, GBPUSD 21/12/2026, alla domanda se il trigono assorbe il clash Jia sopra Geng): "Certo te l'avevo gia' detto che quando c'e' un
+        // trigono questo prende il sopravvento sulle altre condizioni". Geng = Jia Shen: se Shen e' nel trigono del palazzo dello ZF, "ZF sopra Geng" non vota.
+        // QMDJ_BIL_TRIGONO_GENG=false spegne.
+        else if (W.QMDJ_BIL_TRIGONO_GENG !== false && vk.k === 'ZF sopra Geng' && tZ7 && tZ7.indexOf('申') >= 0) { vk.peso = 0; vk.t += ' — ma Geng (Jia Shen) entra nel trigono ' + PY7[tZ7] + ' ' + tZ7 + ' del palazzo: il clash sparisce, non pesa'; }
         else if (vk.k === 'Death ZF' && dth(tZ7)) { vk.peso = 0; vk.t += ' — ma Death porta un ramo del trigono ' + PY7[tZ7] + ' ' + tZ7 + ' del palazzo: smette di essere Death, non pesa'; } } }
     var triTY7 = null; if (W.QMDJ_BIL_TRIGONO_VIVO_TY !== false && W.QMDJ_BIL_S107 !== false && zf && ty && ty !== zf) { var br7 = rami3(c, ty), H7 = [['申子辰', 'W', 'acqua'], ['亥卯未', 'L', 'legno'], ['寅午戌', 'F', 'fuoco'], ['巳酉丑', 'M', 'metallo']], h7, mE7 = BEL[c.mese[1]];
       for (h7 = 0; h7 < H7.length; h7++) if (br7[H7[h7][0][0]] && br7[H7[h7][0][1]] && br7[H7[h7][0][2]] && (H7[h7][1] === mE7 || GEN[mE7] === H7[h7][1])) triTY7 = H7[h7][2]; }
