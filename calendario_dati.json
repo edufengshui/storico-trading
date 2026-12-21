@@ -50,7 +50,7 @@
    "titolo": "CPI y/y"
   }
  ],
- "_letto": "2026-12-20T05:40:08.540Z",
+ "_letto": "2026-12-21T00:14:34.404Z",
  "2026-12-15": [
   {
    "ora_gmt": "07:00",
@@ -115,6 +115,18 @@
    "ora_gmt": "13:45",
    "valuta": "EUR",
    "titolo": "ECB Press Conference"
+  }
+ ],
+ "2026-12-23": [
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "Core PCE Price Index m/m"
+  },
+  {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "Final GDP q/q"
   }
  ]
 }

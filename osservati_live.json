@@ -43,7 +43,11 @@
      ]
     }
    ],
-   "esito": null,
+   "esito": {
+    "mossa": 18,
+    "col_trend": -18,
+    "qimen_pip": -18
+   },
    "ora_seme": "己丑",
    "giorno": "丙寅"
   },
@@ -88,9 +92,70 @@
      ]
     }
    ],
-   "esito": null,
+   "esito": {
+    "mossa": -67.9,
+    "col_trend": -67.9,
+    "qimen_pip": 67.9
+   },
    "ora_seme": "癸巳",
    "giorno": "丙寅"
+  }
+ ],
+ "2026-12-21": [
+  {
+   "cross": "GBPJPY",
+   "seed": 206,
+   "apertura": 206.70269,
+   "trend": "SHORT",
+   "consolidato": false,
+   "durata": 7,
+   "ema_pip": 23.5,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 3,
+   "short": 2,
+   "voci": [
+    "SHORT 1 | ZFTY: il TY genera lo ZF -> segue",
+    "LONG 1 | ZFTY: View clasha il trend -> non segue",
+    "SHORT 1 | ora del seme 乙丑: compatta nello ZF -> segue",
+    "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 乙丑, 丙寅, 丁卯, 己巳, 壬申 -> non segue",
+    "LONG 1 | ore della carta: ora di fronte nutrita dal TY attacca lo ZF (壬申) -> non segue"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 15,
+     "pilastro": "壬申",
+     "segue": false,
+     "forme": [
+      "ora di fronte nutrita dal TY attacca lo ZF"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "乙丑",
+   "giorno": "己巳"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 197,
+   "apertura": 1.97742,
+   "trend": "SHORT",
+   "consolidato": false,
+   "durata": 1,
+   "ema_pip": 8,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": true,
+   "long": 0,
+   "short": 1,
+   "voci": [
+    "SHORT 1 | la porta View in Kan: nel trading significa short"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "戊辰",
+   "giorno": "己巳"
   }
  ]
 }

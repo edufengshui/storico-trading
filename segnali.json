@@ -1,6 +1,6 @@
 {
- "data": "2026-12-18",
- "generato": "2026-12-20T05:40:08.549Z",
+ "data": "2026-12-21",
+ "generato": "2026-12-21T00:14:34.412Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "dato_usa": null,
@@ -12,48 +12,54 @@
  "ribalta_attivo": false,
  "trades": [
   {
-   "cross": "USDCHF",
+   "cross": "EURUSD",
    "dir": "LONG",
-   "forza": "forte",
-   "forza_lio": "forte",
+   "forza": "media",
+   "forza_lio": "media",
    "qmdj": "accordo",
+   "motivo": "trend molto forte: forza 20.2 oltre 12 — il qimen conferma Lio",
    "seconda": {
-    "livello": 0.86573,
-    "pip": 11.2,
+    "livello": 1.06672,
+    "pip": 12.1,
     "dalle_gmt": "02:00",
     "entro_gmt": "07:00",
     "lotti": 0.01
    },
-   "ora_gmt": 13,
-   "ingresso": "prima ora segnata col verso del trade: 乙未 13 GMT"
+   "ora_gmt": 17,
+   "ingresso": "prima ora segnata col verso del trade: 癸酉 17 GMT"
+  },
+  {
+   "cross": "USDCHF",
+   "dir": "LONG",
+   "forza": "forte-lotto-minimo",
+   "forza_lio": "forte",
+   "qmdj": "muto",
+   "seconda": {
+    "livello": 0.86738,
+    "pip": 11.1,
+    "dalle_gmt": "02:00",
+    "entro_gmt": "07:00",
+    "lotti": 0.01
+   },
+   "ora_gmt": 1,
+   "ingresso": "ora segnata contro il trade (壬申 15 GMT) ma ZF misto (seme con lo ZF, palazzo untimely: caso non detto, da leggere): 01 GMT",
+   "misto": true
   },
   {
    "cross": "NZDUSD",
    "dir": "SHORT",
    "forza": "qimen",
-   "forza_lio": "media",
-   "qmdj": "decide",
-   "origine": "qimen-forza",
-   "lio": "LONG",
-   "motivo": "trend molto forte: forza 15.9 oltre 12",
-   "ora_gmt": 13,
-   "ingresso": "prima ora segnata col verso del trade: 乙未 13 GMT"
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "SHORT",
-   "forza": "qimen",
    "forza_lio": "forte",
    "qmdj": "decide",
    "origine": "qimen-forza",
    "lio": "LONG",
-   "motivo": "trend molto forte: forza 15.2 oltre 12",
-   "ora_gmt": 13,
-   "ingresso": "prima ora segnata col verso del trade: 乙未 13 GMT"
+   "motivo": "trend molto forte: forza 15.8 oltre 12",
+   "ora_gmt": 1,
+   "ingresso": "nessuna ora segnata: 01 GMT"
   },
   {
-   "cross": "GBPUSD",
-   "dir": "SHORT",
+   "cross": "EURJPY",
+   "dir": "LONG",
    "forza": "qimen",
    "forza_lio": "fermo",
    "qmdj": "solo",
@@ -61,74 +67,29 @@
    "scarto": 2,
    "ora_gmt": 1,
    "ingresso": "nessuna ora segnata: 01 GMT"
-  },
-  {
-   "cross": "USDJPY",
-   "dir": "LONG",
-   "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen",
-   "scarto": 1,
-   "ora_gmt": 13,
-   "ingresso": "prima ora segnata col verso del trade: 乙未 13 GMT"
-  },
-  {
-   "cross": "AUDUSD",
-   "dir": "LONG",
-   "forza": "qimen",
-   "forza_lio": "fermo",
-   "qmdj": "solo",
-   "origine": "qimen",
-   "scarto": 1,
-   "ora_gmt": 5,
-   "ingresso": "prima ora segnata col verso del trade: 辛卯 05 GMT"
   }
  ],
- "saltati": [
-  {
-   "cross": "EURUSD",
-   "dir": "SHORT",
-   "forza_lio": "media",
-   "motivo": "Lio media col Semplificato e il qimen contro"
-  }
- ],
+ "saltati": [],
  "qimen_lio_fermo": [
   {
-   "cross": "GBPUSD",
-   "dir": "SHORT",
-   "trend": "SHORT",
-   "segue": true,
-   "scarto": 2
-  },
-  {
-   "cross": "USDJPY",
-   "dir": "LONG",
-   "trend": "LONG",
-   "segue": true,
-   "scarto": 1
-  },
-  {
-   "cross": "AUDUSD",
+   "cross": "EURJPY",
    "dir": "LONG",
    "trend": "SHORT",
    "segue": false,
-   "scarto": 1
+   "scarto": 2
   }
  ],
  "qimen_all_ea": true,
- "trend_non_definito": [],
+ "trend_non_definito": [
+  {
+   "cross": "EURGBP",
+   "pip": 0.6
+  }
+ ],
  "ore": [],
  "qimen_decide": [
   {
    "cross": "NZDUSD",
-   "dir": "SHORT",
-   "lio": "LONG",
-   "trend": "SHORT",
-   "segue": true
-  },
-  {
-   "cross": "EURJPY",
    "dir": "SHORT",
    "lio": "LONG",
    "trend": "SHORT",

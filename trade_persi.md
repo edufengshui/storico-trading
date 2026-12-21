@@ -1,12 +1,12 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-20 05:40 GMT · feed del 2026-12-18 · trade proposti oggi: 4 (EURUSD SHORT, USDCHF LONG, NZDUSD LONG, EURJPY LONG) · esiti compilati stanotte: 0
+Aggiornato: 2026-12-21 00:14 GMT · feed del 2026-12-21 · trade proposti oggi: 3 (EURUSD LONG, USDCHF LONG, NZDUSD LONG) · esiti compilati stanotte: 4
 
 ## Statistica dal 2026-09-15
 
 | | trade chiusi | vinti | persi | successo | pip |
 |---|---|---|---|---|---|
-| **Totale** | 199 | 104 | 91 | 53,3% | +690 |
+| **Totale** | 203 | 107 | 92 | 53,8% | +713 |
 | *Scala dal 09/10/2026: A = sistema attuale e DLR concordi · B = PB e LY concordi, DLR tace · C = DLR e Lettura concordi; i trade prima del 09/10 sono tradotti nella scala nuova* | | | | | |
 | Livello A | 28 | 15 | 13 | 53,6% | +150 |
 | Livello B | 6 | 4 | 2 | 66,7% | +162 |
@@ -16,11 +16,20 @@ Aggiornato: 2026-12-20 05:40 GMT · feed del 2026-12-18 · trade proposti oggi: 
 | Mese 2026-09 | 22 | 15 | 7 | 68,2% | +258 |
 | Mese 2026-10 | 65 | 31 | 33 | 48,4% | -189 |
 | Mese 2026-11 | 52 | 28 | 22 | 56% | +355 |
-| Mese 2026-12 | 60 | 30 | 29 | 50,8% | +266 |
+| Mese 2026-12 | 64 | 33 | 30 | 52,4% | +289 |
 
-Trade ancora senza esito: 14. Un trade a 0 pip non conta ne' come vinto ne' come perso.
+Trade ancora senza esito: 13. Un trade a 0 pip non conta ne' come vinto ne' come perso.
 
 Trade perdenti del report:
+
+EURJPY, 2026-12-18
+Trend EMA: SHORT
+Il sistema dice: LONG (non segue il trend)
+Esito: -73 pip
+Seme 173 · superiore 5 · inferiore 5 · mutante L1
+Bazi: 丙午 子 丙寅
+Livello: LI · fiducia alta · LEGGO IO: Metodo Liu Yao: Liu Yao LONG (scala) 55%, lettura della carta LONG (T0s) 57%, sistema D LONG 52%, LY per forma SHORT 52% → LONG, affidabile 61% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma LONG 57% → LONG, affidabile 58% · Metodo Da Liu Ren: Da Liu Ren LONG (il pari su R1) 58% → LONG, affidabile 60%, peso 0,75 · Conclusione: LONG (margine 1,06, forte) ‖ PB LONG · LY LONG · attuale LONG · DLR LONG · lettura della carta LONG (T0s effetto scala) · Spirito tace · stelo tace · Sistema-trend non segue (-3, LONG) · Metodo del trend segue (+1, SHORT) · Sistema D LONG (5/5 L1: Se Ying: il mese combina → SEGUE il trend (3/3); altrimenti NON SEGUE (2/3) · casi giusti 5/6 · oggi il tratto non c'e': non segue il trend) · Sistema LY per forma SHORT (5/5 L1: Se Shi Tai Sui → ALTO (3/4); altrimenti BASSO (2/2) · casi giusti 5/6 · oggi il tratto non c'e': basso) · Sistema PB per forma LONG (5/5 L1: Se lo stelo del giorno controlla il Trend → SEGUE il trend (3/3); altrimenti NON SEGUE (2/3) · casi giusti 5/6 · oggi il tratto non c'e': non segue il trend) · Colpo del mese tace · Semplificato LONG (regola 32: se arrivo in crescita e il giorno controlla la partenza -> opposto al trend (50 carte, 68%)) · Sistema DLR per forma tace (PCGC senza regola) · via DLR: il pari su R1
+Deciso da: Livello LI · Leggo io, conclusione forte · LEGGO IO: Metodo Liu Yao: Liu Yao LONG (scala) 55%, lettura della carta LONG (T0s) 57%, sistema D LONG 52%, LY per forma SHORT 52% → LONG, affidabile 61% · Metodo Plum Blossom: Plum Blossom LONG 54%, PB per forma LONG 57% → LONG, affidabile 58% · Metodo Da Liu Ren: Da Liu Ren LONG (il pari su R1) 58% → LONG, affidabile 60%, peso 0,75 · Conclusione: LONG (margine 1,06, forte) ‖ PB LONG · LY LONG · attuale LONG · DLR LONG · lettura della carta LONG (T0s effetto scala) · Spirito tace · stelo tace · Sistema-trend non segue (-3, LONG) · Metodo del trend segue (+1, SHORT) · Sistema D LONG (5/5 L1: Se Ying: il mese combina → SEGUE il trend (3/3); altrimenti NON SEGUE (2/3) · casi giusti 5/6 · oggi il tratto non c'e': non segue il trend) · Sistema LY per forma SHORT (5/5 L1: Se Shi Tai Sui → ALTO (3/4); altrimenti BASSO (2/2) · casi giusti 5/6 · oggi il tratto non c'e': basso) · Sistema PB per forma LONG (5/5 L1: Se lo stelo del giorno controlla il Trend → SEGUE il trend (3/3); altrimenti NON SEGUE (2/3) · casi giusti 5/6 · oggi il tratto non c'e': non segue il trend) · Colpo del mese tace · Semplificato LONG (regola 32: se arrivo in crescita e il giorno controlla la partenza -> opposto al trend (50 carte, 68%)) · Sistema DLR per forma tace (PCGC senza regola)
 
 USDCHF, 2026-12-17
 Trend EMA: LONG
