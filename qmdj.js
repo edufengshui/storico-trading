@@ -1256,9 +1256,14 @@
       // Wu della porta View, in Li). Trigono (anche direzionale) con i rami di steli, porta e stella, dell'elemento del palazzo o che lo genera, non
       // in tomba nel mese: rafforza il palazzo anche se un ramo e' vuoto (Wu era vuoto coi vuoti dell'ora). ZF -> segue; TY -> non segue.
       // QMDJ_BIL_TRIGONO=false spegne. Il lato TY e' una mia estensione per simmetria (Edu: lo ZF), SPENTA: da solo col mercato 43% su 138 giornate (QMDJ_BIL_TRIGONO_TY=true l'accende).
+      // S113, Edu 21/12/2026 (GBPUSD 21/12/2026, ZF in Kun, terra): "GBPUSD segue il trend perche' lo ZF ha un trigono di acqua nel suo palazzo Kun. Perche' non l'hai
+      // riconosciuto?" (Wu = Jia Zi, Geng = Jia Shen, Chen della porta Delusion). La condizione "dell'elemento del palazzo o che lo genera" era di Claude,
+      // non di Edu. Ora conta anche il trigono di un altro elemento se e' TIMELY nel mese (qui acqua nel mese Zi: il perimetro della carta).
+      // QMDJ_BIL_TRIGONO_ELEM=true rimette la condizione vecchia; ='tutti' accetta ogni trigono non in tomba (prova di Claude, non accesa).
       if (W.QMDJ_BIL_TRIGONO !== false) { var triP = function (q) { var br = rami3(c, q), L3 = SANHE.concat(SANHUI);
+          if (W.QMDJ_BIL_TRIGONO_DI2 !== false && c.palaces[q].di2H && YIR[c.palaces[q].di2H]) br[YIR[c.palaces[q].di2H]] = 1;   // S113: anche il secondo stelo della terra (quello del centro: qui Geng = Jia Shen in Kun). QMDJ_BIL_TRIGONO_DI2=false spegne.
           for (var i3 = 0; i3 < L3.length; i3++) { var t3 = L3[i3][0], e3 = BEL[t3[1]];
-            if (br[t3[0]] && br[t3[1]] && br[t3[2]] && L3[i3][1] !== c.mese[1] && (e3 === PEL[q] || GEN[e3] === PEL[q])) return t3; } return null; };
+            if (br[t3[0]] && br[t3[1]] && br[t3[2]] && L3[i3][1] !== c.mese[1] && (e3 === PEL[q] || GEN[e3] === PEL[q] || (W.QMDJ_BIL_TRIGONO_ELEM !== true && (W.QMDJ_BIL_TRIGONO_ELEM === 'tutti' || tempo(e3, BEL[c.mese[1]]) >= 3)))) return t3; } return null; };
         var tZ3 = triP(zf), tT3 = W.QMDJ_BIL_TRIGONO_TY === true ? triP(ty) : null;
         if (tZ3 && !tT3) metti('trigono nello ZF', 'lo ZF (' + NOMEP[zf] + ') ha il trigono ' + tZ3 + ' nel suo palazzo: e\' forte -> segue', trend);
         else if (tT3 && !tZ3) metti('trigono nel TY', 'il TY (' + NOMEP[ty] + ') ha il trigono ' + tT3 + ' nel suo palazzo: e\' forte -> non segue', opp); }
