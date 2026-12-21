@@ -20,6 +20,16 @@ const STORICO_FILE = path.join(DIR, 'storico_live.json');
 
 global.window = global;
 const lj = require('lunar-javascript'); global.Solar = lj.Solar; global.Lunar = lj.Lunar;
+// S113: il solstizio (cambio di Dun) del giorno GMT "data", se cade fra le ore DA e A GMT. Estate: da Yang a Yin; inverno: da Yin a Yang.
+function cambioDunDelGiorno(data, da, a) {
+  da = da != null ? da : (process.env.CAMBIO_DUN_DA != null ? +process.env.CAMBIO_DUN_DA : 1); a = a != null ? a : (process.env.CAMBIO_DUN_A != null ? +process.env.CAMBIO_DUN_A : 20);
+  const y = +data.slice(0, 4), t = lj.Lunar.fromYmd(y, 6, 1).getJieQiTable(), L = [['夏至', 'Yang', 'Yin'], ['DONG_ZHI', 'Yin', 'Yang'], ['冬至', 'Yin', 'Yang']];
+  for (const [k, d1, d2] of L) { const s = t[k]; if (!s) continue;
+    const u = new Date(Date.UTC(s.getYear(), s.getMonth() - 1, s.getDay(), s.getHour() - 8, s.getMinute(), s.getSecond())), iso = u.toISOString();
+    if (iso.slice(0, 10) !== data) continue; const h = u.getUTCHours() + u.getUTCMinutes() / 60;
+    if (h >= da && h < a) return { ora_gmt: iso.slice(11, 16), da: d1, a: d2 }; }
+  return null; }
+
 const R = f => require(path.join(DIR, f));
 global.XKDGSolarTime = R('solar-time.js'); global.XKDGJieQi = R('jieqi-gmt.js');
 global.XKDGDaLiuRen = R('daliuren.js'); global.XKDGTrend = R('trend.js');
@@ -171,6 +181,17 @@ async function main() {
       tradesEA = tradesEA.filter(t => !(t.cross in piatta)); qmFermiEA = qmFermi.filter(f => !(f.cross in piatta));
       if (Object.keys(piatta).length) console.log('TREND NON DEFINITO (EMA sotto ' + EMA_PIATTA + ' pip): ' + Object.keys(piatta).map(c => c + ' ' + piatta[c]).join(', '));
     } catch (e) { console.log('trend non definito non calcolato: ' + e.message); } }
+    // S113 (DECISIONE DI EDU 21/12/2026: "oggi e' il solstizio... Le carte qimen cambiano da Yin Dun a Yang Dun. Poiche' il cambio avviene quasi
+    // alla fine della giornata di trade non ho detto niente, ma se in futuro dovesse cadere in mezzo al giorno... non si puo' Tradare"; "Si" alla
+    // soglia). Se il solstizio (cambio di Dun) cade fra le 01:00 e le 20:00 GMT del giorno, quel giorno NESSUN trade va all'EA, ne' di Lio ne' del
+    // qimen: tutti in "saltati" col motivo, e il campo cambio_dun nei segnali. I trade restano nel registro. CAMBIO_DUN=no spegne;
+    // CAMBIO_DUN_DA / CAMBIO_DUN_A (ore GMT, default 1 e 20) spostano la soglia. Prossimi: 21/06/2027 14:11 GMT, 22/12/2027 02:42 GMT.
+    let cambioDun = null;
+    if (!weekend && process.env.CAMBIO_DUN !== 'no') { try { cambioDun = cambioDunDelGiorno(feed.date);
+      if (cambioDun) { const motD = 'cambio di Dun (solstizio alle ' + cambioDun.ora_gmt + ' GMT): le carte qimen passano da ' + cambioDun.da + ' Dun a ' + cambioDun.a + ' Dun in mezzo alla giornata — non si trada';
+        tradesEA.forEach(t => saltatiIng.push({ cross: t.cross, dir: (t.origine === 'qimen-forza' && t.lio) ? t.lio : t.dir, forza_lio: t.forza_lio || 'forte', origine: t.origine || null, motivo: motD }));
+        tradesEA = []; qmFermiEA = []; cambioDun.motivo = motD; console.log('CAMBIO DI DUN: ' + motD); }
+    } catch (e) { console.log('cambio di Dun non calcolato: ' + e.message); } }
     // S99 (Edu 05/12/2026): giorni col dato USA. Calendario pubblico della settimana -> calendario_dati.json; in ogni trade col dollaro
     // il campo "dato" (ora, uscita un'ora prima, previsione ribalta/resta). Il ribaltamento parte solo con RIBALTA_EA=1 (ora SPENTO:
     // la previsione e' incompleta); intanto ribalta_live.json tiene le previsioni giorno per giorno, per contarle dal vivo.
@@ -186,7 +207,7 @@ async function main() {
       ['calendario_dati.json', 'ribalta_live.json'].forEach(f => { if (fs.existsSync(path.join(DIR, f))) { try { require('child_process').execSync('git add ' + f, { cwd: DIR, stdio: 'ignore' }); } catch (e) {} } });
     } catch (e) { console.log('dati USD/EUR/GBP non calcolati: ' + e.message); } }
     const segnali = { data: feed.date, generato: new Date().toISOString(), entrata_gmt: '01:00', uscita_gmt: '21:00',
-      dato_usa: datoOggi, dati_giorno: datiGiorno, ribalta_attivo: process.env.RIBALTA_EA === '1',
+      dato_usa: datoOggi, dati_giorno: datiGiorno, ribalta_attivo: process.env.RIBALTA_EA === '1', cambio_dun: cambioDun,
       trades: weekend ? [] : tradesEA, saltati: ((weekend || !QR || !QR.segnaliSaltati) ? [] : QR.segnaliSaltati(lio, qmGiorno)).concat(saltatiIng),
       // S80 (28/11/2026): il qimen dove Lio e' fermo, per l'app e per contare in avanti. Da S81 gli stessi stanno anche in "trades".
       qimen_lio_fermo: qmFermiEA, qimen_all_ea: true, trend_non_definito: Object.keys(piatta).map(c => ({ cross: c, pip: piatta[c] })),

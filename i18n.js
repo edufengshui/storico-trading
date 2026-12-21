@@ -20,6 +20,7 @@
     [/ e riprova\./g, ' and try again.'],
     [/Da tradare oggi/g, 'To trade today'],
     [/NON SI TRADANO · saltati anche su MetaTrader/g, 'NOT TRADED · also skipped on MetaTrader'],
+    [/cambio di Dun \(solstizio alle (\d\d:\d\d) GMT\): le carte qimen passano da (Yin|Yang) Dun a (Yin|Yang) Dun in mezzo alla giornata — non si trada/g, 'Dun change (solstice at $1 GMT): the qimen charts switch from $2 Dun to $3 Dun in the middle of the day — no trading'],
     [/LIO FERMO · il qimen dice \(a mano, non va su MetaTrader\)/g, 'LIO SILENT · qimen says (manual, not sent to MetaTrader)'],
     [/LIO FERMO · decide il qimen \(entra su MetaTrader a 0,01\)/g, 'LIO SILENT · qimen decides (enters on MetaTrader at 0.01)'],
     [/TREND MOLTO FORTE · decide il qimen \(entra su MetaTrader a 0,01\)/g, 'VERY STRONG TREND · qimen decides (enters on MetaTrader at 0.01)'],
