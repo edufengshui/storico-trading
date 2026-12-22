@@ -14756,6 +14756,988 @@
      "seme": false,
      "timely": true,
      "stato": "misto"
+    },
+    "ea": {
+     "verso": "LONG",
+     "lotti": 0.01,
+     "entrata": "01:00",
+     "prezzoEntrata": 172.822,
+     "uscita": "18:12",
+     "prezzoUscita": 172.899,
+     "pip": 7.7,
+     "profitto": 0.45
+    }
+   }
+  ]
+ },
+ "2026-12-22": {
+  "scritto": "2026-12-22T00:14:16.446Z",
+  "regole": "5b730da0",
+  "trades": [],
+  "fermi": [
+   {
+    "cross": "EURUSD",
+    "trend": "SHORT",
+    "seed": 107,
+    "qmdj": "LONG",
+    "long": 4,
+    "short": 3,
+    "scarto": 1,
+    "segue": false,
+    "fila": 2,
+    "pip": {
+     "canale": {
+      "stato": "tetto",
+      "pos": 0.5,
+      "linea": 1.07603,
+      "bordo": 1.06106,
+      "linea0": 1.12513,
+      "bordo0": 1.09978,
+      "testo": "resistenza del trend 1.07603, fondo del canale 1.06106, prezzo al 50% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza",
+      "dal": "2026-11-10",
+      "giorni": 30
+     },
+     "tocco": null,
+     "su": 848,
+     "giu": 1835,
+     "dal": "2026-08-21",
+     "fino": "2026-12-21",
+     "verso": "SHORT",
+     "forza": 19.6,
+     "sale": -19.6,
+     "testo": "+848/-1835 dal 2026-08-21 (tratto SHORT)"
+    },
+    "tratto": {
+     "verso": "SHORT",
+     "dal": "2026-08-21",
+     "ema": "SHORT",
+     "accordo": true,
+     "testo": "trend EMA SHORT, tratto SHORT dal 2026-08-21: d'accordo"
+    },
+    "sr": {
+     "prezzo": 1.0705,
+     "giornata": 64,
+     "supporto": {
+      "livello": 1.06411,
+      "pip": 64,
+      "forza": 0.9,
+      "rimbalzi": 6,
+      "ultimo": "2024-05-01"
+     },
+     "resistenza": {
+      "livello": 1.07466,
+      "pip": 42,
+      "forza": 1.9,
+      "rimbalzi": 6,
+      "ultimo": "2025-03-26"
+     },
+     "testo": "prezzo 1,07050: supporto 1,06411 a 64 pip, forza 0,9 (6 rimbalzi, ultimo 2024-05-01); resistenza 1,07466 a 42 pip, forza 1,9 (6 rimbalzi, ultimo 2025-03-26) | sul mensile: supporto mensile 1,06563-1,07207 (il prezzo e' dentro), forza 1,9 (6 chiusure di mese: 2022-12, 2023-05, 2024-04, 2024-06); resistenza mensile 1,07646-1,08290 a 92 pip, forza 2,9 (9 chiusure di mese: 2024-02, 2024-03, 2024-07, 2025-03)",
+     "ostacolo": {
+      "livello": 1.06411,
+      "pip": 64,
+      "forza": 0.9,
+      "rimbalzi": 6,
+      "ultimo": "2024-05-01"
+     },
+     "mese": {
+      "supporto": {
+       "livello": 1.06885,
+       "da": 1.06563,
+       "a": 1.07207,
+       "forza": 1.9,
+       "chiusure": 6,
+       "mesi": [
+        "1999-07",
+        "1999-09",
+        "2022-12",
+        "2023-05",
+        "2024-04",
+        "2024-06"
+       ],
+       "pip": 16,
+       "dentro": true
+      },
+      "resistenza": {
+       "livello": 1.07968,
+       "da": 1.07646,
+       "a": 1.0829,
+       "forza": 2.9,
+       "chiusure": 9,
+       "mesi": [
+        "1999-03",
+        "2003-01",
+        "2003-02",
+        "2017-01",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-07",
+        "2025-03"
+       ],
+       "pip": 92,
+       "dentro": false
+      },
+      "ostacolo": {
+       "livello": 1.06885,
+       "da": 1.06563,
+       "a": 1.07207,
+       "forza": 1.9,
+       "chiusure": 6,
+       "mesi": [
+        "1999-07",
+        "1999-09",
+        "2022-12",
+        "2023-05",
+        "2024-04",
+        "2024-06"
+       ],
+       "pip": 16,
+       "dentro": true
+      }
+     }
+    },
+    "voci": [
+     "LONG 1 | ZFTY: lo ZF genera il TY -> non segue — il TY (Dui) ha un trigono di acqua timely: non e' spento, il qi dello ZF arriva",
+     "SHORT 1 | porta Death nel palazzo del TY (Dui): non porta benefici, il TY e' indebolito -> segue",
+     "- | la porta View sta nel palazzo dello ZF (Kun): col Commander ci sta bene (non e' un difetto come Death), ma da sola non dice che segue",
+     "SHORT 2 | lo ZF ha macinato pip sul suo percorso (+848/-1835 dal 2026-08-21 (tratto SHORT)) · canale: resistenza del trend 1.07603, fondo del canale 1.06106, prezzo al 50% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza: si rafforza -> segue",
+     "LONG 1 | il prezzo e' al bordo del canale del trend (resistenza del trend 1.07603, fondo del canale 1.06106, prezzo al 50% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza): possibile rimbalzo contro il trend -> non segue",
+     "- | trend EMA SHORT, tratto SHORT dal 2026-08-21: d'accordo",
+     "- | supporti e resistenze: prezzo 1,07050: supporto 1,06411 a 64 pip, forza 0,9 (6 rimbalzi, ultimo 2024-05-01); resistenza 1,07466 a 42 pip, forza 1,9 (6 rimbalzi, ultimo 2025-03-26) | sul mensile: supporto mensile 1,06563-1,07207 (il prezzo e' dentro), forza 1,9 (6 chiusure di mese: 2022-12, 2023-05, 2024-04, 2024-06); resistenza mensile 1,07646-1,08290 a 92 pip, forza 2,9 (9 chiusure di mese: 2024-02, 2024-03, 2024-07, 2025-03) — il trend SHORT ha davanti il supporto (debole)",
+     "LONG 1 | il cavallo postale (Shen) sta nel palazzo dello ZF (Kun), il TY pesa piu' dello ZF nel mese: il cavallo corre con il TY -> non segue",
+     "LONG 1 | ore della carta: Commander attivo genera il TY (甲申) -> non segue"
+    ],
+    "flusso": "il qi del mese (Kan) non arriva ne' allo ZF ne' al TY",
+    "ore": [
+     {
+      "ora_gmt": 15,
+      "pilastro": "甲申",
+      "dir": "LONG",
+      "segue": false,
+      "forme": [
+       "Commander attivo genera il TY"
+      ]
+     }
+    ],
+    "zf": {
+     "seme": false,
+     "timely": false,
+     "stato": "scoperto"
+    }
+   },
+   {
+    "cross": "GBPUSD",
+    "trend": "SHORT",
+    "seed": 127,
+    "qmdj": "SHORT",
+    "long": 3,
+    "short": 6,
+    "scarto": 3,
+    "segue": true,
+    "fila": 4,
+    "pip": {
+     "canale": {
+      "stato": "mezzo",
+      "pos": 0.61,
+      "linea": 1.29023,
+      "bordo": 1.26628,
+      "linea0": 1.34604,
+      "bordo0": 1.31615,
+      "testo": "resistenza del trend 1.29023, fondo del canale 1.26628, prezzo al 61% del canale: a meta' strada",
+      "dal": "2026-11-10",
+      "giorni": 30
+     },
+     "tocco": null,
+     "su": 331,
+     "giu": 1031,
+     "dal": "2026-11-04",
+     "fino": "2026-12-21",
+     "verso": "SHORT",
+     "forza": 12.3,
+     "sale": -12.3,
+     "testo": "+331/-1031 dal 2026-11-04 (tratto SHORT)"
+    },
+    "tratto": {
+     "verso": "SHORT",
+     "dal": "2026-11-04",
+     "ema": "SHORT",
+     "accordo": true,
+     "testo": "trend EMA SHORT, tratto SHORT dal 2026-11-04: d'accordo"
+    },
+    "sr": {
+     "prezzo": 1.27793,
+     "giornata": 71,
+     "supporto": {
+      "livello": 1.27119,
+      "pip": 67,
+      "forza": 2.1,
+      "rimbalzi": 4,
+      "ultimo": "2025-04-07"
+     },
+     "resistenza": {
+      "livello": 1.27837,
+      "pip": 4,
+      "forza": 2.1,
+      "rimbalzi": 8,
+      "ultimo": "2024-12-06"
+     },
+     "testo": "prezzo 1,27793: supporto 1,27119 a 67 pip, forza 2,1 (4 rimbalzi, ultimo 2025-04-07); resistenza 1,27837 a 4 pip, forza 2,1 (8 rimbalzi, ultimo 2024-12-06) | sul mensile: supporto mensile 1,26927-1,27637 a 51 pip, forza 2,6 (7 chiusure di mese: 2023-06, 2023-12, 2024-05, 2024-11); resistenza mensile 1,27124-1,27834 (il prezzo e' dentro), forza 2,1 (6 chiusure di mese: 2018-12, 2023-12, 2024-05, 2024-11)",
+     "ostacolo": {
+      "livello": 1.27119,
+      "pip": 67,
+      "forza": 2.1,
+      "rimbalzi": 4,
+      "ultimo": "2025-04-07"
+     },
+     "mese": {
+      "supporto": {
+       "livello": 1.27282,
+       "da": 1.26927,
+       "a": 1.27637,
+       "forza": 2.6,
+       "chiusure": 7,
+       "mesi": [
+        "2018-11",
+        "2018-12",
+        "2019-06",
+        "2023-06",
+        "2023-12",
+        "2024-05",
+        "2024-11"
+       ],
+       "pip": 51,
+       "dentro": false
+      },
+      "resistenza": {
+       "livello": 1.27479,
+       "da": 1.27124,
+       "a": 1.27834,
+       "forza": 2.1,
+       "chiusure": 6,
+       "mesi": [
+        "2018-10",
+        "2018-11",
+        "2018-12",
+        "2023-12",
+        "2024-05",
+        "2024-11"
+       ],
+       "pip": 31,
+       "dentro": true
+      },
+      "ostacolo": {
+       "livello": 1.27282,
+       "da": 1.26927,
+       "a": 1.27637,
+       "forza": 2.6,
+       "chiusure": 7,
+       "mesi": [
+        "2018-11",
+        "2018-12",
+        "2019-06",
+        "2023-06",
+        "2023-12",
+        "2024-05",
+        "2024-11"
+       ],
+       "pip": 51,
+       "dentro": false
+      }
+     }
+    },
+    "voci": [
+     "LONG 1 | ZFTY: ZF e TY paralleli in Gen e Kun: Gen avrebbe la stagione ma disperde il Qi attivo (clash nel palazzo e nel tian pan): parita', vince il Dun che porta piu' data, Yang Dun (Gen) (TY: non segue) -> non segue",
+     "SHORT 1 | DsHs (ZF e TY paralleli): l'ora controlla il giorno (反侮) -> segue",
+     "SHORT 1 | clash interno nel palazzo del TY (Gen): il TY e' indebolito -> segue",
+     "- | fan yin di sole stelle e steli: il cross balla, non dice il verso",
+     "LONG 0 | View nel palazzo del Tai Sui: il cross tende a salire — ma View e' indebolita, non spinge",
+     "- | contro View: clash interno nel suo palazzo",
+     "- | contro View: Gen e' debole nel mese",
+     "SHORT 3 | lo ZF ha macinato pip sul suo percorso (+331/-1031 dal 2026-11-04 (tratto SHORT)): si rafforza -> segue",
+     "- | trend EMA SHORT, tratto SHORT dal 2026-11-04: d'accordo",
+     "- | supporti e resistenze: prezzo 1,27793: supporto 1,27119 a 67 pip, forza 2,1 (4 rimbalzi, ultimo 2025-04-07); resistenza 1,27837 a 4 pip, forza 2,1 (8 rimbalzi, ultimo 2024-12-06) | sul mensile: supporto mensile 1,26927-1,27637 a 51 pip, forza 2,6 (7 chiusure di mese: 2023-06, 2023-12, 2024-05, 2024-11); resistenza mensile 1,27124-1,27834 (il prezzo e' dentro), forza 2,1 (6 chiusure di mese: 2018-12, 2023-12, 2024-05, 2024-11) — il trend SHORT ha davanti il supporto (debole)",
+     "SHORT 1 | il cavallo postale (Shen) sta nel palazzo dello ZF (Kun), ZF e TY pesano uguale: decide il cavallo -> segue",
+     "LONG 1 | ora del seme 壬午: compatta nel TY, di fronte allo ZF: lo clasha -> non segue",
+     "LONG 1 | ore della carta: autoclash contro il TY con lo stelo combinato di fronte (丁丑), autoclash portato sullo ZF untimely con combinazione e clash insieme: ZF spazzato via (壬午), autoclash nel palazzo che lo ZF genera (癸未) -> non segue"
+    ],
+    "flusso": "il qi del mese (Kan) non arriva ne' allo ZF ne' al TY",
+    "ore": [
+     {
+      "ora_gmt": 11,
+      "pilastro": "壬午",
+      "dir": "LONG",
+      "segue": false,
+      "forme": [
+       "autoclash portato sullo ZF untimely con combinazione e clash insieme: ZF spazzato via"
+      ]
+     }
+    ],
+    "zf": {
+     "seme": false,
+     "timely": false,
+     "stato": "scoperto"
+    }
+   },
+   {
+    "cross": "USDJPY",
+    "trend": "LONG",
+    "seed": 161,
+    "qmdj": "SHORT",
+    "long": 3,
+    "short": 11,
+    "scarto": 8,
+    "segue": false,
+    "fila": 3,
+    "pip": {
+     "canale": {
+      "stato": "tetto",
+      "pos": 0.52,
+      "linea": 160.791,
+      "bordo": 162.586,
+      "linea0": 156.069,
+      "bordo0": 159.271,
+      "testo": "supporto del trend 160.791, tetto del canale 162.586, prezzo al 52% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza",
+      "dal": "2026-10-23",
+      "giorni": 42
+     },
+     "tocco": null,
+     "su": 1924,
+     "giu": 1116,
+     "dal": "2026-09-09",
+     "fino": "2026-12-21",
+     "verso": "LONG",
+     "forza": 14.4,
+     "sale": 14.4,
+     "testo": "+1924/-1116 dal 2026-09-09 (tratto LONG)"
+    },
+    "tratto": {
+     "verso": "LONG",
+     "dal": "2026-09-09",
+     "ema": "LONG",
+     "accordo": true,
+     "testo": "trend EMA LONG, tratto LONG dal 2026-09-09: d'accordo"
+    },
+    "sr": {
+     "prezzo": 161.70616,
+     "giornata": 75,
+     "supporto": null,
+     "resistenza": {
+      "livello": 161.94,
+      "pip": 23,
+      "forza": 0.4,
+      "rimbalzi": 1,
+      "ultimo": "2024-07-03"
+     },
+     "testo": "prezzo 161,706: nessun supporto entro una giornata di cammino (75 pip); resistenza 161,940 a 23 pip, forza 0,4 (1 rimbalzo, ultimo 2024-07-03) | sul mensile: supporto mensile 160,453-161,199 a 88 pip, forza 0,6 (1 chiusure di mese: 2024-06); resistenza mensile 162,176-162,922 a 84 pip, forza 0,9 (1 chiusure di mese: 2026-06)",
+     "ostacolo": {
+      "livello": 161.94,
+      "pip": 23,
+      "forza": 0.4,
+      "rimbalzi": 1,
+      "ultimo": "2024-07-03"
+     },
+     "mese": {
+      "supporto": {
+       "livello": 160.826,
+       "da": 160.453,
+       "a": 161.199,
+       "forza": 0.6,
+       "chiusure": 1,
+       "mesi": [
+        "2024-06"
+       ],
+       "pip": 88,
+       "dentro": false
+      },
+      "resistenza": {
+       "livello": 162.549,
+       "da": 162.176,
+       "a": 162.922,
+       "forza": 0.9,
+       "chiusure": 1,
+       "mesi": [
+        "2026-06"
+       ],
+       "pip": 84,
+       "dentro": false
+      },
+      "ostacolo": {
+       "livello": 162.549,
+       "da": 162.176,
+       "a": 162.922,
+       "forza": 0.9,
+       "chiusure": 1,
+       "mesi": [
+        "2026-06"
+       ],
+       "pip": 84,
+       "dentro": false
+      }
+     }
+    },
+    "voci": [
+     "SHORT 1 | ZFTY: lo ZF controlla il TY · ponte Zhi Shi + Wu + Birth: passamano, vince il TY -> non segue",
+     "LONG 1 | ZFTY: ora bloccata da una combinazione -> segue",
+     "SHORT 1 | ZFTY: giorno sopra 庚 -> non segue",
+     "SHORT 1 | ZFTY: Tai Sui timely opposto al giorno -> non segue",
+     "SHORT 1 | lo ZF (Jia) in Li sta sopra Geng: clash serio, lo ZF e' indebolito ",
+     "SHORT 1 | penalita' nel palazzo dello ZF (Li): Ji sopra Geng -> lo ZF e' affetto, non segue",
+     "SHORT 1 | lo Zhi Shi (Kun) genera il TY (Qian) -> non segue",
+     "LONG 0 | View nel palazzo del Tai Sui: il cross tende a salire — ma View sta in Kan (short): non spinge in su",
+     "SHORT 1 | la porta View in Kan: nel trading significa short",
+     "LONG 2 | lo ZF ha macinato pip sul suo percorso (+1924/-1116 dal 2026-09-09 (tratto LONG)) · canale: supporto del trend 160.791, tetto del canale 162.586, prezzo al 52% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza: si rafforza -> segue",
+     "SHORT 1 | il prezzo e' al bordo del canale del trend (supporto del trend 160.791, tetto del canale 162.586, prezzo al 52% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza): possibile rimbalzo contro il trend -> non segue",
+     "- | trend EMA LONG, tratto LONG dal 2026-09-09: d'accordo",
+     "- | supporti e resistenze: prezzo 161,706: nessun supporto entro una giornata di cammino (75 pip); resistenza 161,940 a 23 pip, forza 0,4 (1 rimbalzo, ultimo 2024-07-03) | sul mensile: supporto mensile 160,453-161,199 a 88 pip, forza 0,6 (1 chiusure di mese: 2024-06); resistenza mensile 162,176-162,922 a 84 pip, forza 0,9 (1 chiusure di mese: 2026-06) — il trend LONG ha davanti la resistenza (debole)",
+     "SHORT 1 | il cavallo postale (Shen) da Kun genera il TY e drena lo ZF -> non segue",
+     "SHORT 1 | ora del seme 庚辰: autoclash del TY: il TY pesa piu' dello ZF nel mese -> non segue",
+     "SHORT 1 | ore della carta: autoclash nel palazzo che lo ZF genera (癸未) -> non segue"
+    ],
+    "flusso": "il qi del mese (Kan) non arriva ne' allo ZF ne' al TY",
+    "ore": [],
+    "zf": {
+     "seme": false,
+     "timely": false,
+     "stato": "scoperto"
+    }
+   },
+   {
+    "cross": "USDCHF",
+    "trend": "LONG",
+    "seed": 86,
+    "qmdj": "LONG",
+    "long": 8,
+    "short": 4,
+    "scarto": 4,
+    "segue": true,
+    "fila": 3,
+    "pip": {
+     "canale": {
+      "stato": "tetto",
+      "pos": 0.59,
+      "linea": 0.84932,
+      "bordo": 0.88024,
+      "linea0": 0.8134,
+      "bordo0": 0.83071,
+      "testo": "supporto del trend 0.84932, tetto del canale 0.88024, prezzo al 59% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza",
+      "dal": "2026-11-05",
+      "giorni": 33
+     },
+     "tocco": null,
+     "su": 796,
+     "giu": 301,
+     "dal": "2026-11-05",
+     "fino": "2026-12-21",
+     "verso": "LONG",
+     "forza": 10.2,
+     "sale": 10.2,
+     "testo": "+796/-301 dal 2026-11-05 (tratto LONG)"
+    },
+    "tratto": {
+     "verso": "LONG",
+     "dal": "2026-11-05",
+     "ema": "LONG",
+     "accordo": true,
+     "testo": "trend EMA LONG, tratto LONG dal 2026-11-05: d'accordo"
+    },
+    "sr": {
+     "prezzo": 0.86573,
+     "giornata": 64,
+     "supporto": {
+      "livello": 0.86175,
+      "pip": 40,
+      "forza": 0.7,
+      "rimbalzi": 1,
+      "ultimo": "2024-11-05"
+     },
+     "resistenza": {
+      "livello": 0.8676,
+      "pip": 19,
+      "forza": 0.2,
+      "rimbalzi": 1,
+      "ultimo": "2023-12-04"
+     },
+     "testo": "prezzo 0,86573: supporto 0,86175 a 40 pip, forza 0,7 (1 rimbalzo, ultimo 2024-11-05); resistenza 0,86760 a 19 pip, forza 0,2 (1 rimbalzo, ultimo 2023-12-04) | sul mensile: supporto mensile 0,85801-0,86445 a 45 pip, forza 1,1 (2 chiusure di mese: 2024-01, 2024-10); resistenza mensile 0,87178-0,87822 a 93 pip, forza 1,1 (3 chiusure di mese: 2011-10, 2023-11, 2024-07)",
+     "ostacolo": {
+      "livello": 0.8676,
+      "pip": 19,
+      "forza": 0.2,
+      "rimbalzi": 1,
+      "ultimo": "2023-12-04"
+     },
+     "mese": {
+      "supporto": {
+       "livello": 0.86123,
+       "da": 0.85801,
+       "a": 0.86445,
+       "forza": 1.1,
+       "chiusure": 2,
+       "mesi": [
+        "2024-01",
+        "2024-10"
+       ],
+       "pip": 45,
+       "dentro": false
+      },
+      "resistenza": {
+       "livello": 0.875,
+       "da": 0.87178,
+       "a": 0.87822,
+       "forza": 1.1,
+       "chiusure": 3,
+       "mesi": [
+        "2011-10",
+        "2023-11",
+        "2024-07"
+       ],
+       "pip": 93,
+       "dentro": false
+      },
+      "ostacolo": {
+       "livello": 0.875,
+       "da": 0.87178,
+       "a": 0.87822,
+       "forza": 1.1,
+       "chiusure": 3,
+       "mesi": [
+        "2011-10",
+        "2023-11",
+        "2024-07"
+       ],
+       "pip": 93,
+       "dentro": false
+      }
+     }
+    },
+    "voci": [
+     "LONG 1 | ZFTY: lo ZF controlla il TY -> segue",
+     "LONG 1 | ZFTY: ora bloccata da una combinazione -> segue",
+     "LONG 1 | DsHs: l'ora genera il giorno -> segue",
+     "SHORT 1 | lo stelo del Commander (Ji) clasha il suo palazzo (Xun): lo ZF ha meno energia ",
+     "LONG 1 | autopenalita' nel palazzo del TY (Kun): Ren con Assistant (Chen-Chen) -> il TY e' indebolito, segue",
+     "SHORT 1 | la porta View in Kan: nel trading significa short",
+     "LONG 2 | lo ZF ha macinato pip sul suo percorso (+796/-301 dal 2026-11-05 (tratto LONG)) · canale: supporto del trend 0.84932, tetto del canale 0.88024, prezzo al 59% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza: si rafforza -> segue",
+     "SHORT 1 | il prezzo e' al bordo del canale del trend (supporto del trend 0.84932, tetto del canale 0.88024, prezzo al 59% del canale: vicino al tetto o appena respinto verso il basso, i pip macinati hanno meno forza): possibile rimbalzo contro il trend -> non segue",
+     "- | trend EMA LONG, tratto LONG dal 2026-11-05: d'accordo",
+     "- | supporti e resistenze: prezzo 0,86573: supporto 0,86175 a 40 pip, forza 0,7 (1 rimbalzo, ultimo 2024-11-05); resistenza 0,86760 a 19 pip, forza 0,2 (1 rimbalzo, ultimo 2023-12-04) | sul mensile: supporto mensile 0,85801-0,86445 a 45 pip, forza 1,1 (2 chiusure di mese: 2024-01, 2024-10); resistenza mensile 0,87178-0,87822 a 93 pip, forza 1,1 (3 chiusure di mese: 2011-10, 2023-11, 2024-07) — il trend LONG ha davanti la resistenza (debole)",
+     "LONG 1 | il cavallo postale (Shen) sta nel palazzo del TY (Kun), lo ZF pesa piu' del TY nel mese: il cavallo corre con lo ZF -> segue",
+     "LONG 1 | ora del seme 丁丑: autoclash del TY: lo ZF pesa piu' del TY nel mese -> segue",
+     "SHORT 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 戊寅, 己卯, 庚辰, 壬午, 甲申, 乙酉 -> non segue",
+     "- | ore della carta: ora nel palazzo della data che drena lo ZF (壬午), autoclash contro il TY con lo stelo combinato di fronte (甲申) -> si annullano"
+    ],
+    "flusso": "il qi del mese nutre lo ZF: Kan (ramo del mese) genera Xun (ZF)",
+    "ore": [
+     {
+      "ora_gmt": 11,
+      "pilastro": "壬午",
+      "dir": "SHORT",
+      "segue": false,
+      "forme": [
+       "ora nel palazzo della data che drena lo ZF"
+      ]
+     }
+    ],
+    "zf": {
+     "seme": false,
+     "timely": true,
+     "stato": "misto"
+    }
+   },
+   {
+    "cross": "AUDUSD",
+    "trend": "SHORT",
+    "seed": 64,
+    "qmdj": "SHORT",
+    "long": 1,
+    "short": 3,
+    "scarto": 2,
+    "segue": true,
+    "fila": 2,
+    "pip": {
+     "canale": {
+      "stato": "linea",
+      "pos": 0.02,
+      "linea": 0.64775,
+      "bordo": 0.63267,
+      "linea0": 0.70249,
+      "bordo0": 0.67291,
+      "testo": "resistenza del trend 0.64775, fondo del canale 0.63267, prezzo al 2% del canale: e' sulla linea del trend e non e' ancora ripartito: o riparte col trend o la rompe",
+      "dal": "2026-11-05",
+      "giorni": 33
+     },
+     "tocco": null,
+     "su": 315,
+     "giu": 878,
+     "dal": "2026-10-28",
+     "fino": "2026-12-21",
+     "verso": "SHORT",
+     "forza": 13,
+     "sale": -13,
+     "testo": "+315/-878 dal 2026-10-28 (tratto SHORT)"
+    },
+    "tratto": {
+     "verso": "SHORT",
+     "dal": "2026-10-28",
+     "ema": "SHORT",
+     "accordo": true,
+     "testo": "trend EMA SHORT, tratto SHORT dal 2026-10-28: d'accordo"
+    },
+    "sr": {
+     "prezzo": 0.6494,
+     "giornata": 52,
+     "supporto": {
+      "livello": 0.64596,
+      "pip": 34,
+      "forza": 4,
+      "rimbalzi": 7,
+      "ultimo": "2025-11-06"
+     },
+     "resistenza": {
+      "livello": 0.65235,
+      "pip": 29,
+      "forza": 3.9,
+      "rimbalzi": 8,
+      "ultimo": "2025-09-26"
+     },
+     "testo": "prezzo 0,64940: supporto 0,64596 a 34 pip, forza 4 (7 rimbalzi, ultimo 2025-11-06); resistenza 0,65235 a 29 pip, forza 3,9 (8 rimbalzi, ultimo 2025-09-26) | sul mensile: supporto mensile 0,64631-0,65149 (il prezzo e' dentro), forza 3,5 (11 chiusure di mese: 2024-02, 2024-03, 2024-04, 2024-11); resistenza mensile 0,64951-0,65469 a 27 pip, forza 4,9 (13 chiusure di mese: 2024-11, 2025-08, 2025-10, 2025-11)",
+     "ostacolo": {
+      "livello": 0.64596,
+      "pip": 34,
+      "forza": 4,
+      "rimbalzi": 7,
+      "ultimo": "2025-11-06"
+     },
+     "mese": {
+      "supporto": {
+       "livello": 0.6489,
+       "da": 0.64631,
+       "a": 0.65149,
+       "forza": 3.5,
+       "chiusure": 11,
+       "mesi": [
+        "1999-05",
+        "2003-07",
+        "2003-08",
+        "2020-02",
+        "2020-04",
+        "2023-05",
+        "2023-08",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-11"
+       ],
+       "pip": 5,
+       "dentro": true
+      },
+      "resistenza": {
+       "livello": 0.6521,
+       "da": 0.64951,
+       "a": 0.65469,
+       "forza": 4.9,
+       "chiusure": 13,
+       "mesi": [
+        "1999-07",
+        "1999-09",
+        "2003-05",
+        "2008-11",
+        "2020-02",
+        "2020-04",
+        "2023-05",
+        "2024-03",
+        "2024-07",
+        "2024-11",
+        "2025-08",
+        "2025-10",
+        "2025-11"
+       ],
+       "pip": 27,
+       "dentro": false
+      },
+      "ostacolo": {
+       "livello": 0.6489,
+       "da": 0.64631,
+       "a": 0.65149,
+       "forza": 3.5,
+       "chiusure": 11,
+       "mesi": [
+        "1999-05",
+        "2003-07",
+        "2003-08",
+        "2020-02",
+        "2020-04",
+        "2023-05",
+        "2023-08",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-11"
+       ],
+       "pip": 5,
+       "dentro": true
+      }
+     }
+    },
+    "voci": [
+     "LONG 1 | DsHs (ZF e TY paralleli): il giorno genera l'ora -> non segue",
+     "LONG 0 | View in Dui: il cross tende a salire — ma View e' indebolita, non spinge",
+     "- | contro View: Dui e' debole nel mese",
+     "SHORT 3 | lo ZF ha macinato pip sul suo percorso (+315/-878 dal 2026-10-28 (tratto SHORT)): si rafforza -> segue",
+     "- | trend EMA SHORT, tratto SHORT dal 2026-10-28: d'accordo",
+     "- | supporti e resistenze: prezzo 0,64940: supporto 0,64596 a 34 pip, forza 4 (7 rimbalzi, ultimo 2025-11-06); resistenza 0,65235 a 29 pip, forza 3,9 (8 rimbalzi, ultimo 2025-09-26) | sul mensile: supporto mensile 0,64631-0,65149 (il prezzo e' dentro), forza 3,5 (11 chiusure di mese: 2024-02, 2024-03, 2024-04, 2024-11); resistenza mensile 0,64951-0,65469 a 27 pip, forza 4,9 (13 chiusure di mese: 2024-11, 2025-08, 2025-10, 2025-11) — il trend SHORT ha davanti il supporto (forte)"
+    ],
+    "flusso": "ZF e TY nello stesso palazzo",
+    "ore": [],
+    "zf": {
+     "seme": false,
+     "timely": false,
+     "stato": "scoperto"
+    }
+   },
+   {
+    "cross": "NZDUSD",
+    "trend": "SHORT",
+    "seed": 53,
+    "qmdj": "LONG",
+    "long": 10,
+    "short": 4,
+    "scarto": 6,
+    "segue": false,
+    "fila": 1,
+    "pip": {
+     "canale": {
+      "stato": "tetto",
+      "pos": 0.59,
+      "linea": 0.54683,
+      "bordo": 0.52901,
+      "linea0": 0.59642,
+      "bordo0": 0.57223,
+      "testo": "resistenza del trend 0.54683, fondo del canale 0.52901, prezzo al 59% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza",
+      "dal": "2026-08-28",
+      "giorni": 82
+     },
+     "tocco": null,
+     "su": 620,
+     "giu": 1230,
+     "dal": "2026-08-21",
+     "fino": "2026-12-21",
+     "verso": "SHORT",
+     "forza": 15.4,
+     "sale": -15.4,
+     "testo": "+620/-1230 dal 2026-08-21 (tratto SHORT)"
+    },
+    "tratto": {
+     "verso": "SHORT",
+     "dal": "2026-08-21",
+     "ema": "SHORT",
+     "accordo": true,
+     "testo": "trend EMA SHORT, tratto SHORT dal 2026-08-21: d'accordo"
+    },
+    "sr": {
+     "prezzo": 0.53726,
+     "giornata": 46,
+     "supporto": null,
+     "resistenza": null,
+     "testo": "prezzo 0,53726: nessun supporto entro una giornata di cammino (46 pip); nessun resistenza entro una giornata di cammino (46 pip) | sul mensile: supporto mensile 0,53560-0,54021 (il prezzo e' dentro), forza 0 (1 chiusure di mese: 1999-01); resistenza mensile 0,54032-0,54493 a 54 pip, forza 1 (2 chiusure di mese: 2003-01, 2026-11)",
+     "ostacolo": null,
+     "mese": {
+      "supporto": {
+       "livello": 0.5379,
+       "da": 0.5356,
+       "a": 0.54021,
+       "forza": 0,
+       "chiusure": 1,
+       "mesi": [
+        "1999-01"
+       ],
+       "pip": 6,
+       "dentro": true
+      },
+      "resistenza": {
+       "livello": 0.54263,
+       "da": 0.54032,
+       "a": 0.54493,
+       "forza": 1,
+       "chiusure": 2,
+       "mesi": [
+        "2003-01",
+        "2026-11"
+       ],
+       "pip": 54,
+       "dentro": false
+      },
+      "ostacolo": {
+       "livello": 0.5379,
+       "da": 0.5356,
+       "a": 0.54021,
+       "forza": 0,
+       "chiusure": 1,
+       "mesi": [
+        "1999-01"
+       ],
+       "pip": 6,
+       "dentro": true
+      }
+     }
+    },
+    "voci": [
+     "LONG 1 | ZFTY: lo ZF controlla il TY · ponte Zhi Shi + Wu + Birth: passamano, vince il TY -> non segue",
+     "SHORT 1 | ZFTY: ora bloccata da una combinazione -> segue",
+     "LONG 1 | ZFTY: giorno sopra 庚 -> non segue",
+     "LONG 1 | ZFTY: Tai Sui timely opposto al giorno -> non segue",
+     "LONG 1 | lo ZF (Jia) in Li sta sopra Geng: clash serio, lo ZF e' indebolito ",
+     "LONG 1 | penalita' nel palazzo dello ZF (Li): Ji sopra Geng -> lo ZF e' affetto, non segue",
+     "LONG 1 | lo Zhi Shi (Kun) genera il TY (Qian) -> non segue",
+     "LONG 0 | View nel palazzo del Tai Sui: il cross tende a salire — ma View sta in Kan (short): non spinge in su",
+     "SHORT 1 | la porta View in Kan: nel trading significa short",
+     "SHORT 2 | lo ZF ha macinato pip sul suo percorso (+620/-1230 dal 2026-08-21 (tratto SHORT)) · canale: resistenza del trend 0.54683, fondo del canale 0.52901, prezzo al 59% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza: si rafforza -> segue",
+     "LONG 1 | il prezzo e' al bordo del canale del trend (resistenza del trend 0.54683, fondo del canale 0.52901, prezzo al 59% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza): possibile rimbalzo contro il trend -> non segue",
+     "- | trend EMA SHORT, tratto SHORT dal 2026-08-21: d'accordo",
+     "- | supporti e resistenze: prezzo 0,53726: nessun supporto entro una giornata di cammino (46 pip); nessun resistenza entro una giornata di cammino (46 pip) | sul mensile: supporto mensile 0,53560-0,54021 (il prezzo e' dentro), forza 0 (1 chiusure di mese: 1999-01); resistenza mensile 0,54032-0,54493 a 54 pip, forza 1 (2 chiusure di mese: 2003-01, 2026-11) — il trend SHORT non ha livelli davanti entro una giornata",
+     "LONG 1 | il cavallo postale (Shen) da Kun genera il TY e drena lo ZF -> non segue",
+     "LONG 1 | ora del seme 庚辰: autoclash del TY: il TY pesa piu' dello ZF nel mese -> non segue",
+     "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (癸未) -> non segue"
+    ],
+    "flusso": "il qi del mese (Kan) non arriva ne' allo ZF ne' al TY",
+    "ore": [],
+    "zf": {
+     "seme": false,
+     "timely": false,
+     "stato": "scoperto"
+    }
+   },
+   {
+    "cross": "EURJPY",
+    "trend": "SHORT",
+    "seed": 173,
+    "qmdj": "LONG",
+    "long": 10,
+    "short": 4,
+    "scarto": 6,
+    "segue": false,
+    "fila": 2,
+    "pip": {
+     "canale": {
+      "stato": "tetto",
+      "pos": 0.72,
+      "linea": 174.313,
+      "bordo": 172.307,
+      "linea0": 185.708,
+      "bordo0": 175.701,
+      "testo": "resistenza del trend 174.313, fondo del canale 172.307, prezzo al 72% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza",
+      "dal": "2026-09-02",
+      "giorni": 79
+     },
+     "tocco": null,
+     "su": 1467,
+     "giu": 2759,
+     "dal": "2026-08-25",
+     "fino": "2026-12-21",
+     "verso": "SHORT",
+     "forza": 15.6,
+     "sale": -15.6,
+     "testo": "+1467/-2759 dal 2026-08-25 (tratto SHORT)"
+    },
+    "tratto": {
+     "verso": "SHORT",
+     "dal": "2026-08-25",
+     "ema": "SHORT",
+     "accordo": true,
+     "testo": "trend EMA SHORT, tratto SHORT dal 2026-08-25: d'accordo"
+    },
+    "sr": {
+     "prezzo": 173.10824,
+     "giornata": 101,
+     "supporto": {
+      "livello": 172.28,
+      "pip": 83,
+      "forza": 2.3,
+      "rimbalzi": 2,
+      "ultimo": "2025-10-02"
+     },
+     "resistenza": {
+      "livello": 173.303,
+      "pip": 19,
+      "forza": 4.3,
+      "rimbalzi": 3,
+      "ultimo": "2026-12-03"
+     },
+     "testo": "prezzo 173,108: supporto 172,280 a 83 pip, forza 2,3 (2 rimbalzi, ultimo 2025-10-02); resistenza 173,303 a 19 pip, forza 4,3 (3 rimbalzi, ultimo 2026-12-03) | sul mensile: supporto mensile 171,526-172,536 a 108 pip, forza 2 (3 chiusure di mese: 2024-06, 2025-07, 2025-08); resistenza mensile 173,063-174,073 (il prezzo e' dentro), forza 1,7 (2 chiusure di mese: 2025-09, 2026-11)",
+     "ostacolo": {
+      "livello": 172.28,
+      "pip": 83,
+      "forza": 2.3,
+      "rimbalzi": 2,
+      "ultimo": "2025-10-02"
+     },
+     "mese": {
+      "supporto": {
+       "livello": 172.031,
+       "da": 171.526,
+       "a": 172.536,
+       "forza": 2,
+       "chiusure": 3,
+       "mesi": [
+        "2024-06",
+        "2025-07",
+        "2025-08"
+       ],
+       "pip": 108,
+       "dentro": false
+      },
+      "resistenza": {
+       "livello": 173.568,
+       "da": 173.063,
+       "a": 174.073,
+       "forza": 1.7,
+       "chiusure": 2,
+       "mesi": [
+        "2025-09",
+        "2026-11"
+       ],
+       "pip": 46,
+       "dentro": true
+      },
+      "ostacolo": {
+       "livello": 172.031,
+       "da": 171.526,
+       "a": 172.536,
+       "forza": 2,
+       "chiusure": 3,
+       "mesi": [
+        "2024-06",
+        "2025-07",
+        "2025-08"
+       ],
+       "pip": 108,
+       "dentro": false
+      }
+     }
+    },
+    "voci": [
+     "LONG 1 | ZFTY: lo ZF controlla il TY · ponte Zhi Shi + Wu + Birth: passamano, vince il TY -> non segue",
+     "SHORT 1 | ZFTY: ora bloccata da una combinazione -> segue",
+     "LONG 1 | ZFTY: giorno sopra 庚 -> non segue",
+     "LONG 1 | ZFTY: Tai Sui timely opposto al giorno -> non segue",
+     "LONG 1 | lo ZF (Jia) in Li sta sopra Geng: clash serio, lo ZF e' indebolito ",
+     "LONG 1 | penalita' nel palazzo dello ZF (Li): Ji sopra Geng -> lo ZF e' affetto, non segue",
+     "LONG 1 | lo Zhi Shi (Kun) genera il TY (Qian) -> non segue",
+     "LONG 0 | View nel palazzo del Tai Sui: il cross tende a salire — ma View sta in Kan (short): non spinge in su",
+     "SHORT 1 | la porta View in Kan: nel trading significa short",
+     "SHORT 2 | lo ZF ha macinato pip sul suo percorso (+1467/-2759 dal 2026-08-25 (tratto SHORT)) · canale: resistenza del trend 174.313, fondo del canale 172.307, prezzo al 72% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza: si rafforza -> segue",
+     "LONG 1 | il prezzo e' al bordo del canale del trend (resistenza del trend 174.313, fondo del canale 172.307, prezzo al 72% del canale: vicino al fondo o appena respinto verso l'alto, i pip macinati hanno meno forza): possibile rimbalzo contro il trend -> non segue",
+     "- | trend EMA SHORT, tratto SHORT dal 2026-08-25: d'accordo",
+     "- | supporti e resistenze: prezzo 173,108: supporto 172,280 a 83 pip, forza 2,3 (2 rimbalzi, ultimo 2025-10-02); resistenza 173,303 a 19 pip, forza 4,3 (3 rimbalzi, ultimo 2026-12-03) | sul mensile: supporto mensile 171,526-172,536 a 108 pip, forza 2 (3 chiusure di mese: 2024-06, 2025-07, 2025-08); resistenza mensile 173,063-174,073 (il prezzo e' dentro), forza 1,7 (2 chiusure di mese: 2025-09, 2026-11) — il trend SHORT ha davanti il supporto (debole)",
+     "LONG 1 | il cavallo postale (Shen) da Kun genera il TY e drena lo ZF -> non segue",
+     "LONG 1 | ora del seme 庚辰: autoclash del TY: il TY pesa piu' dello ZF nel mese -> non segue",
+     "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (癸未) -> non segue"
+    ],
+    "flusso": "il qi del mese (Kan) non arriva ne' allo ZF ne' al TY",
+    "ore": [],
+    "zf": {
+     "seme": false,
+     "timely": false,
+     "stato": "scoperto"
     }
    }
   ]

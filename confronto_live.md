@@ -1,3 +1,25 @@
+# Confronto fra il feed del Worker e il calcolo del backtest — 2026-12-22
+
+Ogni casella: Worker / backtest (barre orarie, chiusure delle 21:00 UTC lun-ven).
+
+| cross | seme | trend | consolidato | durata | esito di ieri (pip) | differenze |
+|---|---|---|---|---|---|---|
+| EURUSD | 107 / 107 | down / down | true / true | 30 / 30 | 20 / 20 | uguale |
+| GBPUSD | 127 / 127 | down / down | true / true | 30 / 8 | -9.1 / -9.1 | durata |
+| USDJPY | 161 / 161 | up / up | true / true | 20 / 20 | -7.8 / -7.8 | uguale |
+| USDCHF | 86 / 86 | up / up | true / true | 17 / 17 | -22.6 / -22.6 | uguale |
+| AUDUSD | 64 / 64 | down / down | true / true | 33 / 33 | 27.1 / 27.1 | uguale |
+| USDCAD | 143 / 143 | up / down | false / false | 9 / 1 | -47.9 / -47.9 | TREND, durata |
+| NZDUSD | 53 / 53 | down / down | true / true | 30 / 8 | 11.8 / 11.8 | durata |
+| EURJPY | 173 / 173 | down / down | true / true | 8 / 8 | 23.4 / 23.4 | uguale |
+| EURGBP | 83 / 83 | up / up | false / false | 1 / 1 | 21.5 / 21.5 | uguale |
+
+Trade del report col feed del Worker: nessuno
+
+Trade del report coi dati calcolati come nel backtest: nessuno
+
+---
+
 # Confronto fra il feed del Worker e il calcolo del backtest — 2026-12-21
 
 Ogni casella: Worker / backtest (barre orarie, chiusure delle 21:00 UTC lun-ven).

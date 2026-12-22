@@ -132,7 +132,11 @@
      ]
     }
    ],
-   "esito": null,
+   "esito": {
+    "mossa": -19.9,
+    "col_trend": 19.9,
+    "qimen_pip": -19.9
+   },
    "ora_seme": "乙丑",
    "giorno": "己巳"
   },
@@ -153,9 +157,77 @@
     "SHORT 1 | la porta View in Kan: nel trading significa short"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": -77.7,
+    "col_trend": 77.7,
+    "qimen_pip": 77.7
+   },
    "ora_seme": "戊辰",
    "giorno": "己巳"
+  }
+ ],
+ "2026-12-22": [
+  {
+   "cross": "GBPJPY",
+   "seed": 206,
+   "apertura": 206.64902,
+   "trend": "SHORT",
+   "consolidato": false,
+   "durata": 8,
+   "ema_pip": 22.5,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": true,
+   "long": 2,
+   "short": 7,
+   "voci": [
+    "SHORT 1 | ZFTY: lo ZF controlla il TY -> segue",
+    "SHORT 1 | ZFTY: ora bloccata da una combinazione -> segue",
+    "SHORT 1 | DsHs: l'ora genera il giorno -> segue",
+    "LONG 1 | lo stelo del Commander (Ji) clasha il suo palazzo (Xun): lo ZF ha meno energia ",
+    "SHORT 1 | autopenalita' nel palazzo del TY (Kun): Ren con Assistant (Chen-Chen) -> il TY e' indebolito, segue",
+    "SHORT 1 | la porta View in Kan: nel trading significa short",
+    "SHORT 1 | il cavallo postale (Shen) sta nel palazzo del TY (Kun), lo ZF pesa piu' del TY nel mese: il cavallo corre con lo ZF -> segue",
+    "SHORT 1 | ora del seme 丁丑: autoclash del TY: lo ZF pesa piu' del TY nel mese -> segue",
+    "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 戊寅, 己卯, 庚辰, 壬午, 甲申, 乙酉 -> non segue",
+    "- | ore della carta: ora nel palazzo della data che drena lo ZF (壬午), autoclash contro il TY con lo stelo combinato di fronte (甲申) -> si annullano"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 11,
+     "pilastro": "壬午",
+     "segue": false,
+     "forme": [
+      "ora nel palazzo della data che drena lo ZF"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "丁丑",
+   "giorno": "庚午"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.96787,
+   "trend": "SHORT",
+   "consolidato": false,
+   "durata": 2,
+   "ema_pip": 20.6,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 1,
+   "short": 0,
+   "voci": [
+    "LONG 1 | DsHs (ZF e TY paralleli): il giorno genera l'ora -> non segue",
+    "LONG 0 | View in Dui: il cross tende a salire — ma View e' indebolita, non spinge",
+    "- | contro View: Dui e' debole nel mese"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "己卯",
+   "giorno": "庚午"
   }
  ]
 }
