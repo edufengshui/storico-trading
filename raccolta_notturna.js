@@ -181,6 +181,21 @@ async function main() {
       tradesEA = tradesEA.filter(t => !(t.cross in piatta)); qmFermiEA = qmFermi.filter(f => !(f.cross in piatta));
       if (Object.keys(piatta).length) console.log('TREND NON DEFINITO (EMA sotto ' + EMA_PIATTA + ' pip): ' + Object.keys(piatta).map(c => c + ' ' + piatta[c]).join(', '));
     } catch (e) { console.log('trend non definito non calcolato: ' + e.message); } }
+    // S114 (EDU 22/12/2026, GBPUSD 22/12/2026, fan yin di stelle e steli, Lio fermo, qimen SHORT col trend 6 a 3 di cui 3 dai pip macinati,
+    // giornata contro il trend: "Non avevamo detto di non Tradare le carte fan yin?"; "Non ho capito perche' e' stata tradata sapendo inoltre
+    // che caso mai non segue!"). Il 25/11 aveva detto "Se fan yin sta intorno al 50% non lo tradare!": misurato allora solo sui trade di Lio.
+    // Quando Lio e' fermo e la carta qimen e' fan yin (totale, o di stelle e steli non superato da un ponte: la voce "fan yin" della
+    // bilancia), il trade del SOLO QIMEN non va all'EA: va in "saltati" col motivo, resta nel registro (campo fermi di qmdj_live.json) per
+    // contarlo. I trade di Lio non sono toccati. FANYIN_EA=si lo rimanda all'EA.
+    let fanYinFermi = [];
+    if (!weekend && process.env.FANYIN_EA !== 'si') { try {
+      const fyDi = {}; ((qmGiorno && qmGiorno.fermi) || []).forEach(f => { if ((f.voci || []).some(v => /^- \| fan yin/.test(v))) fyDi[f.cross] = 1; });
+      const eFy = t => t.origine === 'qimen' && fyDi[t.cross];
+      const motF = 'carta qimen fan yin con Lio fermo: il cross balla e caso mai non segue — non si trada';
+      tradesEA.filter(eFy).forEach(t => { saltatiIng.push({ cross: t.cross, dir: t.dir, forza_lio: t.forza_lio || 'fermo', origine: t.origine, motivo: motF }); fanYinFermi.push(t.cross); });
+      tradesEA = tradesEA.filter(t => !eFy(t)); qmFermiEA = qmFermiEA.filter(f => !fyDi[f.cross]);
+      if (fanYinFermi.length) console.log('FAN YIN A LIO FERMO (non va all\'EA): ' + fanYinFermi.join(', '));
+    } catch (e) { console.log('fan yin a Lio fermo non calcolato: ' + e.message); } }
     // S113 (DECISIONE DI EDU 21/12/2026: "oggi e' il solstizio... Le carte qimen cambiano da Yin Dun a Yang Dun. Poiche' il cambio avviene quasi
     // alla fine della giornata di trade non ho detto niente, ma se in futuro dovesse cadere in mezzo al giorno... non si puo' Tradare"; "Si" alla
     // soglia). Se il solstizio (cambio di Dun) cade fra le 01:00 e le 20:00 GMT del giorno, quel giorno NESSUN trade va all'EA, ne' di Lio ne' del
