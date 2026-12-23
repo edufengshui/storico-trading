@@ -1,6 +1,6 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-23 00:14 GMT · feed del 2026-12-23 · trade proposti oggi: 3 (USDCHF LONG, AUDUSD SHORT, NZDUSD LONG) · esiti compilati stanotte: 0
+Aggiornato: 2026-12-23 06:33 GMT · feed del 2026-12-23 · trade proposti oggi: 3 (USDCHF LONG, AUDUSD SHORT, NZDUSD LONG) · esiti compilati stanotte: 0
 
 ## Statistica dal 2026-09-15
 
