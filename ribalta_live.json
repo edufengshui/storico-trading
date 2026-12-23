@@ -272,5 +272,34 @@
     "motivo": "ora del dato non segnata"
    }
   ]
+ },
+ "2026-12-23": {
+  "dato": {
+   "ora_gmt": "13:30",
+   "valuta": "USD",
+   "titolo": "USD Core PCE Price Index m/m + USD Final GDP q/q",
+   "esci_gmt": "12:30",
+   "ora_cinese_gmt": 13
+  },
+  "dati": {
+   "USD": {
+    "ora_gmt": "13:30",
+    "valuta": "USD",
+    "titolo": "USD Core PCE Price Index m/m + USD Final GDP q/q",
+    "esci_gmt": "12:30",
+    "ora_cinese_gmt": 13
+   },
+   "EUR": null,
+   "GBP": null
+  },
+  "trades": [
+   {
+    "cross": "GBPUSD",
+    "dir": "SHORT",
+    "dato": "USD 13:30",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
+  ]
  }
 }

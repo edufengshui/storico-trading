@@ -202,7 +202,11 @@
      ]
     }
    ],
-   "esito": null,
+   "esito": {
+    "mossa": 28.3,
+    "col_trend": -28.3,
+    "qimen_pip": -28.3
+   },
    "ora_seme": "丁丑",
    "giorno": "庚午"
   },
@@ -225,9 +229,92 @@
     "- | contro View: Dui e' debole nel mese"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": -2.7,
+    "col_trend": 2.7,
+    "qimen_pip": -2.7
+   },
    "ora_seme": "己卯",
    "giorno": "庚午"
+  }
+ ],
+ "2026-12-23": [
+  {
+   "cross": "GBPJPY",
+   "seed": 206,
+   "apertura": 206.84316,
+   "trend": "SHORT",
+   "consolidato": false,
+   "durata": 9,
+   "ema_pip": 12.6,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 5,
+   "short": 3,
+   "voci": [
+    "LONG 0 | ZFTY: lo ZF genera il TY -> non segue — ma il TY ha la porta Death: non pesa",
+    "SHORT 1 | ZFTY: Tai Sui timely opposto all'ora -> segue",
+    "LONG 1 | ZFTY: View clasha il trend -> non segue",
+    "LONG 1 | lo stelo del Commander (Geng) clasha il suo palazzo (Gen): lo ZF ha meno energia ",
+    "LONG 1 | penalita' nel palazzo dello ZF (Gen): Geng sopra Ji -> lo ZF e' affetto, non segue",
+    "SHORT 1 | porta Death nel palazzo del TY (Dui): non porta benefici, il TY e' indebolito -> segue",
+    "LONG 1 | lo Zhi Shi (Kun) genera il TY (Dui) -> non segue",
+    "LONG 1 | il cavallo postale (Si) da Xun controlla lo ZF -> non segue",
+    "- | ora del seme 己丑: compatta nello ZF, autoclash del TY: il TY pesa piu' dello ZF nel mese (si annullano)",
+    "SHORT 1 | ore della carta: stelo passivo richiama (己丑), Commander attivo genera il TY (庚寅), autoclash contro il TY con lo stelo combinato di fronte (丁酉) -> segue"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 1,
+     "pilastro": "己丑",
+     "segue": true,
+     "forme": [
+      "stelo passivo richiama"
+     ]
+    },
+    {
+     "ora_gmt": 3,
+     "pilastro": "庚寅",
+     "segue": false,
+     "forme": [
+      "Commander attivo genera il TY"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "己丑",
+   "giorno": "辛未"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.96731,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 3,
+   "ema_pip": 17.8,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 5,
+   "short": 3,
+   "voci": [
+    "LONG 1 | ZFTY: lo ZF controlla il TY · ponte Wu + Birth: passamano, vince il TY -> non segue",
+    "SHORT 1 | ZFTY: ora sopra 庚 -> segue",
+    "SHORT 1 | ZFTY: lo ZS in salute genera lo ZF (situazione ideale) -> segue",
+    "LONG 1 | lo ZF (Jia) in Kan sta sopra Xin: lo ZF e' indebolito ",
+    "SHORT 1 | lo ZF controlla il TY e stelo del mese opposto -> segue",
+    "LONG 0 | View in Dui: il cross tende a salire — ma View e' indebolita, non spinge",
+    "- | contro View: Dui e' debole nel mese",
+    "LONG 1 | il cavallo postale (Si) da Xun genera il TY e drena lo ZF -> non segue",
+    "LONG 1 | ora del seme 辛卯: compatta nel TY, di fronte allo ZF: lo clasha -> non segue",
+    "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (乙未) -> non segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "辛卯",
+   "giorno": "辛未"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Trade persi — raccolta automatica
 
-Aggiornato: 2026-12-22 07:02 GMT · feed del 2026-12-22 · trade proposti oggi: 0 · esiti compilati stanotte: 0
+Aggiornato: 2026-12-23 00:14 GMT · feed del 2026-12-23 · trade proposti oggi: 3 (USDCHF LONG, AUDUSD SHORT, NZDUSD LONG) · esiti compilati stanotte: 0
 
 ## Statistica dal 2026-09-15
 
@@ -18,7 +18,7 @@ Aggiornato: 2026-12-22 07:02 GMT · feed del 2026-12-22 · trade proposti oggi: 
 | Mese 2026-11 | 52 | 28 | 22 | 56% | +355 |
 | Mese 2026-12 | 67 | 35 | 31 | 53% | +298 |
 
-Trade ancora senza esito: 10. Un trade a 0 pip non conta ne' come vinto ne' come perso.
+Trade ancora senza esito: 13. Un trade a 0 pip non conta ne' come vinto ne' come perso.
 
 Trade perdenti del report:
 
@@ -885,30 +885,3 @@ Seme 69 · superiore 8 · inferiore 5 · mutante L4
 Bazi: 丙午 酉 戊申
 Livello: D · fiducia media · PB SHORT · LY SHORT · attuale SHORT · DLR LONG · Lettura S47 LONG (T0g2 la sede generata indietro) · Spirito LONG · stelo LONG · Sistema-trend tace · via DLR: due trigoni · W sopra
 Deciso da: Livello D · Da Liu Ren e Lettura S47 concordano · PB SHORT · LY SHORT · attuale SHORT · DLR LONG · Lettura S47 LONG (T0g2 la sede generata indietro) · Spirito LONG · stelo LONG · Sistema-trend tace
-
-AUDUSD, 2026-09-30
-Trend EMA: SHORT
-Il sistema dice: LONG (non segue il trend)
-Esito: -43 pip
-Seme 69 · superiore 8 · inferiore 5 · mutante L3
-Bazi: 丙午 酉 丁未
-Livello: A · fiducia media · PB LONG · LY LONG · attuale LONG · DLR LONG · Lettura S47 LONG (T0z confusione totale) · Spirito tace · stelo tace · Sistema-trend tace · via DLR: 八專 sul pilastro 丁未
-Deciso da: Livello A · Plum Blossom, Liu Yao e Da Liu Ren concordano · PB LONG · LY LONG · attuale LONG · DLR LONG · Lettura S47 LONG (T0z confusione totale) · Spirito tace · stelo tace · Sistema-trend tace
-
-EURJPY, 2026-09-30
-Trend EMA: SHORT
-Il sistema dice: LONG (non segue il trend)
-Esito: -23 pip
-Seme 178 · superiore 6 · inferiore 2 · mutante L4
-Bazi: 丙午 酉 丁未
-Livello: A · fiducia alta · PB LONG · LY LONG · attuale LONG · DLR LONG · Lettura S47 tace · Spirito tace · stelo tace · Sistema-trend non segue (-2, LONG) · via DLR: 八專 sul pilastro 丁未
-Deciso da: Livello A · Plum Blossom, Liu Yao e Da Liu Ren concordano · PB LONG · LY LONG · attuale LONG · DLR LONG · Lettura S47 tace · Spirito tace · stelo tace · Sistema-trend non segue (-2, LONG)
-
-EURUSD, 2026-09-30
-Trend EMA: SHORT
-Il sistema dice: LONG (non segue il trend)
-Esito: -9 pip
-Seme 113 · superiore 6 · inferiore 1 · mutante L3
-Bazi: 丙午 酉 丁未
-Livello: D · fiducia bassa · PB SHORT · LY LONG · attuale SHORT · DLR LONG · Lettura S47 LONG (T0k si muove per combinarsi con una sede) · Spirito tace · stelo tace · Sistema-trend segue (+2, SHORT) · via DLR: 八專 sul pilastro 丁未
-Deciso da: Livello D · Da Liu Ren e Lettura S47 concordano · PB SHORT · LY LONG · attuale SHORT · DLR LONG · Lettura S47 LONG (T0k si muove per combinarsi con una sede) · Spirito tace · stelo tace · Sistema-trend segue (+2, SHORT)
