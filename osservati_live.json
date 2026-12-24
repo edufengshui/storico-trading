@@ -282,7 +282,11 @@
      ]
     }
    ],
-   "esito": null,
+   "esito": {
+    "mossa": -35.8,
+    "col_trend": 35.8,
+    "qimen_pip": -35.8
+   },
    "ora_seme": "己丑",
    "giorno": "辛未"
   },
@@ -312,9 +316,125 @@
     "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (乙未) -> non segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": -52.1,
+    "col_trend": 52.1,
+    "qimen_pip": -52.1
+   },
    "ora_seme": "辛卯",
    "giorno": "辛未"
+  }
+ ],
+ "2026-12-24": [
+  {
+   "cross": "GBPJPY",
+   "seed": 206,
+   "apertura": 206.32323,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 10,
+   "ema_pip": 17.6,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 2,
+   "short": 1,
+   "voci": [
+    "LONG 1 | DsHs (ZF e TY paralleli): il giorno controlla l'ora (反侮) · ponte Wu: passamano, vince l'ora -> non segue",
+    "SHORT 1 | DsHs (ZF e TY paralleli): mese opposto all'ora -> segue",
+    "LONG 0 | View nel palazzo del Tai Sui: il cross tende a salire — ma View e' indebolita, non spinge",
+    "- | contro View: Kun e' debole nel mese",
+    "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 壬寅, 甲辰, 丙午, 丁未, 戊申 -> non segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "辛丑",
+   "giorno": "壬申"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.9608,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 4,
+   "ema_pip": 25.6,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": true,
+   "long": 1,
+   "short": 6,
+   "voci": [
+    "LONG 1 | ZFTY: lo ZF genera il TY -> non segue",
+    "SHORT 1 | ZFTY: ora sopra 庚 -> segue",
+    "SHORT 1 | ZFTY: ora colpita (clash + Zhi Shi opposto) -> segue",
+    "SHORT 1 | clash interno nel palazzo del TY (Li): il TY e' indebolito -> segue",
+    "SHORT 1 | il cavallo postale (Yin) da Gen drena il TY -> segue",
+    "SHORT 1 | ora del seme 癸卯: compatta nello ZF -> segue",
+    "- | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 壬寅, 甲辰, 乙巳, 丙午, 丁未, 戊申, ma e' tutto vuoto: non agisce",
+    "SHORT 1 | ore della carta: ora che attiva il palazzo che il TY debole genera (辛丑), stelo passivo richiama (癸卯), autoclash contro il TY con lo stelo combinato di fronte (丙午) -> segue"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 1,
+     "pilastro": "辛丑",
+     "segue": true,
+     "forme": [
+      "ora che attiva il palazzo che il TY debole genera"
+     ]
+    },
+    {
+     "ora_gmt": 3,
+     "pilastro": "壬寅",
+     "segue": true,
+     "forme": [
+      "ora che attiva il palazzo che il TY debole genera"
+     ]
+    },
+    {
+     "ora_gmt": 5,
+     "pilastro": "癸卯",
+     "segue": true,
+     "forme": [
+      "stelo passivo richiama"
+     ]
+    },
+    {
+     "ora_gmt": 7,
+     "pilastro": "甲辰",
+     "segue": true,
+     "forme": [
+      "ora che attiva il palazzo che il TY debole genera"
+     ]
+    },
+    {
+     "ora_gmt": 9,
+     "pilastro": "乙巳",
+     "segue": true,
+     "forme": [
+      "ora che attiva il palazzo che il TY debole genera"
+     ]
+    },
+    {
+     "ora_gmt": 13,
+     "pilastro": "丁未",
+     "segue": true,
+     "forme": [
+      "ora che attiva il palazzo che il TY debole genera"
+     ]
+    },
+    {
+     "ora_gmt": 15,
+     "pilastro": "戊申",
+     "segue": true,
+     "forme": [
+      "ora che attiva il palazzo che il TY debole genera"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "癸卯",
+   "giorno": "壬申"
   }
  ]
 }
