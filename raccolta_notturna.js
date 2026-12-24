@@ -158,8 +158,11 @@ async function main() {
     // "forte"), senza seconda entrata. Misura del 27/11: qimen coi fermi di Lio 52,8% · 54,7% (detto a Edu, ha deciso lui).
     // S102 (Edu 10/12/2026, "Approvo"): col verdetto netto (scarto della bilancia 3 o piu') il trade del qimen da solo prende il lotto
     // pieno (forza "forte" -> 0,02 nell'EA). AVVISO DATO A EDU: nell'archivio (27/11, giorni di clash) scarto 3+ = 49% · 47%.
-    // Acceso con QIMEN_LOTTO_PIENO=1 (default: acceso; QIMEN_LOTTO_PIENO=0 spegne).
-    const QIMEN_LOTTO_PIENO = process.env.QIMEN_LOTTO_PIENO !== '0';
+    // (storia) S102: acceso per default dal 10/12 al 24/12/2026; dal 24/12 (S115) SPENTO per default, vedi sotto.
+    // S115 (EDU 24/12/2026, "Fai le modifiche"): LOTTO PIENO DEL QIMEN DA SOLO SPENTO. Dal vivo dal 10/12 al 23/12 (esiti_ea): qimen da solo a
+    // 0,01 15 vinti su 19, circa +630 pip; a 0,02 (scarto 3+) 2 vinti su 9, circa -65 pip, piu' GBPUSD 24/12 in perdita. Lo scarto 3+ viene
+    // quasi sempre dai 3 punti dei pip macinati, non dalla carta. Ora il qimen da solo entra sempre a 0,01. QIMEN_LOTTO_PIENO=1 lo riaccende.
+    const QIMEN_LOTTO_PIENO = process.env.QIMEN_LOTTO_PIENO === '1';
     const qmFermi = (weekend || !QR || !QR.segnaliFermi) ? [] : QR.segnaliFermi(qmGiorno);
     qmFermi.forEach(f => { if (!trades.some(t => t.cross === f.cross))
       trades.push({ cross: f.cross, dir: f.dir, forza: (QIMEN_LOTTO_PIENO && f.scarto >= 3) ? 'forte' : 'qimen', forza_lio: 'fermo', qmdj: 'solo', origine: 'qimen', scarto: f.scarto }); });
@@ -207,6 +210,16 @@ async function main() {
         tradesEA.forEach(t => saltatiIng.push({ cross: t.cross, dir: (t.origine === 'qimen-forza' && t.lio) ? t.lio : t.dir, forza_lio: t.forza_lio || 'forte', origine: t.origine || null, motivo: motD }));
         tradesEA = []; qmFermiEA = []; cambioDun.motivo = motD; console.log('CAMBIO DI DUN: ' + motD); }
     } catch (e) { console.log('cambio di Dun non calcolato: ' + e.message); } }
+    // S115 (EDU 24/12/2026, "Fai le modifiche"): FESTE A MERCATO CHIUSO. Il 25/12 e il 01/01 il forex e' fermo: nessun trade all'EA (ne' Lio
+    // ne' qimen), tutti in "saltati" col motivo; i trade restano nel registro. FESTE_EA=no spegne; FESTE_EA_DATE="12-25,01-01" cambia l'elenco.
+    let festa = null;
+    if (!weekend && process.env.FESTE_EA !== 'no') { try {
+      const FESTE = (process.env.FESTE_EA_DATE || '12-25,01-01').split(',').map(x => x.trim());
+      if (FESTE.indexOf(String(feed.date).slice(5, 10)) >= 0) { festa = String(feed.date).slice(5, 10) === '12-25' ? 'Natale' : (String(feed.date).slice(5, 10) === '01-01' ? 'Capodanno' : 'festa');
+        const motFe = 'mercato chiuso per festa (' + festa + '): non si trada';
+        tradesEA.forEach(t => saltatiIng.push({ cross: t.cross, dir: (t.origine === 'qimen-forza' && t.lio) ? t.lio : t.dir, forza_lio: t.forza_lio || 'forte', origine: t.origine || null, motivo: motFe }));
+        tradesEA = []; qmFermiEA = []; console.log('FESTA: ' + motFe); }
+    } catch (e) { console.log('feste non calcolate: ' + e.message); } }
     // S99 (Edu 05/12/2026): giorni col dato USA. Calendario pubblico della settimana -> calendario_dati.json; in ogni trade col dollaro
     // il campo "dato" (ora, uscita un'ora prima, previsione ribalta/resta). Il ribaltamento parte solo con RIBALTA_EA=1 (ora SPENTO:
     // la previsione e' incompleta); intanto ribalta_live.json tiene le previsioni giorno per giorno, per contarle dal vivo.
