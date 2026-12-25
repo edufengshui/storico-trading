@@ -347,7 +347,11 @@
     "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 壬寅, 甲辰, 丙午, 丁未, 戊申 -> non segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": 73.6,
+    "col_trend": -73.6,
+    "qimen_pip": 73.6
+   },
    "ora_seme": "辛丑",
    "giorno": "壬申"
   },
@@ -432,9 +436,60 @@
      ]
     }
    ],
-   "esito": null,
+   "esito": {
+    "mossa": 22.6,
+    "col_trend": -22.6,
+    "qimen_pip": -22.6
+   },
    "ora_seme": "癸卯",
    "giorno": "壬申"
+  }
+ ],
+ "2026-12-25": [
+  {
+   "cross": "GBPJPY",
+   "seed": 207,
+   "apertura": 207.16136,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 11,
+   "ema_pip": 4.2,
+   "definito": true,
+   "qimen": null,
+   "segue": null,
+   "long": 0,
+   "short": 0,
+   "voci": [],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "甲寅",
+   "giorno": "癸酉"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.96262,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 5,
+   "ema_pip": 18.3,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 4,
+   "short": 2,
+   "voci": [
+    "LONG 1 | ZFTY: il TY controlla lo ZF -> non segue",
+    "SHORT 1 | ZFTY: ora bloccata da una combinazione -> segue",
+    "LONG 1 | lo Zhi Shi (Xun) genera il TY (Li) -> non segue",
+    "LONG 1 | ZF in Qian tutto vuoto coi vuoti del giorno -> non segue",
+    "SHORT 1 | il cavallo postale (Hai) sta nel palazzo dello ZF (Qian), lo ZF pesa piu' del TY nel mese: il cavallo corre con lo ZF -> segue",
+    "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (丁巳) -> non segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "乙卯",
+   "giorno": "癸酉"
   }
  ]
 }

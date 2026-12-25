@@ -1,6 +1,6 @@
 {
- "data": "2026-12-24",
- "generato": "2026-12-24T06:44:02.231Z",
+ "data": "2026-12-25",
+ "generato": "2026-12-25T00:14:17.368Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "dato_usa": null,
@@ -11,129 +11,69 @@
  },
  "ribalta_attivo": false,
  "cambio_dun": null,
- "trades": [
+ "trades": [],
+ "saltati": [
+  {
+   "cross": "GBPUSD",
+   "dir": "LONG",
+   "forza_lio": "debole",
+   "motivo": "Lio debole col sistema D contro"
+  },
+  {
+   "cross": "AUDUSD",
+   "dir": "SHORT",
+   "forza_lio": "debole",
+   "motivo": "casella del cross dove Lio sta intorno al 50%"
+  },
+  {
+   "cross": "USDCHF",
+   "dir": "LONG",
+   "forza_lio": "forte",
+   "origine": null,
+   "motivo": "trend non definito: la EMA 12 si e' mossa di 0,8 pip in un giorno (sotto 2) — non si trada"
+  },
+  {
+   "cross": "EURJPY",
+   "dir": "SHORT",
+   "forza_lio": "debole",
+   "origine": null,
+   "motivo": "trend non definito: la EMA 12 si e' mossa di 1 pip in un giorno (sotto 2) — non si trada"
+  },
   {
    "cross": "EURUSD",
    "dir": "SHORT",
-   "forza": "forte",
    "forza_lio": "forte",
-   "qmdj": "accordo",
-   "motivo": "trend molto forte: forza 20 oltre 12 — il qimen conferma Lio",
-   "seconda": {
-    "livello": 1.06844,
-    "pip": 10.9,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   },
-   "ora_gmt": 3,
-   "ingresso": "prima ora segnata col verso del trade: 壬寅 03 GMT"
+   "origine": null,
+   "motivo": "mercato chiuso per festa (Natale): non si trada"
   },
   {
    "cross": "USDJPY",
    "dir": "LONG",
-   "forza": "media",
-   "forza_lio": "media",
-   "qmdj": "accordo",
-   "motivo": "trend molto forte: forza 14.8 oltre 12 — il qimen conferma Lio",
-   "seconda": {
-    "livello": 161.694,
-    "pip": 12.2,
-    "dalle_gmt": "02:00",
-    "entro_gmt": "07:00",
-    "lotti": 0.01
-   },
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT"
-  },
-  {
-   "cross": "USDCHF",
-   "dir": "LONG",
-   "forza": "qimen",
-   "forza_lio": "forte",
-   "qmdj": "decide",
-   "origine": "qimen-forza",
-   "lio": "SHORT",
-   "motivo": "2 trade di Lio contro USD forte: forza media 13.2 oltre 10 (USDCHF 10, NZDUSD 16.3)",
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT"
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "SHORT",
-   "forza": "qimen",
-   "forza_lio": "forte",
-   "qmdj": "decide",
-   "origine": "qimen-forza",
-   "lio": "LONG",
-   "motivo": "trend molto forte: forza 16.3 oltre 12",
-   "ora_gmt": 1,
-   "ingresso": "prima ora segnata col verso del trade: 辛丑 01 GMT"
-  },
-  {
-   "cross": "GBPUSD",
-   "dir": "SHORT",
-   "forza": "forte",
    "forza_lio": "fermo",
-   "qmdj": "solo",
    "origine": "qimen",
-   "scarto": 3,
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT"
+   "motivo": "mercato chiuso per festa (Natale): non si trada"
   }
  ],
- "saltati": [
-  {
-   "cross": "NZDUSD",
-   "dir": "LONG",
-   "forza_lio": "media",
-   "origine": "qimen-forza",
-   "motivo": "trend non definito: la EMA 12 si e' mossa di 0,8 pip in un giorno (sotto 2) — non si trada"
-  }
- ],
- "qimen_lio_fermo": [
-  {
-   "cross": "GBPUSD",
-   "dir": "SHORT",
-   "trend": "SHORT",
-   "segue": true,
-   "scarto": 3
-  }
- ],
+ "qimen_lio_fermo": [],
  "qimen_all_ea": true,
  "trend_non_definito": [
   {
-   "cross": "AUDUSD",
-   "pip": 0.9
-  },
-  {
-   "cross": "USDCAD",
-   "pip": 0.3
-  },
-  {
-   "cross": "NZDUSD",
+   "cross": "USDCHF",
    "pip": 0.8
   },
   {
-   "cross": "EURGBP",
-   "pip": 1.5
-  }
- ],
- "ore": [],
- "qimen_decide": [
-  {
-   "cross": "USDCHF",
-   "dir": "LONG",
-   "lio": "SHORT",
-   "trend": "LONG",
-   "segue": true
+   "cross": "AUDUSD",
+   "pip": 1.9
   },
   {
    "cross": "EURJPY",
-   "dir": "SHORT",
-   "lio": "LONG",
-   "trend": "SHORT",
-   "segue": true
+   "pip": 1
+  },
+  {
+   "cross": "EURGBP",
+   "pip": 0.6
   }
- ]
+ ],
+ "ore": [],
+ "qimen_decide": []
 }
