@@ -18496,6 +18496,16 @@
      "seme": false,
      "timely": false,
      "stato": "scoperto"
+    },
+    "ea": {
+     "verso": "LONG",
+     "lotti": 0.01,
+     "entrata": "00:00",
+     "prezzoEntrata": 161.833,
+     "uscita": "18:15",
+     "prezzoUscita": 161.894,
+     "pip": 6.1,
+     "profitto": 0.35
     }
    }
   ]
