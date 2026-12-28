@@ -461,7 +461,11 @@
    "short": 0,
    "voci": [],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": 23.3,
+    "col_trend": -23.3,
+    "qimen_pip": null
+   },
    "ora_seme": "甲寅",
    "giorno": "癸酉"
   },
@@ -487,9 +491,68 @@
     "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (丁巳) -> non segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": 17.2,
+    "col_trend": -17.2,
+    "qimen_pip": 17.2
+   },
    "ora_seme": "乙卯",
    "giorno": "癸酉"
+  }
+ ],
+ "2026-12-28": [
+  {
+   "cross": "GBPJPY",
+   "seed": 207,
+   "apertura": 207.03497,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 12,
+   "ema_pip": 5.4,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": true,
+   "long": 3,
+   "short": 5,
+   "voci": [
+    "SHORT 1 | ZFTY: lo ZF controlla il TY -> segue",
+    "SHORT 1 | DsHs: l'ora controlla il giorno (反侮) -> segue",
+    "LONG 1 | lo stelo del Commander (Ji) clasha il suo palazzo (Xun): lo ZF ha meno energia ",
+    "SHORT 1 | autopenalita' nel palazzo del TY (Gen): Ren con Assistant (Chen-Chen) -> il TY e' indebolito, segue",
+    "LONG 1 | lo Zhi Shi (Li) genera il TY (Gen) -> non segue",
+    "SHORT 1 | lo ZF controlla il TY e stelo del mese opposto -> segue",
+    "LONG 1 | View nel palazzo del Tai Sui: il cross tende a salire",
+    "- | la porta View sta nel palazzo dello ZF (Xun): col Commander ci sta bene (non e' un difetto come Death), ma da sola non dice che segue",
+    "SHORT 1 | il cavallo postale (Si) sta nel palazzo dello ZF (Xun), lo ZF pesa piu' del TY nel mese: il cavallo corre con lo ZF -> segue",
+    "- | ora del seme 戊寅: compatta nel TY, autoclash dello ZF: lo ZF pesa piu' del TY nel mese (si annullano)"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "戊寅",
+   "giorno": "乙亥"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.9641,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 6,
+   "ema_pip": 14.9,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 2,
+   "short": 1,
+   "voci": [
+    "SHORT 1 | DsHs (ZF e TY paralleli): il giorno controlla l'ora -> segue",
+    "LONG 1 | ZF in Kun vuoto coi vuoti del giorno (lo stelo del di pan ha la polarita' del ramo vuoto) -> non segue",
+    "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 己卯, 乙酉 -> non segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "己卯",
+   "giorno": "乙亥"
   }
  ]
 }
