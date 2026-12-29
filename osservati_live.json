@@ -527,7 +527,11 @@
     "- | ora del seme 戊寅: compatta nel TY, autoclash dello ZF: lo ZF pesa piu' del TY nel mese (si annullano)"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": 70.4,
+    "col_trend": -70.4,
+    "qimen_pip": -70.4
+   },
    "ora_seme": "戊寅",
    "giorno": "乙亥"
   },
@@ -550,9 +554,76 @@
     "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 己卯, 乙酉 -> non segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": -14.8,
+    "col_trend": 14.8,
+    "qimen_pip": -14.8
+   },
    "ora_seme": "己卯",
    "giorno": "乙亥"
+  }
+ ],
+ "2026-12-29": [
+  {
+   "cross": "GBPJPY",
+   "seed": 207,
+   "apertura": 207.77172,
+   "trend": "LONG",
+   "consolidato": true,
+   "durata": 1,
+   "ema_pip": 9.3,
+   "definito": true,
+   "qimen": null,
+   "segue": null,
+   "long": 1,
+   "short": 1,
+   "voci": [
+    "SHORT 1 | DsHs (ZF e TY paralleli): il giorno genera l'ora -> non segue",
+    "LONG 1 | ZF generato dal Tai Sui e dal DS -> segue",
+    "- | la porta View sta nel palazzo dello ZF (Qian): col Commander ci sta bene (non e' un difetto come Death), ma da sola non dice che segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "庚寅",
+   "giorno": "丙子"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.96151,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 7,
+   "ema_pip": 15,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 6,
+   "short": 3,
+   "voci": [
+    "LONG 1 | ZFTY: il TY genera lo ZF (giorno vuoto: non generato) -> non segue",
+    "SHORT 1 | ZFTY: ora bloccata da una combinazione -> segue",
+    "LONG 1 | ZFTY: flusso: TY genera ZF genera View, il qi finisce su View che il TY controlla -> non segue",
+    "LONG 1 | lo ZF (Jia) in Dui sta sopra Xin: lo ZF e' indebolito ",
+    "LONG 1 | ZF in Dui tutto vuoto coi vuoti del giorno -> non segue",
+    "SHORT 1 | la porta View in Kan: nel trading significa short",
+    "SHORT 1 | il cavallo postale (Yin) da Gen clasha il TY e genera lo ZF -> segue",
+    "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 己丑, 癸巳, 甲午, 乙未, 丙申 -> non segue",
+    "LONG 1 | ore della carta: palazzo del mese che drena lo ZF (己丑) -> non segue"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 1,
+     "pilastro": "己丑",
+     "segue": false,
+     "forme": [
+      "palazzo del mese che drena lo ZF"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "辛卯",
+   "giorno": "丙子"
   }
  ]
 }
