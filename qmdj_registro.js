@@ -144,6 +144,15 @@ function decideQimen(righe) {
     for (const x of g) if (!x.r.decide) x.r.decide = { chi: 'qimen', dir: x.r.bilancia.qmdj || null,
       motivo: g.length + ' trade di Lio contro ' + v + ' forte: forza media ' + (Math.round(m * 10) / 10) + ' oltre ' + DECIDE_VALUTA + ' (' + g.map(y => y.r.cross + ' ' + (Math.round(y.f * 10) / 10)).join(', ') + ')' }; }
 }
+// S116 (DECISIONE DI EDU 29/12/2026: "Voglio che dai piu' importanza al qimen"; alla domanda in che modo ha scelto "In disaccordo decide il
+// qimen"): OGNI volta che il qimen da solo (bilancia.qmdj) ha un verso ed e' CONTRO Lio, decide il qimen: si entra nel suo verso a 0,01,
+// anche senza trend molto forte ne' valuta forte. Vale anche sui trade che prima venivano solo saltati ("Lio media col Semplificato e il
+// qimen contro", le caselle di Lio al 50%, il tetto del canale). Qimen in parita': resta il trade di Lio come prima.
+// AVVISO DATO A EDU prima della scelta: dal vivo 24/11-28/12, in disaccordo, il qimen ha avuto ragione il 39% delle volte (36 carte);
+// le posizioni vere "decide il qimen contro Lio" 5 vinte su 13. QIMEN_DECIDE_SEMPRE=0 nell'ambiente spegne. Da contare in avanti dal 30/12.
+function decideSempre(righe) { if (process.env.QIMEN_DECIDE_SEMPRE === '0') return;
+  for (const r of righe) { if (r.decide || !r.bilancia) continue; const q = r.bilancia.qmdj;
+    if ((q === 'LONG' || q === 'SHORT') && (r.lio === 'LONG' || r.lio === 'SHORT') && q !== r.lio) r.decide = { chi: 'qimen', dir: q, motivo: 'qimen contro Lio: decide il qimen' }; } }
 // S93 (02/12/2026, Edu: "Vorrei aprire le posizioni nelle ore indicate nelle carte OAP per tenerle fino alla fine"): le ore segnate
 // della carta (stesse forme della voce "ore della carta" della bilancia, senza le tre forme larghe), scritte PRIMA dell'entrata.
 // Solo le ore fra le 01 e le 19 GMT: l'EA entra a 0,01 all'inizio dell'ora e chiude alle 21 con gli altri.
@@ -194,6 +203,7 @@ function aggiorna(reg, data, DIR, feed) {
         segue: b.dir ? b.dir === tr : null, fila: fila, pip: cpip, tratto: trt, sr: sr, voci: b.voci.map(v => (v.dir ? v.dir + ' ' + v.peso : '-') + ' | ' + v.t), flusso: flussoTesto(Q, ch) , ore: oreDi(Q, ch, tr), zf: sostegno(Q, ch) });
     } } catch (e) {}
   try { decideQimen(righe); } catch (e) {}   // S84: quando decide il qimen al posto di Lio
+  try { decideSempre(righe); } catch (e) {}   // S116: in disaccordo decide sempre il qimen (Edu 29/12/2026)
   arch[data] = { scritto: new Date().toISOString(), regole: regole, trades: righe, fermi: fermi };
   fs.writeFileSync(file, JSON.stringify(arch, null, 1));
   return arch[data];
@@ -242,7 +252,8 @@ function segnaliTrades(lio, qm) {
   // del trend ed e' ripartito (canale 'supporto') e Lio FORTE entra col trend, il lotto e' pieno anche se il qimen tace o e' contro
   // (sei anni: 14 su 14 prima del 2024, 9 su 9 dopo). Al tetto Lio resta com'e'.
   // S84: dove decide il qimen (trend molto forte o valuta forte) il trade va nel verso del qimen; se e' quello di Lio resta il trade di Lio.
-  return lio.filter(t => !motivoNo(t, per[t.cross]) && !(dec[t.cross] && !dec[t.cross].dir) && !tettoFerma(t, qm)).map(t => { const fl = t.forza || 'forte', v = per[t.cross] || 'manca', d = dec[t.cross];
+  const qmDecide = t => { const d = dec[t.cross]; return !!(d && d.dir && d.dir !== t.signal); };   // S116: il qimen contro Lio passa davanti ai motivi per non aprire il trade di Lio
+  return lio.filter(t => qmDecide(t) || (!motivoNo(t, per[t.cross]) && !(dec[t.cross] && !dec[t.cross].dir) && !tettoFerma(t, qm))).map(t => { const fl = t.forza || 'forte', v = per[t.cross] || 'manca', d = dec[t.cross];
     if (d && d.dir !== t.signal) return { cross: t.cross, dir: d.dir, forza: 'qimen', forza_lio: fl, qmdj: 'decide', origine: 'qimen-forza', lio: t.signal, motivo: d.motivo };
     const o = { cross: t.cross, dir: t.signal, forza: fl !== 'forte' ? fl : (v === 'accordo' ? 'forte' : 'forte-lotto-minimo'), forza_lio: fl, qmdj: v };
     if (d) o.motivo = d.motivo + ' — il qimen conferma Lio';
@@ -250,7 +261,7 @@ function segnaliTrades(lio, qm) {
     return o; });
 }
 function segnaliSaltati(lio, qm) { const per = {}, dec = {}; ((qm && qm.trades) || []).forEach(r => { per[r.cross] = r.verso; if (r.decide) dec[r.cross] = r.decide; });
-  return lio.map(t => ({ t, m: motivoNo(t, per[t.cross]) || (dec[t.cross] && !dec[t.cross].dir ? dec[t.cross].motivo + ' — qimen in parita\', non si entra' : null) || tettoFerma(t, qm) })).filter(x => x.m).map(x => ({ cross: x.t.cross, dir: x.t.signal, forza_lio: x.t.forza || 'forte', motivo: x.m })); }
+  return lio.filter(t => !(dec[t.cross] && dec[t.cross].dir && dec[t.cross].dir !== t.signal)).map(t => ({ t, m: motivoNo(t, per[t.cross]) || (dec[t.cross] && !dec[t.cross].dir ? dec[t.cross].motivo + ' — qimen in parita\', non si entra' : null) || tettoFerma(t, qm) })).filter(x => x.m).map(x => ({ cross: x.t.cross, dir: x.t.signal, forza_lio: x.t.forza || 'forte', motivo: x.m })); }
 // S93: le ore segnate di tutti i cross con una carta (trade di Lio e cross fermi), per segnali.json e per l'EA.
 function segnaliOre(qm) { const out = [], visti = {};
   ((qm && qm.trades) || []).concat((qm && qm.fermi) || []).forEach(r => { if (visti[r.cross]) return; visti[r.cross] = 1;

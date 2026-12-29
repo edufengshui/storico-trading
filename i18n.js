@@ -80,7 +80,7 @@
     [/nessuna conclusione/g, 'no conclusion'],
     // --- il racconto di Leggo io ---
     [/LEGGO IO/g, 'LIO'], [/Leggo io/g, 'Lio'],
-    [/Metodo Liu Yao/g, 'Liu Yao method'], [/Metodo Plum Blossom/g, 'Plum Blossom method'], [/Metodo Da Liu Ren/g, 'Da Liu Ren method'],
+    [/DLR nuovo/g, 'new DLR'], [/\(nuovo\)/g, '(new)'], [/Metodo Liu Yao/g, 'Liu Yao method'], [/Metodo Plum Blossom/g, 'Plum Blossom method'], [/Metodo Da Liu Ren/g, 'Da Liu Ren method'],
     [/[Mm]etodo del trend/g, 'Trend method'],
     [/[Ll]ettura della carta/g, 'chart reading'],
     [/Sistema-trend/g, 'Trend system'],

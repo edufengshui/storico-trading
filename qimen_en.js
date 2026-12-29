@@ -36,7 +36,7 @@
     // --- registro: decide il qimen, EA, ingressi
     [/trend molto forte: forza ([\d.,]+) oltre ([\d.,]+)/g, 'very strong trend: strength $1 above $2'],
     [/(\d+) trade di Lio contro (\w+) forte: forza media ([\d.,]+) oltre ([\d.,]+)/g, '$1 Lio trades against a strong $2: average strength $3 above $4'],
-    [/ — il qimen conferma Lio/g, ' — the qimen confirms Lio'], [/ — qimen in parita', non si entra/g, ' — qimen tied, no entry'],
+    [/qimen contro Lio: decide il qimen/g, 'qimen against Lio: the qimen decides'], [/ — il qimen conferma Lio/g, ' — the qimen confirms Lio'], [/ — qimen in parita', non si entra/g, ' — qimen tied, no entry'],
     [/ — il qimen e' contro: il trade di Lio non si apre/g, ' — the qimen is against: Lio\'s trade is not opened'], [/ — lotto pieno/g, ' — full lot'],
     [/casella del cross dove Lio sta intorno al 50%/g, 'cross cell where Lio is around 50%'],
     [/Lio debole col sistema D contro/g, 'Lio weak with System D against'], [/Lio media col Semplificato e il qimen contro/g, 'Lio medium with the Simplified method and the qimen against'],
