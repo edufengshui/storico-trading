@@ -211,12 +211,12 @@ async function main() {
         tradesEA = []; qmFermiEA = []; cambioDun.motivo = motD; console.log('CAMBIO DI DUN: ' + motD); }
     } catch (e) { console.log('cambio di Dun non calcolato: ' + e.message); } }
     // S115 (EDU 24/12/2026, "Fai le modifiche"): FESTE A MERCATO CHIUSO. Il 25/12 e il 01/01 il forex e' fermo: nessun trade all'EA (ne' Lio
-    // ne' qimen), tutti in "saltati" col motivo; i trade restano nel registro. FESTE_EA=no spegne; FESTE_EA_DATE="12-25,01-01" cambia l'elenco.
+    // ne' qimen), tutti in "saltati" col motivo; i trade restano nel registro. FESTE_EA=no spegne; FESTE_EA_DATE="12-25,12-31,01-01" cambia l'elenco (31/12 aggiunto il 29/12/2026, Edu: "Il 31/12 non aprire trade").
     let festa = null;
     if (!weekend && process.env.FESTE_EA !== 'no') { try {
-      const FESTE = (process.env.FESTE_EA_DATE || '12-25,01-01').split(',').map(x => x.trim());
-      if (FESTE.indexOf(String(feed.date).slice(5, 10)) >= 0) { festa = String(feed.date).slice(5, 10) === '12-25' ? 'Natale' : (String(feed.date).slice(5, 10) === '01-01' ? 'Capodanno' : 'festa');
-        const motFe = 'mercato chiuso per festa (' + festa + '): non si trada';
+      const FESTE = (process.env.FESTE_EA_DATE || '12-25,12-31,01-01').split(',').map(x => x.trim());
+      if (FESTE.indexOf(String(feed.date).slice(5, 10)) >= 0) { festa = String(feed.date).slice(5, 10) === '12-25' ? 'Natale' : (String(feed.date).slice(5, 10) === '01-01' ? 'Capodanno' : (String(feed.date).slice(5, 10) === '12-31' ? 'vigilia di Capodanno' : 'festa'));
+        const motFe = festa === 'vigilia di Capodanno' ? 'vigilia di Capodanno, mercato a orari ridotti: non si trada' : 'mercato chiuso per festa (' + festa + '): non si trada'; // 31/12: EDU 29/12/2026 "Il 31/12 non aprire trade"
         tradesEA.forEach(t => saltatiIng.push({ cross: t.cross, dir: (t.origine === 'qimen-forza' && t.lio) ? t.lio : t.dir, forza_lio: t.forza_lio || 'forte', origine: t.origine || null, motivo: motFe }));
         tradesEA = []; qmFermiEA = []; console.log('FESTA: ' + motFe); }
     } catch (e) { console.log('feste non calcolate: ' + e.message); } }
