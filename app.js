@@ -571,6 +571,11 @@ function analizzaCrossPerReport(r, utcMs, dateStr) {
             out.dlrEscluso = !!(ld && !ld.dir && String(ld.perche || '').indexOf('fuori selezione') >= 0);
           }
         } catch (e3) { out.dlrDir = null; }
+        // DLR NUOVO (S116, Edu 29/12/2026: "sostituisci dentro Lio il vecchio DLR con il nuovo anche se al momento questo e' ancora
+        // incompleto"): il metodo ospite = trend / casa = chi resiste (dlr_nuovo.js) letto sulla stessa carta. 'segue' = verso del trend,
+        // 'non' = contro; 'salta' (Fu Yin, Fan Yin, squadre identiche) e 'pari' = nessun verso. Il DLR vecchio (out.dlrDir) resta per le voci e i conti.
+        out.dlrnEsito = null; out.dlrnDir = null;
+        try { if (window.DLRNuovo) { var zn = window.DLRNuovo.metodoCarta(chart, r.branch); if (zn) { out.dlrnEsito = zn.esito || null; out.dlrnDir = window.DLRNuovo.dir(zn, out.trend); } } } catch (e4) { out.dlrnEsito = null; out.dlrnDir = null; }
         // --- SPIRITI (S41): il Serpente (螣蛇 Teng She) e le Sei Unioni (六合 Liu He) come
         // indicatori del trend. Serpente su R3 -> il mercato segue; su R4 -> non segue.
         // Sei Unioni su R2 o R3 -> non segue. Valgono solo quando ne parla UNO SOLO.
@@ -1123,7 +1128,7 @@ function livelloTreSistemi(e) {
   var pb = e.pbDir || null, ly = e.lyDir || null, at = e.attuale || null, dlr = e.dlrDir || null;
   var lett = e.lettDir || null;
   var voci = 'PB ' + (pb || '—') + ' · LY ' + (ly || 'tace') + ' · attuale ' + (at || '—') +
-             ' · DLR ' + (dlr || 'tace') + ' · lettura della carta ' + (lett || 'tace') + (e.lettGradino ? ' (' + e.lettGradino + ')' : '') +
+             ' · DLR ' + (dlr || 'tace') + ' · DLR nuovo ' + (e.dlrnDir ? e.dlrnDir + ' (' + (e.dlrnEsito === 'segue' ? 'segue' : 'non segue') + ')' : (e.dlrnEsito === 'salta' ? 'salta' : e.dlrnEsito === 'pari' ? 'pari' : 'tace')) + ' · lettura della carta ' + (lett || 'tace') + (e.lettGradino ? ' (' + e.lettGradino + ')' : '') +
              ' · Spirito ' + (e.spirito || 'tace') + ' · stelo ' + (e.steloVoce || 'tace') +
              ' · Sistema-trend ' + (e.stVerdetto ? (e.stVerdetto + ' (' + (e.stPunti > 0 ? '+' : '') + e.stPunti + (e.stDir ? ', ' + e.stDir : '') + ')') : 'tace') +
              (e.osserva && e.osserva.length ? ' · DA OSSERVARE: ' + e.osserva.join('; ') : '') +
@@ -1141,10 +1146,14 @@ function livelloTreSistemi(e) {
   // misurata su carte non viste e conclude. Si trada solo la conclusione FORTE (margine >= 0,6): 2022-23 66,5% su 499,
   // 2024-26 65,1% su 733 (+15.086 pip), dal vivo 29/09-22/10 58,8% su 51; media e debole si mostrano e si registrano, non
   // si tradano (2024-26 53,9% e 51,9%). LEGGOIO_TUTTE=1 trada anche media e debole. SCALA=PIRAMIDE rimette la piramide DLR.
+  // S116 (Edu 29/12/2026): dentro Lio il Da Liu Ren e' il DLR NUOVO; quando salta o e' pari il Da Liu Ren tace (non si torna al vecchio).
+  // localStorage DLR_LIO='vecchio' rimette il motore vecchio.
+  var dlrNuovoOn = (typeof window !== 'undefined' && window.DLRNuovo) && !(typeof localStorage !== 'undefined' && localStorage && localStorage.getItem('DLR_LIO') === 'vecchio');
+  var dlrLio = dlrNuovoOn ? (e.dlrnDir || null) : dlr, viaLio = dlrNuovoOn ? 'nuovo' : (e.dlrVia || null);
   var LIo = (typeof window !== 'undefined' && window.LeggoIo) ? window.LeggoIo.leggi({ PB: (e.pbYongApice && !(typeof localStorage !== 'undefined' && localStorage && localStorage.getItem('PB_APICE') === '1')) ? null : pb, LY: ly,   // PB muto con lo Yong in apice nel mese (Edu, 23/10/2026; PB_APICE=1 lo riaccende)
-    DLR: dlr, LETT: lett,
+    DLR: dlrLio, LETT: lett,
     MT: e.mtDir || null, CM: e.cmDir || null, D: e.dDir || null, LYF: e.lyfDir || null, PBF: e.pbfDir || null, DLRF: e.dlrfDir || null,
-    lySez: e.lySez || null, lettGrad: (e.lettGradino || '').split(' ')[0] || null, dlrVia: e.dlrVia || null, pbHu: e.pbHu || null }) : null;
+    lySez: e.lySez || null, lettGrad: (e.lettGradino || '').split(' ')[0] || null, dlrVia: viaLio, pbHu: e.pbHu || null }) : null;
   if (LIo) { e.liDir = LIo.dir; e.liForza = LIo.forza; e.liRacconto = LIo.racconto; voci = 'LEGGO IO: ' + LIo.racconto + ' ‖ ' + voci; }
   var scalaLI = (typeof localStorage !== 'undefined' && localStorage && localStorage.getItem('SCALA')) || 'LEGGOIO';
   if (scalaLI === 'LEGGOIO' && LIo) {

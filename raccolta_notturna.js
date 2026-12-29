@@ -34,7 +34,7 @@ const R = f => require(path.join(DIR, f));
 global.XKDGSolarTime = R('solar-time.js'); global.XKDGJieQi = R('jieqi-gmt.js');
 global.XKDGDaLiuRen = R('daliuren.js'); global.XKDGTrend = R('trend.js');
 global.XKDGPlumBlossom = R('plumblossom.js'); global.XKDGLiuYao = R('liuyao.js');
-global.XKDGMotoreDLR = R('motore_dlr.js'); global.creaMotore = R('motore_lettura.js').creaMotore;
+global.XKDGMotoreDLR = R('motore_dlr.js'); global.DLRNuovo = R('dlr_nuovo.js');   // S116: il DLR nuovo dentro Lio (Edu 29/12/2026) global.creaMotore = R('motore_lettura.js').creaMotore;
 global.TrendLY = R('trend_ly.js');
 // S57 (17/10/2026): la scala nuova usa il metodo del trend e il sistema D, come nell'app
 global.LetturaTrend = R('lettura_trend.js'); global.InventarioCarta = R('inventario_carta.js'); global.SistemaD = R('livello_d.js'); global.SistemaLY = R('livello_ly.js'); global.SistemaPB = R('livello_pb.js'); global.SistemaDLR = R('livello_dlr.js'); global.ColpoMese = R('colpo_mese.js'); global.Semplificato = R('semplificato.js'); global.LeggoIo = R('leggo_io.js');

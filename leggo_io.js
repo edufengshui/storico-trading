@@ -22,6 +22,10 @@
   // IL PB PESA DI PIU' QUANDO DECIDE LO HU GUA (Edu, 23/10/2026: "Sembra un buon segnale ed e' anche dottrina"; regole Hu Gua
   // del 07/09 e 08/09/2026): via del PB = huGua ('ti' / 'concorrente' / nessuno). Affidabilita' stimate sul 2020-23 (ristrette
   // verso 54,2% con k 30): ti 88 carte 61% -> 0,595; concorrente 66 carte 56% -> 0,555; resto 0,539.
+  // DLR NUOVO (S116, Edu 29/12/2026: "sostituisci dentro Lio il vecchio DLR con il nuovo anche se al momento questo e' ancora incompleto").
+  // La via 'nuovo' prende il POSTO del Da Liu Ren vecchio con lo stesso peso di base (0,603): e' una DECISIONE di Edu, NON una misura.
+  // Misurato: sui sei anni 50,1% prima del 2024 e 53,6% dal 2024; sulle carte mai viste 17/12-28/12/2026 45% su 20. Da ricontare in avanti dal 29/12.
+  PR.DLR = PR.DLR || {}; PR.DLR['nuovo'] = 0.603;
   PR.PB = {"ti":0.595,"concorrente":0.555,"\u2014":0.539};
   // SPENTA alla misura (23/10/2026): Lio 2024-26 75,9 -> 75,0%, dal vivo invariato (97 · 63% · +1.486). localStorage PB_HU=1 la accende.
   try { if (typeof localStorage !== 'undefined' && localStorage && localStorage.getItem('PB_HU') === '1') ROUTE.PB = 'pbHu'; } catch (e) {}

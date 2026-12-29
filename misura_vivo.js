@@ -14,7 +14,7 @@ const _O = JSON.parse(fs.readFileSync(path.join(DIR, process.env.ORARIO || 'orar
 const pip = c => /JPY$/.test(c) ? 100 : 10000, festivo = d => [0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay());
 const perGiorno = {}; for (const c in O) { perGiorno[c] = {}; O[c].forEach(b => { const d = b.t.slice(0, 10); (perGiorno[c][d] = perGiorno[c][d] || []).push(b); }); }
 // l'app come nel browser
-const store = {}; if (process.env.SCALA) store.SCALA = process.env.SCALA; if (process.env.SENZA_SEMP) store.SENZA_SEMP = '1';  // SCALA=PIRAMIDE_LY per la piramide S58
+const store = {}; if (process.env.SCALA) store.SCALA = process.env.SCALA; if (process.env.SENZA_SEMP) store.SENZA_SEMP = '1'; if (process.env.DLR_LIO) store.DLR_LIO = process.env.DLR_LIO;   // DLR_LIO=vecchio: Lio col Da Liu Ren vecchio (S116)  // SCALA=PIRAMIDE_LY per la piramide S58
 const el = () => ({ style: {}, getAttribute: () => null, setAttribute() {}, appendChild() {}, classList: { add() {}, remove() {}, toggle() {} }, innerHTML: '', textContent: '', value: '', dataset: {}, querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, scrollIntoView() {} });
 const sb = { console, Math, Date, JSON, Object, Array, String, Number, Boolean, RegExp, Error, parseInt, parseFloat, isNaN, isFinite, Promise, setTimeout,
   localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
@@ -42,7 +42,7 @@ for (let t = Date.parse(DAL + 'T00:00:00Z'); t <= Date.parse(AL + 'T00:00:00Z');
     const e = sb.__ana(row, D); if (!e.pbDir && !e.letta) continue;   // 24/10/2026: anche le carte col PB muto (pareggio/clash)
     const m = Math.round((b21.c - b0.o) * pip(c)), L = sb.__liv(e);
     C.push({ date: D, cross: c, real: m > 0 ? 'LONG' : 'SHORT', move: Math.abs(m), trend: row.direction === 'up' ? 'LONG' : 'SHORT', liv: L.liv, dirLiv: L.dir,
-      PB: e.pbDir, LY: e.lyDir || null, AT: e.attuale || null, DLR: e.dlrDir || null, LETT: e.lettDir || null, MT: e.mtDir || null, D: e.dDir || null, liDir: e.liDir || null, pbMuto: e.pbMuto || null, liForza: e.liForza || null, ST: e.stDir || null, stP: (e.stPunti == null ? null : e.stPunti), liR: e.liRacconto || null, LYF: e.lyfDir || null, PBF: e.pbfDir || null, DLRF: e.dlrfDir || null, CM: e.cmDir || null, SEMP: e.sempDir || null, lySez: e.lySez || null, lettGrad: (e.lettGradino || '').split(' ')[0] || null, dlrVia: e.dlrVia || null });
+      PB: e.pbDir, LY: e.lyDir || null, AT: e.attuale || null, DLR: e.dlrDir || null, LETT: e.lettDir || null, MT: e.mtDir || null, D: e.dDir || null, liDir: e.liDir || null, pbMuto: e.pbMuto || null, liForza: e.liForza || null, ST: e.stDir || null, stP: (e.stPunti == null ? null : e.stPunti), liR: e.liRacconto || null, LYF: e.lyfDir || null, PBF: e.pbfDir || null, DLRF: e.dlrfDir || null, CM: e.cmDir || null, SEMP: e.sempDir || null, lySez: e.lySez || null, lettGrad: (e.lettGradino || '').split(' ')[0] || null, dlrVia: e.dlrVia || null, DLRN: e.dlrnDir || null, dlrnEsito: e.dlrnEsito || null });
   }
 }
 if (process.env.DUMPC) require('fs').writeFileSync(process.env.DUMPC, JSON.stringify(C));
