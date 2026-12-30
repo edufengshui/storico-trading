@@ -301,5 +301,48 @@
     "motivo": "ora del dato non segnata"
    }
   ]
+ },
+ "2026-12-30": {
+  "dato": {
+   "ora_gmt": "19:00",
+   "valuta": "USD",
+   "titolo": "USD FOMC Meeting Minutes",
+   "esci_gmt": "18:00",
+   "ora_cinese_gmt": 19
+  },
+  "dati": {
+   "USD": {
+    "ora_gmt": "19:00",
+    "valuta": "USD",
+    "titolo": "USD FOMC Meeting Minutes",
+    "esci_gmt": "18:00",
+    "ora_cinese_gmt": 19
+   },
+   "EUR": null,
+   "GBP": null
+  },
+  "trades": [
+   {
+    "cross": "USDCHF",
+    "dir": "LONG",
+    "dato": "USD 19:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "USDCAD",
+    "dir": "LONG",
+    "dato": "USD 19:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   },
+   {
+    "cross": "AUDUSD",
+    "dir": "SHORT",
+    "dato": "USD 19:00",
+    "previsione": "resta",
+    "motivo": "ora del dato non segnata"
+   }
+  ]
  }
 }

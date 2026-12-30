@@ -583,7 +583,11 @@
     "- | la porta View sta nel palazzo dello ZF (Qian): col Commander ci sta bene (non e' un difetto come Death), ma da sola non dice che segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": -72,
+    "col_trend": -72,
+    "qimen_pip": null
+   },
    "ora_seme": "庚寅",
    "giorno": "丙子"
   },
@@ -621,9 +625,69 @@
      ]
     }
    ],
-   "esito": null,
+   "esito": {
+    "mossa": -15,
+    "col_trend": 15,
+    "qimen_pip": -15
+   },
    "ora_seme": "辛卯",
    "giorno": "丙子"
+  }
+ ],
+ "2026-12-30": [
+  {
+   "cross": "GBPJPY",
+   "seed": 207,
+   "apertura": 207.19149,
+   "trend": "SHORT",
+   "consolidato": false,
+   "durata": 1,
+   "ema_pip": 2.5,
+   "definito": true,
+   "qimen": null,
+   "segue": null,
+   "long": 4,
+   "short": 4,
+   "voci": [
+    "SHORT 1 | ZFTY: il TY genera lo ZF -> segue",
+    "SHORT 1 | ZFTY: Tai Sui timely opposto all'ora -> segue",
+    "SHORT 1 | autopenalita' nel palazzo del TY (Li): Ren con Delusion (Chen-Chen) -> il TY e' indebolito, segue",
+    "LONG 1 | View vuota e fuori stagione: il cross tende a salire",
+    "LONG 1 | il cavallo postale (Hai) da Qian drena lo ZF -> non segue",
+    "SHORT 1 | ora del seme 壬寅: compatta nello ZF -> segue",
+    "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 癸卯, 甲辰, 乙巳, 丁未, 戊申 -> non segue",
+    "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (癸卯) -> non segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "壬寅",
+   "giorno": "丁丑"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.96019,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 8,
+   "ema_pip": 15.3,
+   "definito": true,
+   "qimen": null,
+   "segue": null,
+   "long": 2,
+   "short": 2,
+   "voci": [
+    "SHORT 1 | ZFTY: il TY genera lo ZF -> segue",
+    "- | la porta View sta nel palazzo dello ZF (Li): col Commander ci sta bene (non e' un difetto come Death), ma da sola non dice che segue",
+    "SHORT 1 | il cavallo postale (Hai) da Qian controlla il TY -> segue",
+    "- | ora del seme 癸卯: compatta nel TY, autoclash dello ZF: il TY pesa piu' dello ZF nel mese ma lo genera: l'eccitazione passa allo ZF (si annullano)",
+    "LONG 1 | il palazzo che controlla lo ZF ospita il giorno ed e' attivato dalle ore 癸卯, 乙巳, 丁未 -> non segue",
+    "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (戊申) -> non segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "癸卯",
+   "giorno": "丁丑"
   }
  ]
 }
