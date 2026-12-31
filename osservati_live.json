@@ -659,7 +659,11 @@
     "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (癸卯) -> non segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": -99,
+    "col_trend": 99,
+    "qimen_pip": null
+   },
    "ora_seme": "壬寅",
    "giorno": "丁丑"
   },
@@ -685,9 +689,64 @@
     "LONG 1 | ore della carta: autoclash nel palazzo che lo ZF genera (戊申) -> non segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": 31.9,
+    "col_trend": -31.9,
+    "qimen_pip": null
+   },
    "ora_seme": "癸卯",
    "giorno": "丁丑"
+  }
+ ],
+ "2026-12-31": [
+  {
+   "cross": "GBPJPY",
+   "seed": 206,
+   "apertura": 206.30383,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 2,
+   "ema_pip": 16.7,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": true,
+   "long": 2,
+   "short": 3,
+   "voci": [
+    "LONG 1 | ZFTY: lo ZF controlla il TY (col Commander) · ponte Zhi Shi + Birth: passamano, vince il TY -> non segue",
+    "SHORT 1 | ZFTY: ora sopra 庚 -> segue",
+    "SHORT 1 | ZFTY: l'Output del controllato e' timely e ritorna a chi controlla: il controllo tiene -> segue",
+    "SHORT 1 | clash interno nel palazzo del TY (Qian): il TY e' indebolito -> segue",
+    "LONG 1 | lo Zhi Shi (Gen) genera il TY (Qian) -> non segue",
+    "- | la porta View sta nel palazzo dello ZF (Li): col Commander ci sta bene (non e' un difetto come Death), ma da sola non dice che segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "癸丑",
+   "giorno": "戊寅"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 196,
+   "apertura": 1.96261,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 9,
+   "ema_pip": 8.5,
+   "definito": true,
+   "qimen": "SHORT",
+   "segue": true,
+   "long": 0,
+   "short": 3,
+   "voci": [
+    "SHORT 1 | ZFTY: il TY genera lo ZF -> segue",
+    "SHORT 1 | la porta View in Kan: nel trading significa short",
+    "SHORT 1 | ora del seme 乙卯: compatta nello ZF, autoclash dello ZF: il TY pesa piu' dello ZF nel mese ma lo genera: l'eccitazione passa allo ZF -> segue"
+   ],
+   "ore": [],
+   "esito": null,
+   "ora_seme": "乙卯",
+   "giorno": "戊寅"
   }
  ]
 }

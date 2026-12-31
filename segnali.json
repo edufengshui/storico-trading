@@ -1,132 +1,61 @@
 {
- "data": "2026-12-30",
- "generato": "2026-12-30T07:18:00.183Z",
+ "data": "2026-12-31",
+ "generato": "2026-12-31T00:14:17.568Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
- "dato_usa": {
-  "ora_gmt": "19:00",
-  "valuta": "USD",
-  "titolo": "USD FOMC Meeting Minutes",
-  "esci_gmt": "18:00",
-  "ora_cinese_gmt": 19
- },
+ "dato_usa": null,
  "dati_giorno": {
-  "USD": {
-   "ora_gmt": "19:00",
-   "valuta": "USD",
-   "titolo": "USD FOMC Meeting Minutes",
-   "esci_gmt": "18:00",
-   "ora_cinese_gmt": 19
-  },
+  "USD": null,
   "EUR": null,
   "GBP": null
  },
  "ribalta_attivo": false,
  "cambio_dun": null,
- "trades": [
+ "trades": [],
+ "saltati": [
+  {
+   "cross": "USDJPY",
+   "dir": "LONG",
+   "forza_lio": "forte",
+   "origine": null,
+   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
+  },
   {
    "cross": "USDCHF",
-   "dir": "LONG",
-   "forza": "qimen",
+   "dir": "SHORT",
    "forza_lio": "media",
-   "qmdj": "decide",
    "origine": "qimen-forza",
-   "lio": "SHORT",
-   "motivo": "trend molto forte: forza 12.2 oltre 12",
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT",
-   "dato": {
-    "ora_gmt": "19:00",
-    "valuta": "USD",
-    "titolo": "USD FOMC Meeting Minutes",
-    "esci_gmt": "18:00",
-    "previsione": "resta",
-    "motivo": "ora del dato non segnata"
-   }
+   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
+  },
+  {
+   "cross": "AUDUSD",
+   "dir": "SHORT",
+   "forza_lio": "fermo",
+   "origine": "qimen",
+   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
   },
   {
    "cross": "USDCAD",
    "dir": "LONG",
-   "forza": "qimen",
-   "forza_lio": "forte",
-   "qmdj": "decide",
-   "origine": "qimen-forza",
-   "lio": "SHORT",
-   "motivo": "4 trade di Lio contro USD forte: forza media 14.8 oltre 10 (EURUSD 21.8, USDJPY 16.5, USDCHF 12.2, USDCAD 8.8)",
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT",
-   "dato": {
-    "ora_gmt": "19:00",
-    "valuta": "USD",
-    "titolo": "USD FOMC Meeting Minutes",
-    "esci_gmt": "18:00",
-    "previsione": "resta",
-    "motivo": "ora del dato non segnata"
-   }
-  },
-  {
-   "cross": "AUDUSD",
-   "dir": "SHORT",
-   "forza": "qimen",
    "forza_lio": "fermo",
-   "qmdj": "solo",
    "origine": "qimen",
-   "scarto": 4,
-   "ora_gmt": 1,
-   "ingresso": "nessuna ora segnata: 01 GMT",
-   "dato": {
-    "ora_gmt": "19:00",
-    "valuta": "USD",
-    "titolo": "USD FOMC Meeting Minutes",
-    "esci_gmt": "18:00",
-    "previsione": "resta",
-    "motivo": "ora del dato non segnata"
-   }
-  }
- ],
- "saltati": [
-  {
-   "cross": "USDJPY",
-   "dir": "SHORT",
-   "forza_lio": "forte",
-   "motivo": "trend molto forte: forza 16.5 oltre 12 — qimen in parita', non si entra"
+   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
   },
   {
-   "cross": "EURUSD",
-   "dir": "LONG",
-   "forza_lio": "media",
-   "motivo": "ora segnata contro il trade (壬寅 03 GMT) e ZF scoperto (seme non con lo ZF, palazzo untimely): non si apre"
-  },
-  {
-   "cross": "GBPUSD",
+   "cross": "EURJPY",
    "dir": "SHORT",
    "forza_lio": "fermo",
    "origine": "qimen",
-   "motivo": "carta qimen fan yin con Lio fermo: il cross balla e caso mai non segue — non si trada"
+   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
   }
  ],
- "qimen_lio_fermo": [
-  {
-   "cross": "AUDUSD",
-   "dir": "SHORT",
-   "trend": "SHORT",
-   "segue": true,
-   "scarto": 4
-  }
- ],
+ "qimen_lio_fermo": [],
  "qimen_all_ea": true,
  "trend_non_definito": [],
  "ore": [],
  "qimen_decide": [
   {
    "cross": "USDCHF",
-   "dir": "LONG",
-   "lio": "SHORT",
-   "trend": "LONG",
-   "segue": true
-  },
-  {
-   "cross": "USDCAD",
    "dir": "LONG",
    "lio": "SHORT",
    "trend": "LONG",
