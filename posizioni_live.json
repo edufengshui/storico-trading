@@ -1425,30 +1425,30 @@
   }
  },
  "2027-01-01": {
-  "letto": "2027-01-01T00:14:29.725Z",
+  "letto": "2027-01-01T07:40:04.951Z",
   "EURUSD": {
-   "long": 76,
-   "short": 24,
-   "pos_long": 23672,
-   "pos_short": 7964,
+   "long": 75,
+   "short": 25,
+   "pos_long": 23648,
+   "pos_short": 7960,
    "prezzo_long": 1.1081,
    "prezzo_short": 1.0745
   },
   "GBPUSD": {
    "long": 64,
    "short": 36,
-   "pos_long": 10807,
-   "pos_short": 6090,
+   "pos_long": 10800,
+   "pos_short": 6092,
    "prezzo_long": 1.3166,
    "prezzo_short": 1.275
   },
   "USDJPY": {
    "long": 26,
    "short": 74,
-   "pos_long": 1676,
-   "pos_short": 3425,
-   "prezzo_long": 161.0321,
-   "prezzo_short": 158.6305
+   "pos_long": 1669,
+   "pos_short": 3422,
+   "prezzo_long": 161.0247,
+   "prezzo_short": 158.6274
   },
   "USDCAD": {
    "long": 17,
@@ -1470,14 +1470,14 @@
    "long": 81,
    "short": 19,
    "pos_long": 5496,
-   "pos_short": 1662,
+   "pos_short": 1659,
    "prezzo_long": 0.677,
    "prezzo_short": 0.649
   },
   "EURGBP": {
    "long": 89,
    "short": 11,
-   "pos_long": 4788,
+   "pos_long": 4786,
    "pos_short": 546,
    "prezzo_long": 0.845,
    "prezzo_short": 0.8368
@@ -1493,7 +1493,7 @@
   "USDCHF": {
    "long": 24,
    "short": 76,
-   "pos_long": 966,
+   "pos_long": 968,
    "pos_short": 2767,
    "prezzo_long": 0.8685,
    "prezzo_short": 0.8458
