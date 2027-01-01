@@ -721,7 +721,11 @@
     "- | la porta View sta nel palazzo dello ZF (Li): col Commander ci sta bene (non e' un difetto come Death), ma da sola non dice che segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": 30.7,
+    "col_trend": -30.7,
+    "qimen_pip": -30.7
+   },
    "ora_seme": "癸丑",
    "giorno": "戊寅"
   },
@@ -744,9 +748,119 @@
     "SHORT 1 | ora del seme 乙卯: compatta nello ZF, autoclash dello ZF: il TY pesa piu' dello ZF nel mese ma lo genera: l'eccitazione passa allo ZF -> segue"
    ],
    "ore": [],
-   "esito": null,
+   "esito": {
+    "mossa": -51.6,
+    "col_trend": 51.6,
+    "qimen_pip": 51.6
+   },
    "ora_seme": "乙卯",
    "giorno": "戊寅"
+  }
+ ],
+ "2027-01-01": [
+  {
+   "cross": "GBPJPY",
+   "seed": 206,
+   "apertura": 206.45435,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 3,
+   "ema_pip": 11.4,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 3,
+   "short": 1,
+   "voci": [
+    "LONG 1 | ZFTY: il TY controlla lo ZF -> non segue",
+    "LONG 1 | ZFTY: il ramo del mese sta con il TY -> non segue",
+    "LONG 1 | lo stelo del Commander (Wu) clasha il suo palazzo (Li): lo ZF ha meno energia ",
+    "- | fan yin di sole stelle e steli: il cross balla, non dice il verso",
+    "SHORT 1 | il cavallo postale (Si) da Xun genera lo ZF e drena il TY -> segue",
+    "- | ore della carta: ora nel palazzo della data che drena lo ZF (乙丑), ponte TY -> ZF (丁卯) -> si annullano"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 1,
+     "pilastro": "乙丑",
+     "segue": false,
+     "forme": [
+      "ora nel palazzo della data che drena lo ZF"
+     ]
+    },
+    {
+     "ora_gmt": 3,
+     "pilastro": "丙寅",
+     "segue": false,
+     "forme": [
+      "ora nel palazzo della data che drena lo ZF"
+     ]
+    },
+    {
+     "ora_gmt": 5,
+     "pilastro": "丁卯",
+     "segue": true,
+     "forme": [
+      "ponte TY -> ZF"
+     ]
+    },
+    {
+     "ora_gmt": 13,
+     "pilastro": "辛未",
+     "segue": false,
+     "forme": [
+      "ora nel palazzo della data che drena lo ZF"
+     ]
+    },
+    {
+     "ora_gmt": 15,
+     "pilastro": "壬申",
+     "segue": false,
+     "forme": [
+      "ora nel palazzo della data che drena lo ZF"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "乙丑",
+   "giorno": "己卯"
+  },
+  {
+   "cross": "GBPAUD",
+   "seed": 195,
+   "apertura": 1.95761,
+   "trend": "SHORT",
+   "consolidato": true,
+   "durata": 10,
+   "ema_pip": 14.8,
+   "definito": true,
+   "qimen": "LONG",
+   "segue": false,
+   "long": 3,
+   "short": 2,
+   "voci": [
+    "LONG 1 | ZFTY: il TY controlla lo ZF -> non segue",
+    "SHORT 1 | ZFTY: ora sopra 庚 -> segue",
+    "LONG 1 | la porta Open nel palazzo dello ZF (Gen) e' in tomba: lo ZF ha meno energia ",
+    "LONG 0 | View in Dui: il cross tende a salire — ma View e' indebolita, non spinge",
+    "- | contro View: Dui e' debole nel mese",
+    "LONG 1 | il cavallo postale (Si) da Xun controlla lo ZF -> non segue",
+    "SHORT 1 | ora del seme 丙寅: compatta nello ZF -> segue",
+    "- | ore della carta: autoclash contro il TY con lo stelo combinato di fronte (丁卯), ora nel palazzo della data che drena lo ZF (癸酉) -> si annullano"
+   ],
+   "ore": [
+    {
+     "ora_gmt": 17,
+     "pilastro": "癸酉",
+     "segue": false,
+     "forme": [
+      "ora nel palazzo della data che drena lo ZF"
+     ]
+    }
+   ],
+   "esito": null,
+   "ora_seme": "丙寅",
+   "giorno": "己卯"
   }
  ]
 }

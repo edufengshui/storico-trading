@@ -1,6 +1,6 @@
 {
- "data": "2026-12-31",
- "generato": "2026-12-31T07:22:25.546Z",
+ "data": "2027-01-01",
+ "generato": "2027-01-01T00:14:29.339Z",
  "entrata_gmt": "01:00",
  "uscita_gmt": "21:00",
  "dato_usa": null,
@@ -14,52 +14,41 @@
  "trades": [],
  "saltati": [
   {
-   "cross": "USDJPY",
+   "cross": "EURUSD",
+   "dir": "SHORT",
+   "forza_lio": "media",
+   "motivo": "trend molto forte: forza 24 oltre 12 — qimen in parita', non si entra"
+  },
+  {
+   "cross": "AUDUSD",
    "dir": "LONG",
    "forza_lio": "forte",
-   "origine": null,
-   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
+   "motivo": "trend molto forte: forza 18.1 oltre 12 — qimen in parita', non si entra"
+  },
+  {
+   "cross": "EURJPY",
+   "dir": "LONG",
+   "forza_lio": "debole",
+   "motivo": "Lio debole col sistema D contro"
   },
   {
    "cross": "USDCHF",
    "dir": "SHORT",
    "forza_lio": "media",
-   "origine": "qimen-forza",
-   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
+   "origine": null,
+   "motivo": "mercato chiuso per festa (Capodanno): non si trada"
   },
   {
-   "cross": "AUDUSD",
-   "dir": "SHORT",
-   "forza_lio": "fermo",
-   "origine": "qimen",
-   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
-  },
-  {
-   "cross": "USDCAD",
+   "cross": "GBPUSD",
    "dir": "LONG",
    "forza_lio": "fermo",
    "origine": "qimen",
-   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
-  },
-  {
-   "cross": "EURJPY",
-   "dir": "SHORT",
-   "forza_lio": "fermo",
-   "origine": "qimen",
-   "motivo": "vigilia di Capodanno, mercato a orari ridotti: non si trada"
+   "motivo": "mercato chiuso per festa (Capodanno): non si trada"
   }
  ],
  "qimen_lio_fermo": [],
  "qimen_all_ea": true,
  "trend_non_definito": [],
  "ore": [],
- "qimen_decide": [
-  {
-   "cross": "USDCHF",
-   "dir": "LONG",
-   "lio": "SHORT",
-   "trend": "LONG",
-   "segue": true
-  }
- ]
+ "qimen_decide": []
 }
